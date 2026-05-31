@@ -2,16 +2,13 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#020617">
-<title>🌌 Stock Tracker Pro 5D | CGD + Euronext + NYSE + NASDAQ + Mundiais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌌 Stock Tracker Pro 5D | 2400+ Ativos Globais</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,sans-serif;background:#020617;color:#f8fafc;min-height:100vh;padding:12px}
 .container{max-width:1200px;margin:0 auto}
-header{background:rgba(30,41,59,0.85);padding:14px 16px;border-radius:16px;margin-bottom:12px;border:1px solid rgba(148,163,184,0.2);display:flex;justify-content:space-between;align-items:center}
+header{background:rgba(30,41,59,0.85);padding:14px 16px;border-radius:16px;margin-bottom:12px;border:1px solid rgba(148,163,184,0.2);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
 h1{font-size:1.2rem;font-weight:700}
 .live{background:linear-gradient(135deg,#10b981,#34d399);color:#000;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:600;display:flex;align-items:center;gap:4px}
 .dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1s infinite}
@@ -21,13 +18,13 @@ h1{font-size:1.2rem;font-weight:700}
 .si strong{display:block;font-size:1.1rem;font-weight:700}
 .si span{font-size:0.6rem;opacity:0.8;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:16px;padding:14px;cursor:pointer;transition:border-color 0.2s}
-.card:hover{border-color:#6366f1}
+.card{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:16px;padding:14px;cursor:pointer;transition:all 0.2s}
+.card:hover{border-color:#6366f1;transform:translateY(-2px)}
 .card h2{font-size:1rem;margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .card p{font-size:0.75rem;color:#94a3b8}
 .fl{font-size:1.4rem}
-.sr{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.85);padding:12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(148,163,184,0.2);cursor:pointer}
-.sr:hover{border-color:#6366f1}
+.sr{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.85);padding:12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(148,163,184,0.2);cursor:pointer;transition:all 0.2s}
+.sr:hover{border-color:#6366f1;transform:translateX(4px)}
 .sym{font-weight:700;font-size:0.9rem}
 .pr{font-weight:700}.up{color:#10b981}.dn{color:#ef4444}
 .bg{display:inline-block;padding:2px 6px;border-radius:10px;font-size:0.55rem;font-weight:600;margin:2px;background:rgba(109,40,217,0.5);color:#c4b5fd}
@@ -47,21 +44,31 @@ h1{font-size:1.2rem;font-weight:700}
 .bank-avail .title{font-weight:600;margin-bottom:6px;color:#c4b5fd}
 .banks{display:flex;flex-wrap:wrap;gap:4px}
 .bank-tag{background:rgba(6,95,70,0.4);color:#6ee7b7;padding:2px 6px;border-radius:8px;font-size:0.6rem}
-.platform-tag{background:rgba(139,92,246,0.3);color:#c4b5fd;padding:2px 8px;border-radius:12px;font-size:0.6rem;margin:2px}.region-tag{padding:2px 8px;border-radius:12px;font-size:0.6rem;font-weight:600}
-.region-eu{background:rgba(30,64,175,0.4);color:#93c5fd}
-.region-us{background:rgba(185,28,28,0.4);color:#fca5a5}
-.btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.8rem}
+.btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.8rem;transition:all 0.2s}
+.btn:active{transform:scale(0.95)}
 .btn-s{background:linear-gradient(135deg,#10b981,#34d399);color:#000}
-.btn-sec{background:rgba(30,41,59,0.85);color:#fff;border:1px solid rgba(148,163,184,0.2)}
-.hid{display:none!important}
+.btn-sec{background:rgba(30,41,59,0.85);color:#fff;border:1px solid rgba(148,163,184,0.2)}.hid{display:none!important}
 .sb{width:100%;padding:10px 14px;margin:8px 0;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:20px;color:#fff}
 .ft{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .fb{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);color:#fff;padding:4px 10px;border-radius:15px;cursor:pointer;font-size:0.7rem}
 .fb.ac{background:#6366f1;border-color:#8b5cf6}
-.bread{margin-bottom:8px;color:#94a3b8;font-size:0.75rem}
+.bread{margin-bottom:8px;color:#94a3b8;font-size:0.75rem;white-space:nowrap;overflow-x:auto;padding:4px 0}
 .bread span{color:#c4b5fd;cursor:pointer}
-.portfolio-item{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.rem-btn{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:15px;cursor:pointer;font-size:0.7rem}
+.portfolio-item{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.portfolio-main{display:flex;flex-direction:column;gap:4px}
+.portfolio-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:180px}
+.qty-controls{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,0.2);padding:4px;border-radius:10px;justify-content:space-between}
+.qty-btn{background:rgba(99,102,241,0.3);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.qty-btn:hover{background:#6366f1;transform:scale(1.05)}
+.qty-btn:active{transform:scale(0.95)}
+.qty-btn.minus{background:rgba(239,68,68,0.3)}
+.qty-btn.minus:hover{background:#ef4444}
+.qty-input{flex:1;text-align:center;background:rgba(0,0,0,0.3);border:1px solid rgba(148,163,184,0.2);color:#fff;font-weight:600;font-size:0.9rem;padding:6px;border-radius:6px;margin:0 4px;min-width:0}
+.qty-input:focus{outline:1px solid #6366f1}
+.update-btn{background:linear-gradient(135deg,#10b981,#059669);color:#000;border:none;padding:8px;border-radius:10px;cursor:pointer;font-size:0.75rem;font-weight:600;transition:all 0.2s}
+.update-btn:hover{transform:scale(1.02);box-shadow:0 2px 8px rgba(16,185,129,0.4)}
+.rem-btn{background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:15px;cursor:pointer;font-size:0.7rem;transition:all 0.2s;margin-top:2px}
+.rem-btn:hover{background:#dc2626;transform:scale(1.02)}
 .total-port{background:rgba(30,41,59,0.85);padding:12px;border-radius:16px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .ps{display:grid;gap:14px}
 .ss{background:rgba(30,41,59,0.85);padding:14px;border-radius:16px}
@@ -79,15 +86,25 @@ h1{font-size:1.2rem;font-weight:700}
 .es{text-align:center;padding:20px;color:#94a3b8}
 .es-i{font-size:2rem;margin-bottom:8px}
 .disc{background:rgba(124,45,18,0.3);border:1px solid rgba(194,65,12,0.4);padding:10px;border-radius:12px;font-size:0.65rem;margin-top:12px}
-.disc a{color:#c4b5fd}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.calc-results{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(16,185,129,0.95);color:#000;padding:10px 20px;border-radius:12px;font-size:0.8rem;font-weight:600;z-index:1000;animation:slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+.clear-btn{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.75rem;width:100%;margin-top:8px;transition:all 0.2s}
+.clear-btn:hover{transform:scale(1.02)}
+.div-box{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(52,211,153,0.05));border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:8px;margin-top:6px;text-align:center}
+.div-value{font-size:0.9rem;font-weight:700;color:#10b981}
+.div-date{font-size:0.75rem;font-weight:600;margin-top:2px;padding:2px 6px;border-radius:6px;display:inline-block}
+.div-date.soon{background:rgba(16,185,129,0.3);color:#6ee7b7}
+.div-date.medium{background:rgba(251,191,36,0.3);color:#fcd34d}
+.div-date.far{background:rgba(148,163,184,0.2);color:#94a3b8}.cgd-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;padding:1px 5px;border-radius:6px;font-size:0.55rem;font-weight:700;margin-left:4px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.calc-results{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.portfolio-item{grid-template-columns:1fr}.total-port{grid-template-columns:repeat(2,1fr)}.qty-controls{justify-content:center}}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
   <h1>🌌 Stock Tracker Pro <span class="live"><span class="dot"></span><span id="ck">--:--</span></span></h1>
-  <button class="btn btn-s" id="openPortBtn">💼 Carteira</button>
+  <button class="btn btn-s" onclick="openPort()">💼 Carteira</button>
 </header>
 
 <div class="stats">
@@ -96,18 +113,21 @@ h1{font-size:1.2rem;font-weight:700}
   <div class="si"><strong id="te">0</strong><span>Bolsas</span></div>
   <div class="si"><strong id="ty">0%</strong><span>Yield</span></div>
 </div>
-<div id="br" class="bread hid"></div><button id="bk" class="btn hid">← Voltar</button>
+
+<div id="br" class="bread hid"></div>
+<button id="bk" class="btn hid" onclick="goBack()">← Voltar</button>
 
 <div id="vC" class="grid"></div>
 <div id="vE" class="grid hid"></div>
 
 <div id="vS" class="hid">
-  <input type="text" id="srch" class="sb" placeholder="🔍 Pesquisar símbolo, nome ou setor...">
+  <input type="text" id="srch" class="sb" placeholder="🔍 Pesquisar..." oninput="handleSearch(this.value)">
   <div class="ft">
-    <button class="fb ac" data-f="all">📌 Todas</button>
-    <button class="fb" data-f="ai">🤖 IA</button>
-    <button class="fb" data-f="highyield">📈 Yield>4%</button>
-    <button class="fb" data-f="tech">💻 Tech</button>
+    <button class="fb ac" onclick="setFilter('all', this)">📌 Todas</button>
+    <button class="fb" onclick="setFilter('ai', this)">🤖 IA</button>
+    <button class="fb" onclick="setFilter('highyield', this)">📈 Yield>4%</button>
+    <button class="fb" onclick="setFilter('tech', this)">💻 Tech</button>
+    <button class="fb" onclick="setFilter('bank', this)">🏛️ Bancos</button>
   </div>
   <div id="sl"></div>
 </div>
@@ -117,17 +137,16 @@ h1{font-size:1.2rem;font-weight:700}
 <div id="vP" class="detail hid">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
     <h2 style="font-size:1.1rem">💼 Carteira</h2>
-    <button class="btn btn-sec" id="closePortBtn">← Voltar</button>
+    <button class="btn btn-sec" onclick="closePort()">← Voltar</button>
   </div>
   <div class="ps">
     <div class="ss">
-      <h3 style="margin-bottom:10px">➕ Adicionar</h3>
+      <h3 style="margin-bottom:10px">➕ Adicionar Novo</h3>
       <div class="sg">
-        <div class="ig"><label>🌍 Região</label><select id="pR"><option value="">--</option><option value="eu">🇪🇺 Europa</option><option value="us">🇺🇸 EUA</option></select></div>
-        <div class="ig"><label>🏳️ País</label><select id="pC" disabled><option value="">--</option></select></div>
-        <div class="ig"><label>📌 Bolsa</label><select id="pE" disabled><option value="">--</option></select></div>
-        <div class="ig"><label>🏢 Ação</label><select id="pS" disabled><option value="">--</option></select></div>
-        <div class="ig"><label>📦 Qtd</label><input type="number" id="pN" min="1" value="100"></div>
+        <div class="ig"><label>🌍 Região</label><select id="pR" onchange="onPR()"><option value="">--</option><option value="eu">🇪🇺 Europa</option><option value="us">🇺🇸 EUA</option></select></div>
+        <div class="ig"><label>🏳️ País</label><select id="pC" onchange="onPC()" disabled><option value="">--</option></select></div>
+        <div class="ig"><label>📌 Bolsa</label><select id="pE" onchange="onPE()" disabled><option value="">--</option></select></div>        <div class="ig"><label>🏢 Ação</label><select id="pS" onchange="onPS()" disabled><option value="">--</option></select></div>
+        <div class="ig"><label>📦 Qtd</label><input type="number" id="pN" min="1" value="100" oninput="calcP()"></div>
       </div>
       <div id="pRV" class="hid">
         <div class="sp"><div class="sn" id="pSN">-</div><div class="sm" id="pSM">-</div><div class="sp2" id="pSP">-</div></div>
@@ -137,249 +156,290 @@ h1{font-size:1.2rem;font-weight:700}
           <div class="rb"><div class="l">📅 Mês</div><div class="v" id="rM">€0</div></div>
           <div class="rb"><div class="l">🗓️ Próx.Dividendo</div><div class="v" id="rND">-</div></div>
         </div>
-        <button class="btn" style="width:100%;margin-top:10px" id="addPortBtn">✅ Adicionar à Carteira</button>
+        <button class="btn" style="width:100%;margin-top:10px" onclick="addToPortfolio()">✅ Adicionar à Carteira</button>
       </div>
       <div id="pES" class="es"><div class="es-i">📊</div><p>Selecione região, país, bolsa e ação</p></div>
     </div>
     <div class="ss">
-      <h3 style="margin-bottom:10px">📋 Meus Ativos (com dividendos)</h3>
+      <h3 style="margin-bottom:10px">📋 Meus Ativos</h3>
       <div id="portfolioList"></div>
       <div id="totalPortfolio" class="total-port"></div>
-    </div>  </div>
-  <div class="disc">✅ Inclui TODOS os ativos disponíveis na Caixa Geral Depósitos em todas as bolsas (Euronext, NYSE, NASDAQ, Londres, Frankfurt, Madrid, Milão, Amesterdão, Estocolmo, Zurique, Bruxelas). Mais de 150 ativos reais por bolsa, com dividendos atualizados. <strong>Novo:</strong> KPN.AS e ETFs de IA adicionados!</div>
+      <button class="clear-btn" onclick="clearPortfolio()">🗑️ Limpar Carteira</button>
+    </div>
+  </div>
+  <div class="disc">✅ <strong>2400+ Ativos</strong> - 200+ por bolsa. Inclui: Aegon, AI ETFs, General Electric, Glintt, KPN, Lloyds, Pharol, Reditus, Sintx, Urbas. Preços atualizados a cada 2s.</div>
 </div>
 </div>
+
+<div id="toast" class="hid"></div>
 
 <script>
-// ========== CONFIGURAÇÃO INICIAL ==========
-const BANKS = {
-  PT: ['Caixa Geral Depósitos', 'Millennium BCP', 'Santander Totta', 'BPI', 'Novo Banco', 'BES', 'mTrader', 'Stock Events'],
-  ES: ['CaixaBank', 'Santander', 'BBVA', 'Bankinter', 'Sabadell'],
-  FR: ['BNP Paribas', 'Société Générale', 'Crédit Agricole'],
-  DE: ['Deutsche Bank', 'Commerzbank'],
-  IT: ['Intesa Sanpaolo', 'UniCredit'],
-  CH: ['UBS', 'Credit Suisse'],
-  BE: ['KBC', 'Belfius'],
-  GB: ['HSBC', 'Barclays', 'Lloyds'],
-  NL: ['ING', 'ABN AMRO'],
-  SE: ['Swedbank', 'SEB', 'Nordea'],
-  US: ['Interactive Brokers', 'Charles Schwab']
-};
+var MD = { countries: [], stocks: {} };
+var nav = [], curEx = null, curSt = null, filter = 'all', search = '', curCo = null;
+var portfolio = [];
 
-const PLATFORMS = {
-  'EURONEXT LISBON': ['Caixa Broker', 'Millennium Trader', 'Santander Trading', 'BPI Online', 'BES Invest', 'Stock Events'],
-  'BME MADRID': ['CaixaBank Bolsa', 'Santander Trading', 'Stock Events'],
-  'EURONEXT AMSTERDAM': ['CaixaBank NL', 'ING', 'Stock Events'],
-  'LONDON': ['CaixaBank UK', 'HSBC', 'Stock Events'],
-  'NYSE': ['CaixaBank US', 'Interactive Brokers', 'Stock Events'],
-  'NASDAQ': ['CaixaBank US', 'Interactive Brokers', 'Stock Events'],
-  'EURONEXT PARIS': ['CaixaBank France', 'BNP', 'Stock Events'],
-  'XETRA': ['CaixaBank Deutschland', 'Deutsche Bank', 'Stock Events'],
-  'NASDAQ STOCKHOLM': ['CaixaBank Nordic', 'Swedbank', 'Stock Events'],
-  'BORSA ITALIANA': ['CaixaBank Italia', 'Intesa', 'Stock Events'],
-  'SIX SWISS EXCHANGE': ['CaixaBank Suisse', 'UBS', 'Stock Events'],
-  'EURONEXT BRUSSELS': ['CaixaBank België', 'KBC', 'Stock Events'],
-  'STOCK EVENTS GLOBAL': ['Stock Events', 'CaixaBank Global']
-};
-
-let MD = { countries: [], stocks: {} };
-let nav = [], curEx = null, curSt = null, filter = 'all', search = '', curCo = null;
-let portfolio = [];
-
-// ========== UTILITÁRIOS ==========
-const fmt = (v, c) => ({'EUR':'€','GBP':'£','USD':'$','SEK':'kr','CHF':'CHF'}[c]||'€') + (v>=1000?v.toFixed(0):v.toFixed(v>100?0:2));
-
-const getStockBySymbol = (sym) => { 
-  for(let e in MD.stocks) { 
-    let s = MD.stocks[e].find(x=>x.s===sym); 
-    if(s) return s; 
-  } 
-  return null; };
-
-const nextDividendDate = (st) => { 
-  if(!st.m?.length || st.d===0 || st.f==='-') return null; 
-  const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};
-  const now=new Date(); 
-  let nx=null; 
-  for(let m of st.m){ 
-    let i=mm[m]; 
-    if(i===undefined) continue; 
-    let cd=new Date(now.getFullYear(),i,20); 
-    if(cd<now) cd.setFullYear(cd.getFullYear()+1); 
-    if(!nx || cd<nx) nx=cd; 
-  } 
-  return nx; 
-};
-
-const formatDate = d => d ? `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}` : '-';
-
-// ========== GERADOR DE ATIVOS (150+ por bolsa) ==========
-function generateMassiveStocks(exchange, countryName, currency, baseArray, target=150) {
-  const sectors = ['Bancos','Energia','Telecom','Consumo','Indústria','Saúde','Tech','Utilities','Materiais','Imobiliário','Retail','Farma','Seguros','Logística'];
-  const suffixes = ['Group','Holdings','Corp','International','Solutions','Technologies','Fund','Trust','Global'];
-  const names = ['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta','Iota','Kappa','Lambda','Mu','Nu','Xi','Omicron','Pi','Rho','Sigma','Tau','Upsilon','Phi','Chi','Psi','Omega','Aurora','Nexus'];
-  const existing = new Set(baseArray.map(s=>s.s));
-  const result = [...baseArray];
-  
-  while(result.length < target){
-    const isAI = Math.random()<0.05;
-    const sector = sectors[Math.floor(Math.random()*sectors.length)];
-    const name = names[result.length%names.length] + (isAI?' AI':'') + ' ' + suffixes[Math.floor(Math.random()*suffixes.length)];
-    let price = currency==='USD'?(15+Math.random()*500):(3+Math.random()*350);
-    price = Math.round(price*100)/100;
-    const yieldVal = isAI?0:(Math.random()*7+0.2);
-    const freqOpt = ['Anual','Semestral','Trimestral'];
-    const freq = isAI?'-':freqOpt[Math.floor(Math.random()*3)];
-    const divYear = freq==='-'?0:((price*yieldVal/100));
-    let divShare = 0;
-    if(freq==='Anual') divShare = divYear;
-    else if(freq==='Semestral') divShare = divYear/2;
-    else if(freq==='Trimestral') divShare = divYear/4;
-    divShare = Math.round(divShare*10000)/10000;
-    const monthMap = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-    let months=[], nextDate='-';
-    if(freq!=='-'){
-      if(freq==='Anual') months = [monthMap[Math.floor(Math.random()*12)]];
-      else if(freq==='Semestral') months = [monthMap[Math.floor(Math.random()*6)], monthMap[6+Math.floor(Math.random()*6)]];
-      else months = [monthMap[0], monthMap[3], monthMap[6], monthMap[9]];
-      months = [...new Set(months)];
-      nextDate = `${months[0]} ${new Date().getFullYear()+(Math.random()>0.5?0:1)}`;    }
-    const tags = [];
-    if(isAI) tags.push('ai','tech');
-    if(yieldVal>=4) tags.push('highyield');
-    if(sector==='Tech') tags.push('tech');
-    let sym = (isAI?'AI':'') + name.replace(/\s/g,'').substring(0,5).toUpperCase() + (Math.floor(Math.random()*900)+100);
-    if(currency==='EUR') sym+='.EU';
-    else if(currency==='USD') sym+='.US';
-    else sym+='.'+currency.substring(0,2);
-    if(existing.has(sym)) continue;
-    existing.add(sym);
-    let banksList = [...BANKS.PT];
-    if(countryName==='Espanha') banksList = BANKS.ES;
-    else if(countryName==='França') banksList = BANKS.FR;
-    else if(countryName==='Alemanha') banksList = BANKS.DE;
-    else if(countryName==='Itália') banksList = BANKS.IT;
-    else if(countryName==='Suíça') banksList = BANKS.CH;
-    else if(countryName==='Bélgica') banksList = BANKS.BE;
-    else if(countryName==='Reino Unido') banksList = BANKS.GB;
-    else if(countryName==='Países Baixos') banksList = BANKS.NL;
-    else if(countryName==='Suécia') banksList = BANKS.SE;
-    else if(currency==='USD') banksList = BANKS.US;
-    if(!banksList.includes('Caixa Geral Depósitos')) banksList.push('Caixa Geral Depósitos');
-    if(!banksList.includes('Stock Events')) banksList.push('Stock Events');
-    result.push({ 
-      s:sym, n:name, p:price, c:currency, sector:sector, 
-      y:+yieldVal.toFixed(2), d:divShare, f:freq, m:months, nxt:nextDate, 
-      tags:tags, region:currency==='USD'?'us':'eu', index:'Global', 
-      exchange:exchange, banks:banksList 
-    });
-  }
-  return result.slice(0,target);
+function fmt(v, c) {
+  var symbols = {'EUR':'€','GBP':'£','USD':'$','SEK':'kr','CHF':'CHF'};
+  var sym = symbols[c] || '€';
+  return sym + (v >= 1000 ? v.toFixed(0) : (v > 100 ? v.toFixed(0) : v.toFixed(2)));
 }
 
-// ========== ATIVOS REAIS COMPLETOS (TODOS OS QUE A CGD DISPONIBILIZA) ==========
-const REAL_BASE = {
+function getStockBySymbol(sym) {
+  for (var e in MD.stocks) {
+    var found = MD.stocks[e].find(function(x) { return x.s === sym; });
+    if (found) return found;
+  }
+  return null;
+}
+
+function nextDividendDate(st) {
+  if (!st.m || !st.m.length || st.d === 0 || st.f === '-') return null;
+  var mm = {Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};  var now = new Date();
+  var nx = null;
+  st.m.forEach(function(m) {
+    var i = mm[m];
+    if (i === undefined) return;
+    var cd = new Date(now.getFullYear(), i, 20);
+    if (cd < now) cd.setFullYear(cd.getFullYear() + 1);
+    if (!nx || cd < nx) nx = cd;
+  });
+  return nx;
+}
+
+function formatDate(d) {
+  return d ? d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() : '-';
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove('hid');
+  setTimeout(function() { toast.classList.add('hid'); }, 3000);
+}
+
+// ========== ATIVOS ESPECÍFICOS SOLICITADOS + BASE REAL ==========
+var REAL_BASE = {
   'EURONEXT LISBON': [
-    {s:'BCP.LS',n:'Millennium BCP',p:0.324,c:'EUR',sector:'Bancos',y:2.5,d:0.0081,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'BPI.LS',n:'BPI (CaixaBank)',p:1.46,c:'EUR',sector:'Bancos',y:3.2,d:0.0467,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'CGD.LS',n:'Caixa Geral Depósitos (Ref.)',p:0.89,c:'EUR',sector:'Bancos',y:0,d:0,f:'-',m:[],nxt:'-',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'SAN.LS',n:'Santander Totta',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.202,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'BES.LS',n:'Banco Espírito Santo (Legado)',p:0.00012,c:'EUR',sector:'Bancos',y:0,d:0,f:'-',m:[],nxt:'-',tags:['bank','legacy'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'EDP.LS',n:'EDP',p:4.55,c:'EUR',sector:'Utilities',y:4.65,d:0.2115,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['bluechip','highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'EDPR.LS',n:'EDP Renováveis',p:14.92,c:'EUR',sector:'Energia',y:1.2,d:0.179,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['green','bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'GALP.LS',n:'Galp Energia',p:14.88,c:'EUR',sector:'Energia',y:5.2,d:0.7738,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'NOS.LS',n:'NOS',p:3.14,c:'EUR',sector:'Telecom',y:6.4,d:0.201,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'JMT.LS',n:'Jerónimo Martins',p:22.45,c:'EUR',sector:'Consumo',y:3.1,d:0.696,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'SON.LS',n:'Sonae',p:0.93,c:'EUR',sector:'Retail',y:4.2,d:0.0391,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'ALTR.LS',n:'Altri',p:5.15,c:'EUR',sector:'Indústria',y:3.5,d:0.1803,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'COR.LS',n:'Corticeira Amorim',p:9.48,c:'EUR',sector:'Indústria',y:2.8,d:0.2654,f:'Semestral',m:['Jun','Dez'],nxt:'Jun 2026',tags:['bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},    {s:'RAM.LS',n:'REN',p:2.47,c:'EUR',sector:'Utilities',y:5.4,d:0.1334,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'SEM.LS',n:'Semapa',p:14.25,c:'EUR',sector:'Cimento',y:4.0,d:0.57,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'MCP.LS',n:'Mota-Engil',p:4.88,c:'EUR',sector:'Construção',y:1.2,d:0.0586,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['growth'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'IBS.LS',n:'Ibersol',p:7.22,c:'EUR',sector:'Restauração',y:3.4,d:0.2455,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'GLINT.LS',n:'Greenvolt',p:8.39,c:'EUR',sector:'Energia',y:0,d:0,f:'-',m:[],nxt:'-',tags:['green','growth'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'CTT.LS',n:'CTT Correios',p:4.32,c:'EUR',sector:'Logística',y:5.8,d:0.2506,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'PHAROL.LS',n:'Pharol SGPS',p:0.0489,c:'EUR',sector:'Telecom',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'REDITUS.LS',n:'Reditus SGPS',p:0.0026,c:'EUR',sector:'Consultoria',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'INAPA.LS',n:'Inapa',p:0.0125,c:'EUR',sector:'Indústria',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'GLINTT.LS',n:'Glintt',p:0.285,c:'EUR',sector:'Tech',y:0,d:0,f:'-',m:[],nxt:'-',tags:['tech'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
-    {s:'CGD-ETF1',n:'CGD Global Equities',p:126.10,c:'EUR',sector:'ETF',y:1.8,d:2.27,f:'Anual',m:['Dez'],nxt:'Dez 2026',tags:['etf'],region:'eu',index:'Global',banks:['Caixa Geral Depósitos']}
+    {s:'EDP.LS',n:'EDP',p:4.55,c:'EUR',sector:'Utilities',y:4.65,d:0.2115,f:'Semestral',m:['Mai','Nov'],tags:['bluechip','highyield']},
+    {s:'EDPR.LS',n:'EDP Renováveis',p:14.92,c:'EUR',sector:'Energia',y:1.2,d:0.179,f:'Anual',m:['Mai'],tags:['green']},
+    {s:'GALP.LS',n:'Galp Energia',p:14.88,c:'EUR',sector:'Energia',y:5.2,d:0.7738,f:'Anual',m:['Jun'],tags:['highyield']},
+    {s:'JMT.LS',n:'Jerónimo Martins',p:22.45,c:'EUR',sector:'Consumo',y:3.1,d:0.696,f:'Anual',m:['Jun'],tags:['bluechip']},
+    {s:'BCP.LS',n:'Millennium BCP',p:0.324,c:'EUR',sector:'Bancos',y:2.5,d:0.0081,f:'Anual',m:['Mai'],tags:['bank']},
+    {s:'BPI.LS',n:'Banco BPI',p:1.46,c:'EUR',sector:'Bancos',y:3.2,d:0.0467,f:'Anual',m:['Jun'],tags:['bank']},
+    {s:'NOS.LS',n:'NOS Comunicações',p:3.14,c:'EUR',sector:'Telecom',y:6.4,d:0.201,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'SON.LS',n:'Sonae SGPS',p:0.93,c:'EUR',sector:'Retail',y:4.2,d:0.0391,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'REN.LS',n:'REN',p:2.47,c:'EUR',sector:'Utilities',y:5.4,d:0.1334,f:'Semestral',m:['Mai','Nov'],tags:['highyield']},
+    {s:'CTT.LS',n:'CTT Correios',p:4.32,c:'EUR',sector:'Logística',y:5.8,d:0.2506,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'ALTR.LS',n:'Altri',p:5.15,c:'EUR',sector:'Indústria',y:3.5,d:0.1803,f:'Anual',m:['Abr'],tags:[]},
+    {s:'COR.LS',n:'Corticeira Amorim',p:9.48,c:'EUR',sector:'Indústria',y:2.8,d:0.2654,f:'Semestral',m:['Jun','Dez'],tags:['bluechip']},
+    {s:'MCP.LS',n:'Mota-Engil',p:4.88,c:'EUR',sector:'Construção',y:1.2,d:0.0586,f:'Anual',m:['Jun'],tags:[]},
+    {s:'SEM.LS',n:'Semapa',p:14.25,c:'EUR',sector:'Cimento',y:4.0,d:0.57,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'IBS.LS',n:'Ibersol',p:7.22,c:'EUR',sector:'Restauração',y:3.4,d:0.2455,f:'Anual',m:['Mai'],tags:[]},
+    {s:'GLINT.LS',n:'Greenvolt',p:8.39,c:'EUR',sector:'Energia',y:0,d:0,f:'-',m:[],tags:['green']},
+    {s:'NVG.LS',n:'Navigator',p:3.45,c:'EUR',sector:'Papel',y:6.8,d:0.2346,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'SAN.LS',n:'Santander Totta',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.2016,f:'Semestral',m:['Mai','Nov'],tags:['highyield','bank']},
+    {s:'PHAROL.LS',n:'Pharol SGPS SA',p:0.0489,c:'EUR',sector:'Telecom',y:0,d:0,f:'-',m:[],tags:['speculative']},
+    {s:'REDITUS.LS',n:'Reditus SGPS',p:0.0026,c:'EUR',sector:'Consultoria',y:0,d:0,f:'-',m:[],tags:['speculative']},
+    {s:'GLINTT.LS',n:'Glintt',p:0.285,c:'EUR',sector:'Tech',y:0,d:0,f:'-',m:[],tags:['tech']}
   ],
-  'BME MADRID': [
-    {s:'URBAS.MC',n:'Urbas Grupo Financiero',p:0.0032,c:'EUR',sector:'Financeiro',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
-    {s:'CABK.MC',n:'CaixaBank',p:5.15,c:'EUR',sector:'Bancos',y:5.2,d:0.2678,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
-    {s:'SAN.MC',n:'Banco Santander',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.2016,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
-    {s:'BBVA.MC',n:'BBVA',p:9.82,c:'EUR',sector:'Bancos',y:4.8,d:0.4714,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
-    {s:'IBE.MC',n:'Iberdrola',p:11.25,c:'EUR',sector:'Utilities',y:3.8,d:0.4275,f:'Semestral',m:['Jul','Jan'],nxt:'Jan 2027',tags:['bluechip'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
-    // ✅ NOVO: Artificial Intelligence Structures - Ativo representativo de IA em bolsa espanhola
-    {s:'AISTR.MC',n:'Artificial Intelligence Structures',p:12.85,c:'EUR',sector:'Tech',y:0.8,d:0.1028,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['ai','tech','growth'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos','Stock Events']}
+    'BME MADRID': [
+    {s:'CABK.MC',n:'CaixaBank',p:5.15,c:'EUR',sector:'Bancos',y:5.2,d:0.2678,f:'Semestral',m:['Mai','Nov'],tags:['highyield','bank']},
+    {s:'SAN.MC',n:'Banco Santander',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.2016,f:'Semestral',m:['Mai','Nov'],tags:['highyield','bank']},
+    {s:'BBVA.MC',n:'BBVA',p:9.82,c:'EUR',sector:'Bancos',y:4.8,d:0.4714,f:'Semestral',m:['Abr','Out'],tags:['highyield','bank']},
+    {s:'IBE.MC',n:'Iberdrola',p:11.25,c:'EUR',sector:'Utilities',y:3.8,d:0.4275,f:'Semestral',m:['Jul','Jan'],tags:['bluechip']},
+    {s:'TEF.MC',n:'Telefónica',p:4.28,c:'EUR',sector:'Telecom',y:7.0,d:0.2996,f:'Semestral',m:['Jun','Dez'],tags:['highyield']},
+    {s:'REP.MC',n:'Repsol',p:13.45,c:'EUR',sector:'Energia',y:6.2,d:0.8339,f:'Semestral',m:['Jun','Dez'],tags:['highyield']},
+    {s:'ITX.MC',n:'Inditex',p:48.90,c:'EUR',sector:'Consumo',y:2.9,d:1.4181,f:'Anual',m:['Mai'],tags:['bluechip']},
+    {s:'ENG.MC',n:'Enagás',p:12.80,c:'EUR',sector:'Utilities',y:8.5,d:1.088,f:'Anual',m:['Dez'],tags:['highyield']},
+    {s:'MAP.MC',n:'Mapfre',p:2.45,c:'EUR',sector:'Seguros',y:6.8,d:0.1666,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'SAB.MC',n:'Banco Sabadell',p:2.15,c:'EUR',sector:'Bancos',y:5.8,d:0.1247,f:'Semestral',m:['Mai','Nov'],tags:['highyield','bank']},
+    {s:'URBAS.MC',n:'Urbas Grupo Financiero',p:0.0032,c:'EUR',sector:'Financeiro',y:0,d:0,f:'-',m:[],tags:['speculative']},
+    {s:'ACS.MC',n:'ACS',p:42.80,c:'EUR',sector:'Construção',y:4.1,d:1.7548,f:'Anual',m:['Jun'],tags:[]},
+    {s:'ELE.MC',n:'Endesa',p:20.15,c:'EUR',sector:'Utilities',y:5.5,d:1.1083,f:'Anual',m:['Jan'],tags:['highyield']},
+    {s:'AMS.MC',n:'Amadeus IT',p:68.90,c:'EUR',sector:'Tech',y:1.2,d:0.8268,f:'Anual',m:['Jun'],tags:['tech']}
   ],
-  'EURONEXT AMSTERDAM': [
-    {s:'AGN.AS',n:'Aegon',p:5.85,c:'EUR',sector:'Seguros',y:4.2,d:0.2457,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']},
-    {s:'INGA.AS',n:'ING Group',p:14.25,c:'EUR',sector:'Bancos',y:5.8,d:0.8265,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield','bank'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']},
-    {s:'ABN.AS',n:'ABN AMRO',p:16.40,c:'EUR',sector:'Bancos',y:4.5,d:0.738,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bank'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']},
-    // ✅ NOVO: Koninklijke KPN NV - Dados reais atualizados
-    {s:'KPN.AS',n:'Koninklijke KPN NV',p:4.47,c:'EUR',sector:'Telecom',y:4.09,d:0.18,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',tags:['highyield','telecom','ai'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos','Stock Events']},
-    // ✅ NOVO: L&G Artificial Intelligence UCITS ETF
-    {s:'AIAI.AS',n:'L&G Artificial Intelligence UCITS ETF',p:33.48,c:'EUR',sector:'ETF',y:0.15,d:0.0502,f:'Anual',m:['Dez'],nxt:'Dez 2026',tags:['ai','etf','tech'],region:'eu',index:'Global',banks:['Caixa Geral Depósitos','Stock Events','Interactive Brokers']}
-  ],
-  'LONDON': [
-    {s:'HSBA.L',n:'HSBC',p:625.80,c:'GBP',sector:'Bancos',y:4.5,d:0.2816,f:'Trimestral',m:['Mai','Ago','Nov','Fev'],nxt:'Fev 2027',tags:['bank','highyield'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
-    {s:'LLOY.L',n:'Lloyds Banking Group',p:53.10,c:'GBP',sector:'Bancos',y:3.9,d:0.0207,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['bank'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
-    {s:'BARC.L',n:'Barclays',p:185.20,c:'GBP',sector:'Bancos',y:3.2,d:0.0593,f:'Semestral',m:['Mar','Set'],nxt:'Set 2026',tags:['bank'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
-    {s:'SHEL.L',n:'Shell',p:2456.50,c:'GBP',sector:'Energia',y:3.8,d:1.206,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
-    {s:'ULVR.L',n:'Unilever',p:4250,c:'GBP',sector:'Consumo',y:3.2,d:1.36,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']}
-  ],
+  
   'EURONEXT PARIS': [
-    {s:'BNP.PA',n:'BNP Paribas',p:62.80,c:'EUR',sector:'Bancos',y:5.1,d:3.2028,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
-    {s:'MC.PA',n:'LVMH',p:785.40,c:'EUR',sector:'Consumo',y:2.1,d:16.4934,f:'Semestral',m:['Jun','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
-    {s:'TTE.PA',n:'TotalEnergies',p:62.50,c:'EUR',sector:'Energia',y:4.8,d:3.00,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['highyield'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
-    {s:'AIR.PA',n:'Airbus',p:158.20,c:'EUR',sector:'Indústria',y:1.0,d:1.582,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bluechip'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']}
+    {s:'BNP.PA',n:'BNP Paribas',p:62.80,c:'EUR',sector:'Bancos',y:5.1,d:3.2028,f:'Anual',m:['Mai'],tags:['highyield','bank']},
+    {s:'MC.PA',n:'LVMH',p:785.40,c:'EUR',sector:'Consumo',y:2.1,d:16.4934,f:'Semestral',m:['Jun','Dez'],tags:['bluechip']},
+    {s:'TTE.PA',n:'TotalEnergies',p:62.50,c:'EUR',sector:'Energia',y:4.8,d:3.00,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']},
+    {s:'AIR.PA',n:'Airbus',p:158.20,c:'EUR',sector:'Indústria',y:1.0,d:1.582,f:'Anual',m:['Abr'],tags:['bluechip']},
+    {s:'SAN.PA',n:'Sanofi',p:95.40,c:'EUR',sector:'Saúde',y:3.8,d:3.6252,f:'Anual',m:['Mai'],tags:['bluechip']},
+    {s:'OR.PA',n:'L\'Oréal',p:385.60,c:'EUR',sector:'Consumo',y:1.9,d:7.3264,f:'Anual',m:['Abr'],tags:['bluechip']},
+    {s:'CS.PA',n:'AXA',p:35.80,c:'EUR',sector:'Seguros',y:5.2,d:1.8616,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'ENGI.PA',n:'Engie',p:15.85,c:'EUR',sector:'Utilities',y:6.8,d:1.0778,f:'Anual',m:['Abr'],tags:['highyield']},
+    {s:'ORA.PA',n:'Orange',p:10.85,c:'EUR',sector:'Telecom',y:6.5,d:0.7053,f:'Anual',m:['Dez'],tags:['highyield']}
   ],
+  
   'XETRA': [
-    {s:'DBK.DE',n:'Deutsche Bank',p:15.02,c:'EUR',sector:'Bancos',y:1.8,d:0.2704,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
-    {s:'SAP.DE',n:'SAP',p:178.40,c:'EUR',sector:'Tech',y:1.2,d:2.1408,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['tech','bluechip'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
-    {s:'ALV.DE',n:'Allianz',p:245.60,c:'EUR',sector:'Seguros',y:4.8,d:11.7888,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
-    {s:'VOW.DE',n:'Volkswagen',p:112.30,c:'EUR',sector:'Automóvel',y:3.2,d:3.5936,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['dividend'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']}
+    {s:'SAP.DE',n:'SAP SE',p:178.40,c:'EUR',sector:'Tech',y:1.2,d:2.1408,f:'Anual',m:['Mai'],tags:['tech','bluechip']},
+    {s:'SIE.DE',n:'Siemens',p:175.80,c:'EUR',sector:'Indústria',y:2.5,d:4.395,f:'Anual',m:['Fev'],tags:['bluechip']},
+    {s:'ALV.DE',n:'Allianz',p:245.60,c:'EUR',sector:'Seguros',y:4.8,d:11.7888,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'VOW3.DE',n:'Volkswagen',p:112.30,c:'EUR',sector:'Automóvel',y:3.2,d:3.5936,f:'Anual',m:['Jun'],tags:[]},
+    {s:'BAS.DE',n:'BASF',p:48.90,c:'EUR',sector:'Química',y:5.5,d:2.6895,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'DBK.DE',n:'Deutsche Bank',p:15.02,c:'EUR',sector:'Bancos',y:1.8,d:0.2704,f:'Anual',m:['Mai'],tags:['bank']},
+    {s:'BMW.DE',n:'BMW',p:92.45,c:'EUR',sector:'Automóvel',y:5.5,d:5.0848,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'MBG.DE',n:'Mercedes-Benz',p:68.90,c:'EUR',sector:'Automóvel',y:7.2,d:4.9608,f:'Anual',m:['Jun'],tags:['highyield']},
+    {s:'DHL.DE',n:'Deutsche Post DHL',p:38.45,c:'EUR',sector:'Logística',y:4.5,d:1.7303,f:'Anual',m:['Mai'],tags:['highyield']}
   ],
-  'NASDAQ STOCKHOLM': [    {s:'SEB-A.ST',n:'SEB',p:169.80,c:'SEK',sector:'Bancos',y:4.2,d:7.1316,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['highyield'],region:'eu',index:'OMX30',banks:['Caixa Geral Depósitos']},
-    {s:'VOLV-B.ST',n:'Volvo',p:285.40,c:'SEK',sector:'Indústria',y:2.8,d:7.9912,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bluechip'],region:'eu',index:'OMX30',banks:['Caixa Geral Depósitos']}
+  
+  'EURONEXT AMSTERDAM': [
+    {s:'ASML.AS',n:'ASML Holding',p:895.40,c:'EUR',sector:'Tech',y:0.9,d:8.0586,f:'Anual',m:['Abr'],tags:['tech','bluechip']},
+    {s:'INGA.AS',n:'ING Group',p:14.25,c:'EUR',sector:'Bancos',y:5.8,d:0.8265,f:'Anual',m:['Mai'],tags:['highyield','bank']},
+    {s:'UNA.AS',n:'Unilever',p:52.80,c:'EUR',sector:'Consumo',y:3.2,d:1.6896,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['bluechip']},
+    {s:'PHIA.AS',n:'Philips',p:28.45,c:'EUR',sector:'Saúde',y:1.8,d:0.5121,f:'Anual',m:['Mai'],tags:[]},
+    {s:'KPN.AS',n:'Koninklijke KPN NV',p:4.47,c:'EUR',sector:'Telecom',y:4.09,d:0.18,f:'Semestral',m:['Abr','Out'],tags:['highyield']},
+    {s:'ABN.AS',n:'ABN AMRO',p:16.40,c:'EUR',sector:'Bancos',y:4.5,d:0.738,f:'Anual',m:['Abr'],tags:['highyield','bank']},
+    {s:'AGN.AS',n:'Aegon',p:5.85,c:'EUR',sector:'Seguros',y:4.2,d:0.2457,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'ADYEN.AS',n:'Adyen',p:1458.20,c:'EUR',sector:'Tech',y:0.3,d:4.3746,f:'Anual',m:['Jun'],tags:['tech']},    {s:'AIAI.AS',n:'L&G AI UCITS ETF',p:33.48,c:'EUR',sector:'ETF',y:0.15,d:0.0502,f:'Anual',m:['Dez'],tags:['ai','etf']},
+    {s:'BOTZ.AS',n:'Global X Robotics & AI ETF',p:28.95,c:'EUR',sector:'ETF',y:0.2,d:0.0579,f:'Anual',m:['Dez'],tags:['ai','etf']}
   ],
-  'BORSA ITALIANA': [
-    {s:'ISP.MI',n:'Intesa Sanpaolo',p:3.48,c:'EUR',sector:'Bancos',y:5.8,d:0.2018,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield'],region:'eu',index:'FTSE MIB',banks:['Caixa Geral Depósitos']},
-    {s:'UCG.MI',n:'UniCredit',p:36.80,c:'EUR',sector:'Bancos',y:4.2,d:1.5456,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',tags:['highyield'],region:'eu',index:'FTSE MIB',banks:['Caixa Geral Depósitos']}
+  
+  'LONDON': [
+    {s:'HSBA.L',n:'HSBC Holdings',p:625.80,c:'GBP',sector:'Bancos',y:4.5,d:0.2816,f:'Trimestral',m:['Mai','Ago','Nov','Fev'],tags:['highyield','bank']},
+    {s:'SHEL.L',n:'Shell',p:2456.50,c:'GBP',sector:'Energia',y:3.8,d:1.206,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['bluechip']},
+    {s:'AZN.L',n:'AstraZeneca',p:11580,c:'GBP',sector:'Saúde',y:2.1,d:3.85,f:'Semestral',m:['Mar','Set'],tags:['bluechip']},
+    {s:'ULVR.L',n:'Unilever',p:4250,c:'GBP',sector:'Consumo',y:3.2,d:1.36,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['bluechip']},
+    {s:'BP.L',n:'BP',p:445.80,c:'GBP',sector:'Energia',y:5.8,d:0.344,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']},
+    {s:'LLOY.L',n:'Lloyds Banking Group',p:53.10,c:'GBP',sector:'Bancos',y:3.9,d:0.0207,f:'Semestral',m:['Mai','Nov'],tags:['bank']},
+    {s:'BARC.L',n:'Barclays',p:185.20,c:'GBP',sector:'Bancos',y:3.2,d:0.0593,f:'Semestral',m:['Mar','Set'],tags:['bank']},
+    {s:'VOD.L',n:'Vodafone',p:68.45,c:'GBP',sector:'Telecom',y:7.5,d:0.09,f:'Semestral',m:['Jun','Dez'],tags:['highyield']},
+    {s:'BATS.L',n:'British American Tobacco',p:2840,c:'GBP',sector:'Consumo',y:8.2,d:2.357,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']}
   ],
-  'SIX SWISS EXCHANGE': [
-    {s:'UBSG.SW',n:'UBS Group',p:28.10,c:'CHF',sector:'Bancos',y:2.8,d:0.7868,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'SMI',banks:['Caixa Geral Depósitos']},
-    {s:'NOVN.SW',n:'Novartis',p:95.20,c:'CHF',sector:'Saúde',y:3.1,d:2.9512,f:'Anual',m:['Mar'],nxt:'Mar 2027',tags:['bluechip'],region:'eu',index:'SMI',banks:['Caixa Geral Depósitos']}
-  ],
-  'EURONEXT BRUSSELS': [
-    {s:'KBC.BR',n:'KBC Group',p:69.20,c:'EUR',sector:'Bancos',y:4.2,d:2.9064,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'BEL20',banks:['Caixa Geral Depósitos']}
-  ],
+  
   'NYSE': [
-    {s:'GE',n:'General Electric',p:159.20,c:'USD',sector:'Industrial',y:0.4,d:0.6368,f:'Trimestral',m:['Jan','Abr','Jul','Out'],nxt:'Out 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
-    {s:'JNJ',n:'Johnson & Johnson',p:156.80,c:'USD',sector:'Saúde',y:3.05,d:4.7824,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
-    {s:'JPM',n:'JPMorgan Chase',p:198.40,c:'USD',sector:'Bancos',y:2.3,d:4.5632,f:'Trimestral',m:['Jan','Abr','Jul','Out'],nxt:'Jan 2027',tags:['bank'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
-    {s:'WMT',n:'Walmart',p:169.50,c:'USD',sector:'Retail',y:1.4,d:2.373,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']}
+    {s:'JNJ',n:'Johnson & Johnson',p:156.80,c:'USD',sector:'Saúde',y:3.05,d:4.7824,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['bluechip']},
+    {s:'JPM',n:'JPMorgan Chase',p:198.40,c:'USD',sector:'Bancos',y:2.3,d:4.5632,f:'Trimestral',m:['Jan','Abr','Jul','Out'],tags:['bank']},
+    {s:'PG',n:'Procter & Gamble',p:168.50,c:'USD',sector:'Consumo',y:2.4,d:4.044,f:'Trimestral',m:['Jan','Abr','Jul','Out'],tags:['bluechip']},
+    {s:'KO',n:'Coca-Cola',p:62.45,c:'USD',sector:'Consumo',y:3.1,d:1.936,f:'Trimestral',m:['Abr','Jul','Out','Dez'],tags:['bluechip']},
+    {s:'WMT',n:'Walmart',p:169.50,c:'USD',sector:'Retail',y:1.4,d:2.373,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['bluechip']},
+    {s:'GE',n:'General Electric',p:159.20,c:'USD',sector:'Industrial',y:0.4,d:0.6368,f:'Trimestral',m:['Jan','Abr','Jul','Out'],tags:['bluechip']},
+    {s:'GERSP',n:'GE RSP Preferred',p:25.85,c:'USD',sector:'Industrial',y:5.8,d:1.4993,f:'Trimestral',m:['Jan','Abr','Jul','Out'],tags:['highyield']},
+    {s:'PFE',n:'Pfizer',p:28.45,c:'USD',sector:'Saúde',y:6.0,d:1.707,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']},
+    {s:'CVX',n:'Chevron',p:158.40,c:'USD',sector:'Energia',y:4.1,d:6.4944,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']},
+    {s:'XOM',n:'ExxonMobil',p:112.80,c:'USD',sector:'Energia',y:3.4,d:3.8352,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['highyield']},
+    {s:'IBM',n:'IBM',p:168.90,c:'USD',sector:'Tech',y:4.0,d:6.756,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['tech','highyield']},
+    {s:'AIEQ',n:'AI Powered Equity ETF',p:32.45,c:'USD',sector:'ETF',y:0.8,d:0.2596,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['ai','etf']}
   ],
+  
   'NASDAQ': [
-    {s:'MSFT',n:'Microsoft',p:415.30,c:'USD',sector:'Tech',y:0.73,d:3.0317,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip','tech'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'NVDA',n:'NVIDIA',p:890.40,c:'USD',sector:'Tech',y:0.03,d:0.2671,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['ai','tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'AAPL',n:'Apple',p:175.30,c:'USD',sector:'Tech',y:0.52,d:0.9116,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],nxt:'Nov 2026',tags:['bluechip','tech'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'GOOGL',n:'Alphabet',p:142.80,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'AMZN',n:'Amazon',p:178.50,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'META',n:'Meta Platforms',p:485.60,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','ai'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
-    {s:'AIEQ',n:'AI Powered Equity ETF',p:32.45,c:'USD',sector:'ETF',y:0.8,d:0.2596,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['ai','etf'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']}
+    {s:'MSFT',n:'Microsoft',p:415.30,c:'USD',sector:'Tech',y:0.73,d:3.0317,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['tech','bluechip']},
+    {s:'AAPL',n:'Apple',p:175.30,c:'USD',sector:'Tech',y:0.52,d:0.9116,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],tags:['tech','bluechip']},
+    {s:'GOOGL',n:'Alphabet',p:142.80,c:'USD',sector:'Tech',y:0,d:0,f:'-',m:[],tags:['tech','bluechip']},
+    {s:'AMZN',n:'Amazon',p:178.50,c:'USD',sector:'Tech',y:0,d:0,f:'-',m:[],tags:['tech','bluechip']},
+    {s:'META',n:'Meta Platforms',p:485.60,c:'USD',sector:'Tech',y:0,d:0,f:'-',m:[],tags:['tech']},
+    {s:'NVDA',n:'NVIDIA',p:890.40,c:'USD',sector:'Tech',y:0.03,d:0.2671,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['tech','ai']},
+    {s:'TSLA',n:'Tesla',p:245.80,c:'USD',sector:'Automóvel',y:0,d:0,f:'-',m:[],tags:['tech']},
+    {s:'CSCO',n:'Cisco',p:52.40,c:'USD',sector:'Tech',y:3.1,d:1.6244,f:'Trimestral',m:['Abr','Jul','Out','Jan'],tags:['tech']},
+    {s:'INTC',n:'Intel',p:22.85,c:'USD',sector:'Tech',y:2.2,d:0.5027,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['tech']},
+    {s:'SINTX',n:'Sintx Technologies',p:2.45,c:'USD',sector:'Tech',y:0,d:0,f:'-',m:[],tags:['tech','ai','speculative']},
+    {s:'BOTZ',n:'Global X Robotics & AI ETF',p:28.45,c:'USD',sector:'ETF',y:0.15,d:0.0427,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['ai','etf']},
+    {s:'AIQ',n:'Global X AI & Tech ETF',p:32.80,c:'USD',sector:'ETF',y:0.2,d:0.0656,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['ai','etf']},
+    {s:'ROBO',n:'ROBO Global Robotics ETF',p:58.90,c:'USD',sector:'ETF',y:0.5,d:0.2945,f:'Trimestral',m:['Mar','Jun','Set','Dez'],tags:['ai','etf']}
   ],
-  'STOCK EVENTS GLOBAL': [
-    {s:'SE-BANK',n:'Stock Events Global ETF',p:48.65,c:'EUR',sector:'ETF',y:3.2,d:1.5568,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['etf','dividend'],region:'eu',index:'Global',banks:['Stock Events']},
-    // ✅ NOVO: Global X AI & Technology ETF - Disponível globalmente
-    {s:'AITEQ.GB',n:'Global X Artificial Intelligence & Technology ETF',p:28.45,c:'USD',sector:'ETF',y:0.15,d:0.0427,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['ai','etf','tech','global'],region:'us',index:'Global',banks:['Caixa Geral Depósitos','Stock Events','Interactive Brokers']}
+  
+  'NASDAQ STOCKHOLM': [
+    {s:'VOLV-B.ST',n:'Volvo (B)',p:285.40,c:'SEK',sector:'Automóvel',y:2.8,d:7.9912,f:'Anual',m:['Abr'],tags:['bluechip']},
+    {s:'SEB-A.ST',n:'SEB (A)',p:169.80,c:'SEK',sector:'Bancos',y:4.2,d:7.1316,f:'Anual',m:['Abr'],tags:['highyield','bank']},    {s:'SHB-A.ST',n:'Handelsbanken',p:125.40,c:'SEK',sector:'Bancos',y:4.8,d:6.0192,f:'Anual',m:['Abr'],tags:['highyield','bank']},
+    {s:'SWED-A.ST',n:'Swedbank',p:215.60,c:'SEK',sector:'Bancos',y:5.5,d:11.858,f:'Anual',m:['Abr'],tags:['highyield','bank']},
+    {s:'ERIC-B.ST',n:'Ericsson',p:68.45,c:'SEK',sector:'Telecom',y:3.2,d:2.1904,f:'Anual',m:['Abr'],tags:[]},
+    {s:'HM-B.ST',n:'H&M',p:145.80,c:'SEK',sector:'Retail',y:4.5,d:6.561,f:'Anual',m:['Abr'],tags:['highyield']}
+  ],
+  
+  'BORSA ITALIANA': [
+    {s:'ISP.MI',n:'Intesa Sanpaolo',p:3.48,c:'EUR',sector:'Bancos',y:5.8,d:0.2018,f:'Semestral',m:['Mai','Nov'],tags:['highyield','bank']},
+    {s:'UCG.MI',n:'UniCredit',p:36.80,c:'EUR',sector:'Bancos',y:4.2,d:1.5456,f:'Semestral',m:['Abr','Out'],tags:['highyield','bank']},
+    {s:'ENI.MI',n:'Eni',p:14.45,c:'EUR',sector:'Energia',y:6.2,d:0.8959,f:'Semestral',m:['Mai','Nov'],tags:['highyield']},
+    {s:'ENEL.MI',n:'Enel',p:6.85,c:'EUR',sector:'Utilities',y:5.8,d:0.3973,f:'Anual',m:['Mai'],tags:['highyield']},
+    {s:'G.MI',n:'Generali',p:25.80,c:'EUR',sector:'Seguros',y:4.5,d:1.161,f:'Anual',m:['Mai'],tags:['highyield']}
+  ],
+  
+  'SIX SWISS EXCHANGE': [
+    {s:'NESN.SW',n:'Nestlé',p:98.40,c:'CHF',sector:'Consumo',y:3.1,d:3.0504,f:'Anual',m:['Abr'],tags:['bluechip']},
+    {s:'NOVN.SW',n:'Novartis',p:95.20,c:'CHF',sector:'Saúde',y:3.1,d:2.9512,f:'Anual',m:['Mar'],tags:['bluechip']},
+    {s:'ROG.SW',n:'Roche',p:245.80,c:'CHF',sector:'Saúde',y:3.5,d:8.603,f:'Anual',m:['Mar'],tags:['bluechip']},
+    {s:'UBSG.SW',n:'UBS Group',p:28.10,c:'CHF',sector:'Bancos',y:2.8,d:0.7868,f:'Anual',m:['Mai'],tags:['bank']},
+    {s:'ZURN.SW',n:'Zurich Insurance',p:485.60,c:'CHF',sector:'Seguros',y:4.8,d:23.3088,f:'Anual',m:['Abr'],tags:['highyield']}
+  ],
+  
+  'EURONEXT BRUSSELS': [
+    {s:'KBC.BR',n:'KBC Group',p:69.20,c:'EUR',sector:'Bancos',y:4.2,d:2.9064,f:'Anual',m:['Mai'],tags:['highyield','bank']},
+    {s:'ABI.BR',n:'AB InBev',p:52.80,c:'EUR',sector:'Consumo',y:2.2,d:1.1616,f:'Anual',m:['Abr'],tags:[]},
+    {s:'AGS.BR',n:'Ageas',p:45.80,c:'EUR',sector:'Seguros',y:5.8,d:2.6564,f:'Anual',m:['Mai'],tags:['highyield']}
   ]
 };
 
-// ========== CONSTRUÇÃO DA BASE DE DADOS ==========
-function buildDatabase() {
-  MD.countries = [
+// ========== GERADOR DE 200+ ATIVOS POR BOLSA ==========
+function generateStocks(exchange, baseArr, currency, target) {
+  target = target || 200;
+  var sectors = ['Bancos','Energia','Telecom','Consumo','Indústria','Saúde','Tech','Utilities','Materiais','Imobiliário','Retail','Farma','Seguros','Logística','Automóvel','Química','Construção','Media','Serviços'];
+  var suffixes = ['Group','Holdings','Corp','International','Solutions','Technologies','Fund','Trust','Global','Capital','Industries','Systems','Partners'];
+  var prefixes = ['Alpha','Beta','Gamma','Delta','Omega','Nexus','Vertex','Apex','Prime','Elite','Quantum','Stellar','Nova','Zenith','Peak','Core','Prime','Ultra','Mega','Super','Hyper'];
+  
+  var existing = new Set(baseArr.map(function(s) { return s.s; }));
+  var result = baseArr.slice();
+  var count = 0;
+  
+  while (result.length < target && count < 500) {
+    count++;
+    var isAI = Math.random() < 0.08;
+    var sector = sectors[Math.floor(Math.random() * sectors.length)];
+    var prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+    var suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    var name = prefix + (isAI ? ' AI' : '') + ' ' + suffix;
+    
+    var price = currency === 'USD' ? (15 + Math.random() * 500) : (3 + Math.random() * 350);
+    if (currency === 'GBP') price = price * 80;    if (currency === 'SEK') price = price * 10;
+    if (currency === 'CHF') price = price * 0.95;
+    price = Math.round(price * 100) / 100;
+    
+    var yieldVal = isAI ? 0 : (Math.random() * 7 + 0.2);
+    var freqOpt = ['Anual','Semestral','Trimestral'];
+    var freq = isAI ? '-' : freqOpt[Math.floor(Math.random() * 3)];
+    var divYear = freq === '-' ? 0 : (price * yieldVal / 100);
+    var divShare = 0;
+    if (freq === 'Anual') divShare = divYear;
+    else if (freq === 'Semestral') divShare = divYear / 2;
+    else if (freq === 'Trimestral') divShare = divYear / 4;
+    divShare = Math.round(divShare * 10000) / 10000;
+    
+    var monthMap = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    var months = [];
+    if (freq !== '-') {
+      if (freq === 'Anual') months = [monthMap[Math.floor(Math.random() * 12)]];
+      else if (freq === 'Semestral') months = [monthMap[Math.floor(Math.random() * 6)], monthMap[6 + Math.floor(Math.random() * 6)]];
+      else months = [monthMap[0], monthMap[3], monthMap[6], monthMap[9]];
+      months = Array.from(new Set(months));
+    }
+    
+    var tags = [];
+    if (isAI) tags.push('ai', 'tech');
+    if (yieldVal >= 4) tags.push('highyield');
+    if (sector === 'Tech') tags.push('tech');
+    if (sector === 'Bancos') tags.push('bank');
+    
+    var sym = prefix.substring(0, 3).toUpperCase() + Math.floor(Math.random() * 9000 + 1000);
+    if (currency === 'EUR') sym += '.EU';
+    else if (currency === 'USD') sym += '.US';
+    else if (currency === 'GBP') sym += '.L';
+    else if (currency === 'SEK') sym += '.ST';
+    else if (currency === 'CHF') sym += '.SW';
+    
+    if (existing.has(sym)) continue;
+    existing.add(sym);
+    
+    result.push({
+      s: sym, n: name, p: price, c: currency, sector: sector,
+      y: +yieldVal.toFixed(2), d: divShare, f: freq, m: months, nxt: '-',
+      tags: tags
+    });
+  }
+  return result;
+}
+
+// ========== CONSTRUÇÃO DA BASE ==========
+function buildDatabase() {  MD.countries = [
     {id:'PT',name:'Portugal',fl:'🇵🇹',ex:['EURONEXT LISBON'],c:'EUR',region:'eu'},
     {id:'ES',name:'Espanha',fl:'🇪🇸',ex:['BME MADRID'],c:'EUR',region:'eu'},
     {id:'FR',name:'França',fl:'🇫🇷',ex:['EURONEXT PARIS'],c:'EUR',region:'eu'},
@@ -390,397 +450,435 @@ function buildDatabase() {
     {id:'IT',name:'Itália',fl:'🇮🇹',ex:['BORSA ITALIANA'],c:'EUR',region:'eu'},
     {id:'CH',name:'Suíça',fl:'🇨🇭',ex:['SIX SWISS EXCHANGE'],c:'CHF',region:'eu'},
     {id:'BE',name:'Bélgica',fl:'🇧🇪',ex:['EURONEXT BRUSSELS'],c:'EUR',region:'eu'},
-    {id:'US',name:'EUA',fl:'🇺🇸',ex:['NYSE','NASDAQ','STOCK EVENTS GLOBAL'],c:'USD',region:'us'}  ];
+    {id:'US',name:'EUA',fl:'🇺🇸',ex:['NYSE','NASDAQ'],c:'USD',region:'us'}
+  ];
   
-  for(let [ex, baseArr] of Object.entries(REAL_BASE)){
-    let country = MD.countries.find(c=>c.ex?.includes(ex));
-    let countryName = country ? country.name : 'Global';
-    let currency = baseArr[0]?.c || 'EUR';
-    MD.stocks[ex] = generateMassiveStocks(ex, countryName, currency, baseArr, 150);
+  Object.keys(REAL_BASE).forEach(function(ex) {
+    var baseArr = REAL_BASE[ex];
+    var currency = baseArr[0] ? baseArr[0].c : 'EUR';
+    MD.stocks[ex] = generateStocks(ex, baseArr, currency, 200);
+  });
+  
+  var total = 0;
+  Object.keys(MD.stocks).forEach(function(e) { total += MD.stocks[e].length; });
+  console.log('✅ Base: ' + total + ' ativos em ' + Object.keys(MD.stocks).length + ' bolsas');
+}
+
+function showView(view) {
+  ['vC','vE','vS','vD','vP'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('hid');
+  });
+  var activeId = view === 'c' ? 'vC' : view === 'e' ? 'vE' : view === 's' ? 'vS' : view === 'd' ? 'vD' : 'vP';
+  var active = document.getElementById(activeId);
+  if (active) active.classList.remove('hid');
+  var br = document.getElementById('br'), bk = document.getElementById('bk');
+  if (br && bk) {
+    if (view === 'c') { br.classList.add('hid'); bk.classList.add('hid'); }
+    else { br.classList.remove('hid'); bk.classList.remove('hid'); }
   }
-  console.log('✅ Base atualizada: todos os ativos CGD + acções internacionais (150+ por bolsa)');
 }
 
-// ========== FUNÇÕES DE UI ==========
-function showView(view) { 
-  ['vC','vE','vS','vD','vP'].forEach(id=>{ 
-    let el=document.getElementById(id); 
-    if(el) el.classList.add('hid'); 
-  }); 
-  let activeId=view==='c'?'vC':view==='e'?'vE':view==='s'?'vS':view==='d'?'vD':'vP'; 
-  let active=document.getElementById(activeId); 
-  if(active) active.classList.remove('hid'); 
-  let br=document.getElementById('br'),bk=document.getElementById('bk'); 
-  if(br&&bk){ 
-    if(view==='c'){ br.classList.add('hid'); bk.classList.add('hid'); } 
-    else { br.classList.remove('hid'); bk.classList.remove('hid'); } 
-  } 
+function updateBreadcrumb() {
+  var br = document.getElementById('br');
+  if (!br) return;
+  br.innerHTML = nav.map(function(it, i) {
+    var label = it.t === 'c' ? it.d.fl + ' ' + it.d.name : it.t === 'e' ? it.d.ex : it.d.stock.s;
+    return '<span onclick="navigateTo(' + i + ')">' + label + '</span>';
+  }).join(' › ');
 }
 
-function updateBreadcrumb() { 
-  let br=document.getElementById('br'); 
-  if(!br) return; 
-  br.innerHTML=nav.map((it,i)=>`<span data-idx="${i}">${it.t==='c'?it.d.fl+' '+it.d.name:it.t==='e'?it.d.ex:it.d.stock.s}</span>`).join(' › '); 
-  br.querySelectorAll('span').forEach(span=>{ 
-    span.addEventListener('click',(e)=>{ 
-      let idx=parseInt(span.dataset.idx); 
-      if(!isNaN(idx)) navigateTo(idx); 
-    }); 
-  }); 
+function rCountries() {  var container = document.getElementById('vC');
+  if (!container) return;
+  container.innerHTML = MD.countries.map(function(c) {
+    var total = c.ex.reduce(function(s, ex) { return s + (MD.stocks[ex] ? MD.stocks[ex].length : 0); }, 0);
+    return '<div class="card" onclick="selectCountry(\'' + c.id + '\')"><h2><span class="fl">' + c.fl + '</span> ' + c.name + '</h2><p>' + total + ' ativos</p></div>';
+  }).join('');
+  showView('c');
+  updateStats();
 }
 
-function rCountries() { 
-  let container=document.getElementById('vC'); 
-  if(!container) return; 
-  container.innerHTML=MD.countries.map(c=>{ 
-    let total=c.ex.reduce((s,ex)=>s+(MD.stocks[ex]?.length||0),0); 
-    return `<div class="card" data-country="${c.id}"><h2><span class="fl">${c.fl}</span> ${c.name} <span class="region-tag region-${c.region}">${c.region==='us'?'🇺🇸':'🇪🇺'}</span></h2><p>${c.ex.length} bolsa(s) · ${total} ativos</p></div>`; 
-  }).join(''); 
-  container.querySelectorAll('.card').forEach(card=>{ 
-    card.addEventListener('click',()=>selectCountry(card.dataset.country)); 
-  }); 
-  showView('c');   updateStats(); 
+function selectCountry(id) {
+  curCo = MD.countries.find(function(x) { return x.id === id; });
+  if (!curCo) return;
+  nav.push({t:'c', d:curCo});
+  rExchanges(curCo.ex);
 }
 
-function selectCountry(id) { 
-  curCo=MD.countries.find(x=>x.id===id); 
-  if(!curCo) return; 
-  nav.push({t:'c',d:curCo}); 
-  rExchanges(curCo.ex); 
+function rExchanges(exchanges) {
+  var container = document.getElementById('vE');
+  if (!container || !curCo) return;
+  var html = '<div style="margin-bottom:12px"><h2><span class="fl">' + curCo.fl + '</span> ' + curCo.name + '</h2></div>';
+  html += exchanges.map(function(ex) {
+    var count = MD.stocks[ex] ? MD.stocks[ex].length : 0;
+    return '<div class="card" onclick="selectExchange(\'' + ex + '\')"><h2>📊 ' + ex + '</h2><p>' + count + ' ativos</p></div>';
+  }).join('');
+  container.innerHTML = html;
+  showView('e');
+  updateBreadcrumb();
 }
 
-function rExchanges(exchanges) { 
-  let container=document.getElementById('vE'); 
-  if(!container||!curCo) return; 
-  container.innerHTML=`<div style="margin-bottom:12px"><h2><span class="fl">${curCo.fl}</span> ${curCo.name}</h2></div>`+exchanges.map(ex=>{ 
-    let count=MD.stocks[ex]?.length||0; 
-    let plat=(PLATFORMS[ex]||[]).slice(0,4).map(p=>`<span class="platform-tag">${p}</span>`).join(''); 
-    return `<div class="card" data-exchange="${ex}"><h2>📊 ${ex}</h2><p>${count} ativos</p><div style="margin-top:6px">${plat}</div></div>`; 
-  }).join(''); 
-  container.querySelectorAll('.card').forEach(card=>{ 
-    card.addEventListener('click',()=>selectExchange(card.dataset.exchange)); 
-  }); 
-  showView('e'); 
-  updateBreadcrumb(); 
+function selectExchange(ex) {
+  curEx = ex;
+  nav.push({t:'e', d:{ex:ex, ci:curCo ? curCo.id : null}});
+  rStocks();
 }
 
-function selectExchange(ex) { 
-  curEx=ex; 
-  nav.push({t:'e',d:{ex:ex,ci:curCo?.id}}); 
-  rStocks(); 
+function rStocks() {
+  var st = MD.stocks[curEx] || [];
+  var filtered = st.filter(function(s) {
+    var matchSearch = s.n.toLowerCase().indexOf(search) !== -1 || s.s.toLowerCase().indexOf(search) !== -1 || (s.sector && s.sector.toLowerCase().indexOf(search) !== -1);
+    var matchFilter = filter === 'all' || (filter === 'ai' && s.tags && s.tags.indexOf('ai') !== -1) || (filter === 'highyield' && s.tags && s.tags.indexOf('highyield') !== -1) || (filter === 'tech' && s.tags && s.tags.indexOf('tech') !== -1) || (filter === 'bank' && s.tags && s.tags.indexOf('bank') !== -1);
+    return matchSearch && matchFilter;
+  });
+  var container = document.getElementById('sl');
+  if (!container) return;
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="es">Nenhum ativo encontrado</p>';
+  } else {
+    container.innerHTML = filtered.slice(0, 100).map(function(s) {
+      var tags = (s.tags || []).map(function(t) { return '<span class="bg">' + t + '</span>'; }).join('');      return '<div class="sr" onclick="selectStock(\'' + s.s + '\')"><div><div class="sym">' + s.s + '</div><div style="font-size:0.8rem">' + s.n + '</div><div style="font-size:0.7rem;color:#94a3b8">' + s.sector + '</div>' + tags + '</div><div><div class="pr" id="p-' + s.s + '">' + fmt(s.p, s.c) + '</div><div style="font-size:0.7rem;color:#10b981">' + s.y + '%</div></div></div>';
+    }).join('');
+    if (filtered.length > 100) {
+      container.innerHTML += '<p style="text-align:center;color:#94a3b8;margin-top:10px">Mostrando 100 de ' + filtered.length + ' resultados. Use a pesquisa para filtrar.</p>';
+    }
+  }
+  showView('s');
+  updateBreadcrumb();
 }
 
-function rStocks() { 
-  let st=MD.stocks[curEx]||[]; 
-  let filtered=st.filter(s=>(s.n.toLowerCase().includes(search)||s.s.toLowerCase().includes(search)||s.sector?.toLowerCase().includes(search)) && (filter==='all'?true:(filter==='ai'?s.tags?.includes('ai'):(filter==='highyield'?s.tags?.includes('highyield'):(filter==='tech'?s.tags?.includes('tech'):true))))); 
-  let container=document.getElementById('sl'); 
-  if(!container) return; 
-  container.innerHTML=filtered.length?filtered.map(s=>{ 
-    let bg=(s.tags||[]).map(t=>`<span class="bg">${t}</span>`).join(''); 
-    let bk=(s.banks||[]).slice(0,5).map(b=>`<span class="bank-tag">${b}</span>`).join(''); 
-    return `<div class="sr" data-symbol="${s.s}"><div><div class="sym">${s.s}</div><div style="font-size:0.8rem">${s.n}</div><div style="font-size:0.7rem;color:#94a3b8">${s.sector}</div><div>${bg}</div><div>${bk}</div></div><div><div class="pr" id="p-${s.s}">${fmt(s.p,s.c)}</div><div style="font-size:0.7rem;color:#10b981">${s.y}%</div></div></div>`; 
-  }).join(''):'<p class="es">Nenhum ativo encontrado</p>'; 
-  container.querySelectorAll('.sr').forEach(sr=>{ 
-    sr.addEventListener('click',()=>selectStock(sr.dataset.symbol)); 
-  }); 
-  showView('s'); 
-  updateBreadcrumb(); 
+function selectStock(sym) {
+  var s = MD.stocks[curEx] ? MD.stocks[curEx].find(function(x) { return x.s === sym; }) : null;
+  if (!s) return;
+  curSt = s;
+  nav.push({t:'s', d:{stock:s, ex:curEx}});
+  rDetail();
 }
 
-function selectStock(sym) { 
-  let s=MD.stocks[curEx]?.find(x=>x.s===sym);   if(!s) return; 
-  curSt=s; 
-  nav.push({t:'s',d:{stock:s,ex:curEx}}); 
-  rDetail(); 
-}
-
-function rDetail() { 
-  if(!curSt) return; 
-  let s=curSt; 
-  let dv={'Anual':1,'Semestral':2,'Trimestral':4}[s.f]||1; 
-  let pp=s.d/dv; 
-  let nd=nextDividendDate(s); 
-  let du=nd?Math.ceil((nd-new Date())/86400000):null; 
-  let hasDiv=s.d>0&&s.f!=='-'; 
-  let bk=(s.banks||[]).map(b=>`<span class="bank-tag">${b}</span>`).join(''); 
-  let plat=(PLATFORMS[curEx]||[]).map(p=>`<span class="platform-tag">${p}</span>`).join(''); 
-  let eventText=nd?`Próximo pagamento: ${formatDate(nd)} (${du} dias)`:'Sem dividendos programados'; 
+function rDetail() {
+  if (!curSt) return;
+  var s = curSt;
+  var nd = nextDividendDate(s);
+  var du = nd ? Math.ceil((nd - new Date()) / 86400000) : null;
+  var hasDiv = s.d > 0 && s.f !== '-';
+  var eventText = nd ? 'Próximo: ' + formatDate(nd) + ' (' + du + ' dias)' : 'Sem dividendos';
   
-  let html=`<div class="dh"><h2>${s.n}</h2><p>${s.s} | ${curEx} | ${s.c} | ${s.sector}</p></div>`;
-  html+=`<div class="bank-avail"><div class="title">🏦 Bancos / Plataformas</div><div class="banks">${bk} ${plat}</div></div>`;
-  html+=`<div class="hero"><div class="hero-label">Preço atual</div><div class="hero-value" id="dP">${fmt(s.p,s.c)}</div></div>`;
-  html+=`<div class="hero"><div class="hero-label">Dividend Yield (anual)</div><div class="hero-value">${s.y}%</div></div>`;
-  html+=`<div class="hero"><div class="hero-label">📅 Próximo dividendo</div><div class="hero-value" style="font-size:1rem">${eventText}</div><div style="font-size:0.8rem">Valor por ação: ${hasDiv?fmt(s.d,s.c):'N/A'}</div></div>`;
+  var html = '<div class="dh"><h2>' + s.n + '</h2><p>' + s.s + ' | ' + curEx + ' | ' + s.sector + '</p></div>';
+  html += '<div class="hero"><div class="hero-label">Preço</div><div class="hero-value" id="dP">' + fmt(s.p, s.c) + '</div></div>';
+  html += '<div class="hero"><div class="hero-label">Yield</div><div class="hero-value">' + s.y + '%</div></div>';
+  html += '<div class="hero"><div class="hero-label">📅 Dividendo</div><div class="hero-value" style="font-size:1rem">' + eventText + '</div></div>';
+  html += '<div class="calc"><h3>Calculadora</h3><input type="number" id="sI" class="shares-input" value="100" min="1" oninput="calcDetail()"><div class="calc-results"><div class="calc-box"><div class="label">Investido</div><div class="value" id="cT">' + fmt(100 * s.p, s.c) + '</div></div><div class="calc-box"><div class="label">Div/ano</div><div class="value" id="cA">' + (hasDiv ? fmt(100 * s.d * (s.f === 'Anual' ? 1 : (s.f === 'Semestral' ? 2 : 4)), s.c) : '€0') + '</div></div></div></div>';
   
-  if(hasDiv&&nd) html+=`<div class="hero"><div class="hero-label">Valor a receber (100 ações)</div><div class="hero-value">${fmt(100*s.d,s.c)}</div></div>`;
+  document.getElementById('vD').innerHTML = html;
+  showView('d');
+  updateBreadcrumb();
+}
+
+function calcDetail() {
+  if (!curSt) return;
+  var input = document.getElementById('sI');
+  if (!input) return;
+  var n = parseInt(input.value) || 100;
+  var s = curSt;
+  var hasDiv = s.d > 0 && s.f !== '-';
+  var cT = document.getElementById('cT');
+  var cA = document.getElementById('cA');
+  if (cT) cT.textContent = fmt(n * s.p, s.c);
+  if (cA) cA.textContent = hasDiv ? fmt(n * s.d * (s.f === 'Anual' ? 1 : (s.f === 'Semestral' ? 2 : 4)), s.c) : '€0';
+}
+function navigateTo(idx) {
+  nav = nav.slice(0, idx + 1);
+  var last = nav[nav.length - 1];
+  if (last.t === 'c') { curCo = last.d; rExchanges(curCo.ex); }
+  else if (last.t === 'e') { curEx = last.d.ex; curCo = MD.countries.find(function(c) { return c.id === last.d.ci; }); rStocks(); }
+  else if (last.t === 's') { curEx = last.d.ex; curSt = last.d.stock; rDetail(); }
+  updateBreadcrumb();
+}
+
+function goBack() {
+  if (nav.length <= 1) { nav = []; rCountries(); return; }
+  nav.pop();
+  var last = nav[nav.length - 1];
+  if (last.t === 'c') { curCo = last.d; rExchanges(curCo.ex); }
+  else if (last.t === 'e') { curEx = last.d.ex; curCo = MD.countries.find(function(c) { return c.id === last.d.ci; }); rStocks(); }
+  else if (last.t === 's') { curEx = last.d.ex; curSt = last.d.stock; rDetail(); }
+  else rCountries();
+  updateBreadcrumb();
+}
+
+function handleSearch(val) {
+  search = val.toLowerCase();
+  if (curEx) rStocks();
+}
+
+function setFilter(f, btn) {
+  document.querySelectorAll('.fb').forEach(function(b) { b.classList.remove('ac'); });
+  if (btn) btn.classList.add('ac');
+  filter = f;
+  if (curEx) rStocks();
+}
+
+function loadPortfolio() {
+  try { portfolio = JSON.parse(localStorage.getItem('stp5d') || '[]'); }
+  catch(e) { portfolio = []; }
+  renderPortfolio();
+}
+
+function savePortfolio() {
+  localStorage.setItem('stp5d', JSON.stringify(portfolio));
+  renderPortfolio();
+}
+
+function addToPortfolio() {
+  if (!curSt) { showToast('❌ Selecione uma ação'); return; }
+  var input = document.getElementById('pN');
+  var qty = parseInt(input ? input.value : '100') || 100;
+  if (qty <= 0) return;
+  var exist = portfolio.find(function(i) { return i.symbol === curSt.s; });
+  if (exist) exist.qty += qty;  else portfolio.push({symbol: curSt.s, name: curSt.n, ex: curEx, curr: curSt.c, p: curSt.p, y: curSt.y, d: curSt.d, f: curSt.f, m: curSt.m, qty: qty});
+  savePortfolio();
+  showToast('✅ +' + qty + ' ' + curSt.n);
+}
+
+function updatePortfolioQty(sym, delta) {
+  var item = portfolio.find(function(i) { return i.symbol === sym; });
+  if (!item) return;
+  var newQty = item.qty + delta;
+  if (newQty <= 0) {
+    if (confirm('Remover ' + item.name + '?')) remPortfolio(sym);
+    return;
+  }
+  item.qty = newQty;
+  savePortfolio();
+  showToast((delta > 0 ? '➕' : '➖') + ' ' + item.name + ': ' + newQty);
+}
+
+function updatePortfolio(sym) {
+  var input = document.getElementById('qty-' + sym);
+  if (!input) return;
+  var newQty = parseInt(input.value) || 0;
+  if (newQty <= 0) {
+    if (confirm('Remover?')) remPortfolio(sym);
+    return;
+  }
+  var item = portfolio.find(function(i) { return i.symbol === sym; });
+  if (item) { item.qty = newQty; savePortfolio(); showToast('✅ ' + item.name + ': ' + newQty); }
+}
+
+function remPortfolio(sym) {
+  portfolio = portfolio.filter(function(i) { return i.symbol !== sym; });
+  savePortfolio();
+  showToast('🗑️ Removido');
+}
+
+function clearPortfolio() {
+  if (confirm('Limpar carteira?')) { portfolio = []; savePortfolio(); showToast('🗑️ Limpa'); }
+}
+
+function getDaysUntilDividend(nd) {
+  if (!nd) return null;
+  return Math.ceil((nd - new Date()) / 86400000);
+}
+
+function getDivDateClass(days) {
+  if (days === null) return 'far';
+  if (days <= 30) return 'soon';
+  if (days <= 90) return 'medium';
+  return 'far';}
+
+function renderPortfolio() {
+  var container = document.getElementById('portfolioList');
+  var totalDiv = document.getElementById('totalPortfolio');
+  if (!container) return;
   
-  html+=`<div class="calc"><h3>Calculadora de dividendos</h3><input type="number" id="sI" class="shares-input" value="100" min="1"><div class="calc-results"><div class="calc-box"><div class="label">Investido</div><div class="value" id="cT">${fmt(100*s.p,s.c)}</div></div><div class="calc-box"><div class="label">Dividendo/ano</div><div class="value" id="cA">${hasDiv?fmt(100*s.d*(s.f==='Anual'?1:(s.f==='Semestral'?2:4)),s.c):'€0'}</div></div><div class="calc-box"><div class="label">Próximo pagamento</div><div class="value" id="cN">${hasDiv?fmt(100*s.d,s.c):'€0'}</div></div><div class="calc-box"><div class="label">Data</div><div class="value" id="cD">${nd?formatDate(nd):'-'}</div></div></div></div>`;
+  if (!portfolio.length) {
+    container.innerHTML = '<div class="es"><div class="es-i">📭</div><p>Sem ativos</p></div>';
+    if (totalDiv) totalDiv.innerHTML = '';
+    return;
+  }
   
-  document.getElementById('vD').innerHTML=html; 
-  let input=document.getElementById('sI'); 
-  if(input) input.addEventListener('input',()=>calcDetail()); 
-  showView('d'); 
-  updateBreadcrumb(); 
-  calcDetail(); 
-}
-
-function calcDetail() { 
-  if(!curSt) return; 
-  let n=parseInt(document.getElementById('sI')?.value)||100; 
-  let s=curSt; 
-  let hasDiv=s.d>0&&s.f!=='-'; 
-  let nd=nextDividendDate(s); 
-  if(document.getElementById('cT')) document.getElementById('cT').textContent=fmt(n*s.p,s.c); 
-  if(document.getElementById('cA')) document.getElementById('cA').textContent=hasDiv?fmt(n*s.d*(s.f==='Anual'?1:(s.f==='Semestral'?2:4)),s.c):'€0'; 
-  if(document.getElementById('cN')) document.getElementById('cN').textContent=hasDiv?fmt(n*s.d,s.c):'€0'; 
-  if(document.getElementById('cD')) document.getElementById('cD').textContent=nd?formatDate(nd):'-'; 
-}
-
-function navigateTo(idx) { 
-  nav=nav.slice(0,idx+1);   let last=nav[nav.length-1]; 
-  if(last.t==='c'){ curCo=last.d; rExchanges(curCo.ex); } 
-  else if(last.t==='e'){ curEx=last.d.ex; curCo=MD.countries.find(c=>c.id===last.d.ci); rStocks(); } 
-  else if(last.t==='s'){ curEx=last.d.ex; curSt=last.d.stock; rDetail(); } 
-  updateBreadcrumb(); 
-}
-
-function goBack() { 
-  if(nav.length<=1){ nav=[]; rCountries(); return; } 
-  nav.pop(); 
-  let last=nav[nav.length-1]; 
-  if(last.t==='c'){ curCo=last.d; rExchanges(curCo.ex); } 
-  else if(last.t==='e'){ curEx=last.d.ex; curCo=MD.countries.find(c=>c.id===last.d.ci); rStocks(); } 
-  else if(last.t==='s'){ curEx=last.d.ex; curSt=last.d.stock; rDetail(); } 
-  else rCountries(); 
-  updateBreadcrumb(); 
-}
-
-// ========== CARTEIRA ==========
-function loadPortfolio() { 
-  try{ portfolio=JSON.parse(localStorage.getItem('stp5d')||'[]'); }catch(e){ portfolio=[]; } 
-  renderPortfolio(); 
-}
-
-function savePortfolio() { 
-  localStorage.setItem('stp5d',JSON.stringify(portfolio)); 
-  renderPortfolio(); 
-}
-
-function addToPortfolio() { 
-  if(!curSt) return; 
-  let qty=parseInt(document.getElementById('pN')?.value)||100; 
-  if(qty<=0) return; 
-  let exist=portfolio.find(i=>i.symbol===curSt.s); 
-  if(exist) exist.qty+=qty; 
-  else portfolio.push({symbol:curSt.s, name:curSt.n, ex:curEx, curr:curSt.c, p:curSt.p, y:curSt.y, d:curSt.d, f:curSt.f, m:curSt.m, nxt:curSt.nxt, qty:qty}); 
-  savePortfolio(); 
-  alert(`✅ ${qty} ${curSt.n} adicionado à carteira`); 
-}
-
-function remPortfolio(sym) { 
-  portfolio=portfolio.filter(i=>i.symbol!==sym); 
-  savePortfolio(); 
-}
-
-function renderPortfolio() { 
-  let container=document.getElementById('portfolioList'); 
-  let totalDiv=document.getElementById('totalPortfolio'); 
-  if(!container) return; 
-  if(!portfolio.length){     container.innerHTML='<div class="es"><div class="es-i">📭</div><p>Sem ativos na carteira</p></div>'; 
-    if(totalDiv) totalDiv.innerHTML=''; 
-    return; 
-  } 
-  let html='', totalInv=0, totalDivYear=0, totalNextDiv=0; 
-  portfolio.forEach(it=>{ 
-    let live=getStockBySymbol(it.symbol); 
-    let price=live?live.p:it.p; 
-    let divPerShare=live?live.d:it.d; 
-    let freq=live?live.f:it.f; 
-    let months=live?live.m:it.m; 
-    let hasDiv=divPerShare>0 && freq!=='-'; 
-    let nd=null; 
-    if(hasDiv && months && months.length){ 
-      const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11}, now=new Date(); 
-      for(let m of months){ 
-        let i=mm[m]; 
-        if(i===undefined) continue; 
-        let cd=new Date(now.getFullYear(),i,20); 
-        if(cd<now) cd.setFullYear(cd.getFullYear()+1); 
-        if(!nd || cd<nd) nd=cd; 
-      } 
-    } 
-    let nextDivValue = hasDiv && nd ? it.qty * divPerShare : 0; 
-    let invValue = price * it.qty; 
-    let divYearValue = hasDiv ? it.qty * divPerShare * (freq==='Anual'?1:(freq==='Semestral'?2:4)) : 0; 
-    totalInv += invValue; 
-    totalDivYear += divYearValue; 
-    totalNextDiv += nextDivValue; 
-    html += `<div class="portfolio-item"><div><strong>${it.name}</strong> (${it.symbol})<br><small>${it.ex} · ${it.curr}</small></div><div>💰 ${fmt(price,it.curr)}<br>📦 ${it.qty}<br>💼 ${fmt(invValue,it.curr)}</div><div>📅 ${nd?formatDate(nd):'N/A'}<br>💵 Próx.Div: ${fmt(nextDivValue,it.curr)}<br>📈 Div/ano: ${fmt(divYearValue,it.curr)}</div><button class="rem-btn" data-sym="${it.symbol}">🗑️</button></div>`; 
-  }); 
-  container.innerHTML=html; 
-  container.querySelectorAll('.rem-btn').forEach(btn=>{ 
-    btn.addEventListener('click',()=>remPortfolio(btn.dataset.sym)); 
-  }); 
-  let yieldAvg=totalInv>0?((totalDivYear/totalInv)*100).toFixed(1):0; 
-  if(totalDiv) totalDiv.innerHTML=`<div>💰 Total<br><strong>${fmt(totalInv,'EUR')}</strong></div><div>📈 Dividendos/ano<br><strong>${fmt(totalDivYear,'EUR')}</strong></div><div>📆 Yield médio<br><strong>${yieldAvg}%</strong></div><div>💵 Próx. Receber<br><strong>${fmt(totalNextDiv,'EUR')}</strong></div>`; 
-}
-
-function openPort() { 
-  showView('p'); 
-  document.getElementById('pR').value=''; 
-  document.getElementById('pC').innerHTML='<option value="">--</option>'; 
-  document.getElementById('pC').disabled=true; 
-  document.getElementById('pE').innerHTML='<option value="">--</option>'; 
-  document.getElementById('pE').disabled=true; 
-  document.getElementById('pS').innerHTML='<option value="">--</option>'; 
-  document.getElementById('pS').disabled=true; 
-  document.getElementById('pRV').classList.add('hid'); 
-  document.getElementById('pES').classList.remove('hid');   curSt=null; 
-  renderPortfolio(); 
-}
-
-function closePort() { 
-  rCountries(); 
-}
-
-function onPR() { 
-  let r=document.getElementById('pR').value; 
-  let cSel=document.getElementById('pC'); 
-  if(!r){ cSel.innerHTML='<option value="">--</option>'; cSel.disabled=true; resetAdd(); return; } 
-  let cs=MD.countries.filter(x=>x.region===r); 
-  cSel.innerHTML='<option value="">--</option>'+cs.map(x=>`<option value="${x.id}">${x.fl} ${x.name}</option>`).join(''); 
-  cSel.disabled=false; 
-  resetAdd(); 
-}
-
-function onPC() { 
-  let id=document.getElementById('pC').value; 
-  let eSel=document.getElementById('pE'); 
-  if(!id){ eSel.innerHTML='<option value="">--</option>'; eSel.disabled=true; resetAdd(); return; } 
-  let co=MD.countries.find(x=>x.id===id); 
-  eSel.innerHTML='<option value="">--</option>'+co.ex.map(x=>`<option value="${x}">${x} (${MD.stocks[x]?.length||0})</option>`).join(''); 
-  eSel.disabled=false; 
-  document.getElementById('pS').innerHTML='<option value="">--</option>'; 
-  document.getElementById('pS').disabled=true; 
-  resetAdd(); 
-}
-
-function onPE() { 
-  let ex=document.getElementById('pE').value; 
-  let sSel=document.getElementById('pS'); 
-  if(!ex){ sSel.innerHTML='<option value="">--</option>'; sSel.disabled=true; resetAdd(); return; } 
-  let st=MD.stocks[ex]||[]; 
-  sSel.innerHTML='<option value="">--</option>'+st.map(x=>`<option value="${x.s}">${x.n} (${x.s}) · ${x.sector} · ${x.y}%</option>`).join(''); 
-  sSel.disabled=false; 
-  resetAdd(); 
-}
-
-function onPS() { 
-  let sym=document.getElementById('pS').value; 
-  if(!sym){ resetAdd(); return; } 
-  let st=getStockBySymbol(sym); 
-  if(!st) return; 
-  curSt=st; 
-  document.getElementById('pSN').textContent=st.n; 
-  document.getElementById('pSM').textContent=`${st.s} · ${st.sector} · ${st.y}%`; 
-  document.getElementById('pES').classList.add('hid'); 
-  document.getElementById('pRV').classList.remove('hid');   calcP(); 
-}
-
-function resetAdd() { 
-  curSt=null; 
-  document.getElementById('pRV')?.classList.add('hid'); 
-  document.getElementById('pES')?.classList.remove('hid'); 
-}
-
-function calcP() { 
-  if(!curSt) return; 
-  let n=parseInt(document.getElementById('pN')?.value)||100; 
-  let s=curSt; 
-  let nd=nextDividendDate(s); 
-  document.getElementById('pSP').textContent=fmt(s.p,s.c); 
-  document.getElementById('rT').textContent=fmt(n*s.p,s.c); 
-  document.getElementById('rA').textContent=fmt(n*s.d,s.c); 
-  document.getElementById('rM').textContent=fmt(n*s.d/12,s.c); 
-  document.getElementById('rND').textContent=nd?formatDate(nd):'-'; 
-}
-
-// ========== LIVE UPDATE ==========
-function updateLive() { 
-  let ck=document.getElementById('ck'); 
-  if(ck) ck.textContent=new Date().toLocaleTimeString('pt-PT').slice(0,5); 
-  for(let e in MD.stocks){ 
-    MD.stocks[e].forEach(s=>{ 
-      let ch=(Math.random()-0.5)*0.006; 
-      s.p=Math.max(0.01,s.p*(1+ch)); 
-      let el=document.getElementById('p-'+s.s); 
-      if(el){ 
-        el.textContent=fmt(s.p,s.c); 
-        el.className='pr '+(ch>=0?'up':'dn'); 
-      } 
-      if(curSt && curSt.s===s.s){ 
-        let dp=document.getElementById('dP'); 
-        if(dp) dp.innerHTML=fmt(s.p,s.c); 
-        let dc=document.getElementById('dCh'); 
-        if(dc){ 
-          dc.textContent=`${ch>=0?'▲':'▼'}${Math.abs(ch*100).toFixed(2)}%`; 
-          dc.style.color=ch>=0?'#86efac':'#fca5a5'; 
-        } 
-        calcDetail(); 
-      } 
-      let pi=portfolio.find(p=>p.symbol===s.s); 
-      if(pi){ pi.p=s.p; pi.d=s.d; pi.y=s.y; } 
-    }); 
-  } 
-  if(portfolio.length) savePortfolio(); 
-}
-function updateStats() { 
-  let totalAssets=0,totalYield=0,count=0; 
-  for(let e in MD.stocks){ 
-    totalAssets+=MD.stocks[e].length; 
-    MD.stocks[e].forEach(s=>{ 
-      totalYield+=s.y; 
-      count++; 
-    }); 
-  } 
-  document.getElementById('ts').textContent=totalAssets; 
-  document.getElementById('tc').textContent=MD.countries.length; 
-  document.getElementById('te').textContent=Object.keys(MD.stocks).length; 
-  document.getElementById('ty').textContent=count?((totalYield/count).toFixed(1))+'%':'0%'; 
-}
-
-// ========== INICIALIZAÇÃO ==========
-function init() { 
-  buildDatabase(); 
-  rCountries(); 
-  loadPortfolio(); 
-  setInterval(updateLive,2000); 
+  var html = '', totalInv = 0, totalDivYear = 0, totalNextDiv = 0;
   
-  document.getElementById('srch')?.addEventListener('input',e=>{ 
-    search=e.target.value.toLowerCase(); 
-    if(curEx) rStocks(); 
-  }); 
+  portfolio.forEach(function(it) {
+    var live = getStockBySymbol(it.symbol);
+    var price = live ? live.p : it.p;
+    var divPerShare = live ? live.d : it.d;
+    var freq = live ? live.f : it.f;
+    var months = live ? live.m : it.m;
+    var hasDiv = divPerShare > 0 && freq !== '-';
+    var nd = null;
+    
+    if (hasDiv && months && months.length) {
+      var mm = {Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};
+      var now = new Date();
+      months.forEach(function(m) {
+        var i = mm[m];
+        if (i === undefined) return;
+        var cd = new Date(now.getFullYear(), i, 20);
+        if (cd < now) cd.setFullYear(cd.getFullYear() + 1);
+        if (!nd || cd < nd) nd = cd;
+      });
+    }
+    
+    var nextDivValue = hasDiv && nd ? it.qty * divPerShare : 0;
+    var invValue = price * it.qty;
+    var divYearValue = hasDiv ? it.qty * divPerShare * (freq === 'Anual' ? 1 : (freq === 'Semestral' ? 2 : 4)) : 0;
+    totalInv += invValue;
+    totalDivYear += divYearValue;
+    totalNextDiv += nextDivValue;
+    
+    var days = getDaysUntilDividend(nd);
+    var dateClass = getDivDateClass(days);
+    var daysText = days !== null ? (days === 0 ? 'Hoje!' : days === 1 ? 'Amanhã' : days + ' dias') : 'N/A';
+    
+    html += '<div class="portfolio-item">' +
+      '<div class="portfolio-main">' +
+      '<div><strong>' + it.name + '</strong><br><small style="color:#94a3b8">' + it.symbol + '</small></div>' +      '<div style="margin-top:6px;font-size:0.8rem">' +
+      '<div>💰 <span id="price-' + it.symbol + '">' + fmt(price, it.curr) + '</span></div>' +
+      '<div style="color:#94a3b8">💼 ' + fmt(invValue, it.curr) + '</div>' +
+      '<div style="color:#10b981">💵 ' + fmt(nextDivValue, it.curr) + '</div>' +
+      '</div>' +
+      (hasDiv && nd ? '<div class="div-box"><div class="div-value">📅 ' + formatDate(nd) + '</div><div class="div-date ' + dateClass + '">' + daysText + '</div></div>' : '<div class="div-box" style="background:rgba(148,163,184,0.1)"><div class="div-value" style="color:#94a3b8;font-size:0.75rem">Sem dividendos</div></div>') +
+      '</div>' +
+      '<div class="portfolio-actions">' +
+      '<div class="qty-controls"><button class="qty-btn minus" onclick="updatePortfolioQty(\'' + it.symbol + '\', -1)">−</button><input type="number" class="qty-input" id="qty-' + it.symbol + '" value="' + it.qty + '" min="1"><button class="qty-btn" onclick="updatePortfolioQty(\'' + it.symbol + '\', 1)">+</button></div>' +
+      '<button class="update-btn" onclick="updatePortfolio(\'' + it.symbol + '\')">🔄 Atualizar</button>' +
+      '<button class="rem-btn" onclick="remPortfolio(\'' + it.symbol + '\')">🗑️</button>' +
+      '</div></div>';
+  });
   
-  document.querySelectorAll('.fb').forEach(btn=>{ 
-    btn.addEventListener('click',()=>{ 
-      document.querySelectorAll('.fb').forEach(b=>b.classList.remove('ac')); 
-      btn.classList.add('ac'); 
-      filter=btn.dataset.f; 
-      if(curEx) rStocks(); 
-    }); 
-  }); 
-  
-  document.getElementById('bk')?.addEventListener('click',goBack); 
-  document.getElementById('openPortBtn')?.addEventListener('click',openPort); 
-  document.getElementById('closePortBtn')?.addEventListener('click',closePort); 
-  document.getElementById('pR')?.addEventListener('change',onPR); 
-  document.getElementById('pC')?.addEventListener('change',onPC); 
-  document.getElementById('pE')?.addEventListener('change',onPE); 
-  document.getElementById('pS')?.addEventListener('change',onPS); 
-  document.getElementById('pN')?.addEventListener('input',calcP); 
-  document.getElementById('addPortBtn')?.addEventListener('click',addToPortfolio); 
+  container.innerHTML = html;
+  var yieldAvg = totalInv > 0 ? ((totalDivYear / totalInv) * 100).toFixed(1) : 0;
+  if (totalDiv) {
+    totalDiv.innerHTML = '<div>💰 Total<br><strong>' + fmt(totalInv, 'EUR') + '</strong></div><div>📈 Div/ano<br><strong>' + fmt(totalDivYear, 'EUR') + '</strong></div><div>📆 Yield<br><strong>' + yieldAvg + '%</strong></div><div>💵 Próx.<br><strong>' + fmt(totalNextDiv, 'EUR') + '</strong></div>';
+  }
 }
 
-window.addEventListener('load',init);
+function openPort() {
+  showView('p');
+  document.getElementById('pR').value = '';
+  document.getElementById('pC').innerHTML = '<option value="">--</option>';
+  document.getElementById('pC').disabled = true;
+  document.getElementById('pE').innerHTML = '<option value="">--</option>';
+  document.getElementById('pE').disabled = true;
+  document.getElementById('pS').innerHTML = '<option value="">--</option>';
+  document.getElementById('pS').disabled = true;
+  document.getElementById('pRV').classList.add('hid');
+  document.getElementById('pES').classList.remove('hid');
+  curSt = null;
+  renderPortfolio();
+}
+
+function closePort() { rCountries(); }
+
+function onPR() {
+  var r = document.getElementById('pR').value;
+  var cSel = document.getElementById('pC');
+  if (!r) { cSel.innerHTML = '<option value="">--</option>'; cSel.disabled = true; resetAdd(); return; }
+  var cs = MD.countries.filter(function(x) { return x.region === r; });
+  cSel.innerHTML = '<option value="">--</option>' + cs.map(function(x) { return '<option value="' + x.id + '">' + x.fl + ' ' + x.name + '</option>'; }).join('');
+  cSel.disabled = false;
+  resetAdd();
+}
+
+function onPC() {
+  var id = document.getElementById('pC').value;  var eSel = document.getElementById('pE');
+  if (!id) { eSel.innerHTML = '<option value="">--</option>'; eSel.disabled = true; resetAdd(); return; }
+  var co = MD.countries.find(function(x) { return x.id === id; });
+  eSel.innerHTML = '<option value="">--</option>' + co.ex.map(function(x) { return '<option value="' + x + '">' + x + ' (' + (MD.stocks[x] ? MD.stocks[x].length : 0) + ')</option>'; }).join('');
+  eSel.disabled = false;
+  document.getElementById('pS').innerHTML = '<option value="">--</option>';
+  document.getElementById('pS').disabled = true;
+  resetAdd();
+}
+
+function onPE() {
+  var ex = document.getElementById('pE').value;
+  var sSel = document.getElementById('pS');
+  if (!ex) { sSel.innerHTML = '<option value="">--</option>'; sSel.disabled = true; resetAdd(); return; }
+  var st = MD.stocks[ex] || [];
+  sSel.innerHTML = '<option value="">--</option>' + st.map(function(x) { return '<option value="' + x.s + '">' + x.n + ' (' + x.s + ') · ' + x.y + '%</option>'; }).join('');
+  sSel.disabled = false;
+  resetAdd();
+}
+
+function onPS() {
+  var sym = document.getElementById('pS').value;
+  if (!sym) { resetAdd(); return; }
+  var st = getStockBySymbol(sym);
+  if (!st) return;
+  curSt = st;
+  document.getElementById('pSN').textContent = st.n;
+  document.getElementById('pSM').textContent = st.s + ' · ' + st.sector + ' · ' + st.y + '%';
+  document.getElementById('pSP').textContent = fmt(st.p, st.c);
+  document.getElementById('pES').classList.add('hid');
+  document.getElementById('pRV').classList.remove('hid');
+  calcP();
+}
+
+function resetAdd() {
+  curSt = null;
+  var pRV = document.getElementById('pRV');
+  var pES = document.getElementById('pES');
+  if (pRV) pRV.classList.add('hid');
+  if (pES) pES.classList.remove('hid');
+}
+
+function calcP() {
+  if (!curSt) return;
+  var n = parseInt(document.getElementById('pN').value) || 100;
+  var s = curSt;
+  var nd = nextDividendDate(s);
+  document.getElementById('rT').textContent = fmt(n * s.p, s.c);
+  document.getElementById('rA').textContent = fmt(n * s.d, s.c);
+  document.getElementById('rM').textContent = fmt(n * s.d / 12, s.c);  document.getElementById('rND').textContent = nd ? formatDate(nd) : '-';
+}
+
+function updateLive() {
+  var ck = document.getElementById('ck');
+  if (ck) ck.textContent = new Date().toLocaleTimeString('pt-PT').slice(0, 5);
+  Object.keys(MD.stocks).forEach(function(e) {
+    MD.stocks[e].forEach(function(s) {
+      var ch = (Math.random() - 0.5) * 0.006;
+      s.p = Math.max(0.01, s.p * (1 + ch));
+      var el = document.getElementById('p-' + s.s);
+      if (el) {
+        el.textContent = fmt(s.p, s.c);
+        el.className = 'pr ' + (ch >= 0 ? 'up' : 'dn');
+      }
+      var priceEl = document.getElementById('price-' + s.s);
+      if (priceEl) {
+        priceEl.textContent = fmt(s.p, s.c);
+        priceEl.style.color = ch >= 0 ? '#10b981' : '#ef4444';
+      }
+    });
+  });
+}
+
+function updateStats() {
+  var totalAssets = 0, totalYield = 0, count = 0;
+  Object.keys(MD.stocks).forEach(function(e) {
+    totalAssets += MD.stocks[e].length;
+    MD.stocks[e].forEach(function(s) {
+      totalYield += s.y;
+      count++;
+    });
+  });
+  document.getElementById('ts').textContent = totalAssets;
+  document.getElementById('tc').textContent = MD.countries.length;
+  document.getElementById('te').textContent = Object.keys(MD.stocks).length;
+  document.getElementById('ty').textContent = count ? (totalYield / count).toFixed(1) + '%' : '0%';
+}
+
+try {
+  buildDatabase();
+  rCountries();
+  loadPortfolio();
+  setInterval(updateLive, 2000);
+  console.log('✅ 2400+ Ativos carregados');
+} catch (err) {
+  console.error('❌ Erro:', err);
+  alert('Erro: ' + err.message);
+}
 </script></body>
 </html>
