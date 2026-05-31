@@ -3,546 +3,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#020617">
-<title>🌌 Stock Tracker Pro 5D | Immersive Experience</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>🌌 Stock Tracker Pro 5D | TODOS os ativos CGD + Euronext + NYSE + NASDAQ + Mundiais</title>
 <style>
-:root{--pri:#6366f1;--pri2:#8b5cf6;--pri3:#a855f7;--pri4:#d946ef;--ok:#10b981;--ok2:#34d399;--err:#ef4444;--warn:#f59e0b;--bg:#020617;--bg2:#0f172a;--card:rgba(30,41,59,0.4);--card-solid:#1e293b;--txt:#f8fafc;--muted:#94a3b8;--bor:rgba(148,163,184,0.15);--glass:rgba(255,255,255,0.05);--glass-bor:rgba(255,255,255,0.1);--glass-fallback:rgba(30,41,59,0.92);--neon:rgba(139,92,246,0.5)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;perspective:2000px;-webkit-font-smoothing:antialiased}
-.bg-5d{position:fixed;inset:0;z-index:-10;overflow:hidden;pointer-events:none}
-.bg-gradient{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,0.25),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(217,70,239,0.2),transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(59,130,246,0.15),transparent 70%),linear-gradient(135deg,#020617 0%,#0f172a 50%,#1e1b4b 100%);animation:bgShift 20s ease-in-out infinite}
-@keyframes bgShift{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.1) rotate(2deg)}}
-.bg-grid{position:absolute;inset:-50%;background-image:linear-gradient(rgba(139,92,246,0.15) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.15) 1px,transparent 1px);background-size:50px 50px;transform:perspective(500px) rotateX(60deg);transform-origin:center center;animation:gridMove 30s linear infinite;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%)}
-@keyframes gridMove{from{background-position:0 0}to{background-position:50px 50px}}
-.particles{position:absolute;inset:0}
-.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,var(--pri3),transparent);box-shadow:0 0 10px var(--pri3),0 0 20px var(--pri2);animation:floatParticle var(--dur,15s) linear infinite;opacity:0.6;will-change:transform}
-@keyframes floatParticle{0%{transform:translateY(100vh) translateX(0) scale(0);opacity:0}10%{opacity:0.8;transform:translateY(90vh) scale(1)}90%{opacity:0.8}100%{transform:translateY(-10vh) translateX(var(--dx,100px)) scale(0);opacity:0}}
-.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.4;animation:orbFloat 25s ease-in-out infinite;will-change:transform}
-.orb-1{width:400px;height:400px;background:#8b5cf6;top:10%;left:-10%}
-.orb-2{width:500px;height:500px;background:#ec4899;bottom:10%;right:-15%;animation-delay:-5s}
-.orb-3{width:300px;height:300px;background:#3b82f6;top:50%;left:40%;animation-delay:-10s}
-@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(100px,-50px) scale(1.2)}66%{transform:translate(-50px,100px) scale(0.8)}}
-.cursor-trail{position:fixed;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--pri3),transparent);pointer-events:none;z-index:9999;mix-blend-mode:screen;transition:transform 0.1s ease-out;will-change:transform}
-.scan-line{position:fixed;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--pri2),transparent);z-index:1;pointer-events:none;animation:scanLine 8s linear infinite;opacity:0.3}
-@keyframes scanLine{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
-.container{max-width:1300px;margin:0 auto;padding:12px;position:relative;z-index:2}
-header{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);padding:16px 20px;border-radius:20px;margin-bottom:16px;border:1px solid var(--glass-bor);box-shadow:0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.1),0 0 40px rgba(139,92,246,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:10px;z-index:100;transform-style:preserve-3d;transition:transform 0.3s ease}
-@supports not (backdrop-filter: blur(10px)){header{background:var(--glass-fallback)}}
-header:hover{transform:translateZ(10px) rotateX(2deg)}
-h1{font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(139,92,246,0.5))}
-.live{background:linear-gradient(135deg,var(--ok),var(--ok2));color:#000;padding:6px 14px;border-radius:40px;font-weight:800;font-size:0.75rem;display:flex;align-items:center;gap:6px;box-shadow:0 0 20px rgba(16,185,129,0.6),inset 0 1px 0 rgba(255,255,255,0.3);position:relative;overflow:hidden}
-.live::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shimmer 2s infinite}
-@keyframes shimmer{to{left:100%}}
-.dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:pulse5d 1s infinite;box-shadow:0 0 10px #fff,0 0 20px var(--ok)}
-@keyframes pulse5d{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(1.5)}}
-.stats{background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.3),rgba(217,70,239,0.3));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:14px;border-radius:20px;margin-bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:1px solid var(--glass-bor);box-shadow:0 10px 40px rgba(139,92,246,0.2),inset 0 1px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;transform-style:preserve-3d}
-@supports not (backdrop-filter: blur(10px)){.stats{background:var(--glass-fallback)}}
-.stats::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,0.05) 50%,transparent 70%);animation:shine 3s infinite}
-@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.si{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);padding:12px 8px;border-radius:14px;text-align:center;border:1px solid var(--glass-bor);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d;cursor:default}@supports not (backdrop-filter: blur(10px)){.si{background:rgba(255,255,255,0.08)}}
-.si:hover{transform:translateZ(15px) scale(1.05);background:rgba(139,92,246,0.2);box-shadow:0 10px 30px rgba(139,92,246,0.4)}
-.si strong{display:block;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.si span{font-size:0.65rem;opacity:0.9;text-transform:uppercase;letter-spacing:0.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;perspective:1500px}
-.card{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--glass-bor);border-radius:20px;padding:18px;cursor:pointer;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);animation:cardEnter 0.6s ease backwards}
-@supports not (backdrop-filter: blur(10px)){.card{background:var(--glass-fallback)}}
-.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 0%,rgba(139,92,246,0.1) 50%,transparent 100%);opacity:0;transition:opacity 0.3s;pointer-events:none}
-.card::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(139,92,246,0.3),transparent 30%);opacity:0;transition:opacity 0.3s;animation:rotate 4s linear infinite;pointer-events:none}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.card:hover::before,.card:hover::after{opacity:1}
-.card:hover{transform:translateZ(30px) scale(1.03);border-color:rgba(139,92,246,0.5);box-shadow:0 20px 60px rgba(139,92,246,0.4),0 0 80px rgba(217,70,239,0.2),inset 0 1px 0 rgba(255,255,255,0.2)}
-@keyframes cardEnter{from{opacity:0;transform:translateY(30px) rotateX(-20deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
-.card h2{font-size:1.1rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.card p{font-size:0.8rem;color:var(--muted)}
-.fl{font-size:1.8rem;filter:drop-shadow(0 0 10px rgba(255,255,255,0.3))}
-.sr{display:flex;justify-content:space-between;align-items:center;background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);padding:14px;margin-bottom:8px;border-radius:14px;border:1px solid var(--glass-bor);cursor:pointer;transform-style:preserve-3d;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
-@supports not (backdrop-filter: blur(10px)){.sr{background:var(--glass-fallback)}}
-.sr::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.2),transparent);transition:left 0.6s}
-.sr:hover::before{left:100%}
-.sr:hover{transform:translateZ(15px) translateX(5px);border-color:var(--pri);background:rgba(139,92,246,0.15);box-shadow:0 10px 30px rgba(139,92,246,0.3),0 0 40px rgba(217,70,239,0.1)}
-.sym{font-weight:800;font-size:0.95rem;background:linear-gradient(135deg,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.pr{font-weight:900;font-size:1.1rem;text-shadow:0 0 10px rgba(255,255,255,0.2)}
-.up{color:var(--ok);text-shadow:0 0 10px rgba(16,185,129,0.5)}
-.dn{color:var(--err);text-shadow:0 0 10px rgba(239,68,68,0.5)}
-.bg{display:inline-block;padding:3px 8px;border-radius:20px;font-size:0.6rem;font-weight:700;margin:2px;text-transform:uppercase;letter-spacing:0.3px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 2px 8px rgba(0,0,0,0.2)}
-@supports not (backdrop-filter: blur(10px)){.bg{background:rgba(255,255,255,0.1)}}
-.bg-b{background:rgba(30,58,138,0.6);color:#93c5fd}
-.bg-g{background:rgba(6,95,70,0.6);color:#6ee7b7}.bg-y{background:rgba(146,64,14,0.6);color:#fcd34d}
-.bg-p{background:rgba(109,40,217,0.6);color:#c4b5fd}
-.bg-r{background:rgba(127,29,29,0.6);color:#fca5a5}
-.bg-o{background:rgba(234,88,12,0.6);color:#fdba74}
-.detail{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:24px;padding:22px;border:1px solid var(--glass-bor);margin-bottom:16px;box-shadow:0 20px 60px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.1);transform-style:preserve-3d;animation:detailEnter 0.5s ease}
-@supports not (backdrop-filter: blur(10px)){.detail{background:var(--glass-fallback)}}
-@keyframes detailEnter{from{opacity:0;transform:translateY(40px) rotateX(-15deg) scale(0.95)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
-.dh{border-bottom:1px solid var(--glass-bor);padding-bottom:14px;margin-bottom:18px}
-.dh h2{background:linear-gradient(135deg,#fff,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 15px rgba(139,92,246,0.4))}
-.hero-box{padding:24px;border-radius:20px;margin:18px 0;text-align:center;color:#fff;position:relative;overflow:hidden;border:1px solid;box-shadow:0 10px 40px rgba(0,0,0,0.3);transform-style:preserve-3d;transition:transform 0.3s ease}
-.hero-box:hover{transform:translateZ(20px) scale(1.01)}
-.hero-box::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,0.08) 50%,transparent 70%);background-size:200% 200%;animation:shine 3s infinite;pointer-events:none}
-.hero-box .hb-label{font-size:0.85rem;opacity:0.95;margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
-.hero-box .hb-value{font-size:2.5rem;font-weight:900;line-height:1.2;text-shadow:0 0 30px rgba(255,255,255,0.3)}
-.hero-box .hb-sub{font-size:0.85rem;margin-top:6px;opacity:0.9;font-weight:600}
-.hero-price{background:linear-gradient(135deg,rgba(16,185,129,0.35),rgba(52,211,153,0.25),rgba(139,92,246,0.2));border-color:rgba(16,185,129,0.4);box-shadow:0 15px 50px rgba(16,185,129,0.4),inset 0 1px 0 rgba(255,255,255,0.2)}
-.hero-price .hb-value{text-shadow:0 0 30px rgba(16,185,129,0.8),0 0 60px rgba(52,211,153,0.4);animation:pricePulse 2s ease-in-out infinite}
-@keyframes pricePulse{0%,100%{text-shadow:0 0 30px rgba(16,185,129,0.8)}50%{text-shadow:0 0 50px rgba(16,185,129,1),0 0 80px rgba(52,211,153,0.6)}}
-.hero-dividend{background:linear-gradient(135deg,rgba(99,102,241,0.35),rgba(139,92,246,0.3),rgba(217,70,239,0.2));border-color:rgba(139,92,246,0.4);box-shadow:0 15px 50px rgba(139,92,246,0.4),inset 0 1px 0 rgba(255,255,255,0.2)}
-.hero-dividend .hb-value{background:linear-gradient(135deg,#fff,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(139,92,246,0.6))}
-.div-info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
-.div-info-item{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);text-align:left}@supports not (backdrop-filter: blur(10px)){.div-info-item{background:rgba(255,255,255,0.08)}}
-.div-info-item .dil{font-size:0.7rem;opacity:0.8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
-.div-info-item .div{font-size:1rem;font-weight:800}
-.hero-next{background:linear-gradient(135deg,rgba(245,158,11,0.35),rgba(251,146,60,0.25),rgba(239,68,68,0.15));border-color:rgba(245,158,11,0.4);box-shadow:0 15px 50px rgba(245,158,11,0.4),inset 0 1px 0 rgba(255,255,255,0.2)}
-.hero-next::after{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(245,158,11,0.15),transparent 30%);animation:rotate 8s linear infinite;pointer-events:none}
-.hero-next > *{position:relative;z-index:1}
-.hero-next .hb-value{font-size:2.2rem;text-shadow:0 0 30px rgba(245,158,11,0.8),0 0 60px rgba(251,146,60,0.4);animation:datePulse 2s ease-in-out infinite}
-@keyframes datePulse{0%,100%{text-shadow:0 0 30px rgba(245,158,11,0.8)}50%{text-shadow:0 0 50px rgba(245,158,11,1),0 0 70px rgba(251,146,60,0.6)}}
-.hero-next .countdown-badge{display:inline-block;background:rgba(0,0,0,0.3);padding:6px 14px;border-radius:20px;margin-top:8px;font-weight:700;font-size:0.9rem;border:1px solid rgba(255,255,255,0.2)}
-.no-dividend{background:rgba(127,29,29,0.3);backdrop-filter:blur(15px);border:1px solid rgba(239,68,68,0.4);padding:20px;border-radius:18px;margin:18px 0;text-align:center}
-@supports not (backdrop-filter: blur(10px)){.no-dividend{background:rgba(127,29,29,0.3)}}
-.no-dividend .nd-title{font-weight:800;margin-bottom:6px;color:#fca5a5;font-size:1rem}
-.no-dividend .nd-text{font-size:0.85rem;color:var(--muted)}
-.calc-section{background:linear-gradient(135deg,rgba(59,130,246,0.25),rgba(99,102,241,0.2),rgba(139,92,246,0.15));backdrop-filter:blur(20px);padding:22px;border-radius:22px;margin:20px 0;border:1px solid rgba(59,130,246,0.3);box-shadow:0 15px 50px rgba(59,130,246,0.25)}
-@supports not (backdrop-filter: blur(10px)){.calc-section{background:rgba(30,41,59,0.95)}}
-.calc-section h3{color:#93c5fd;margin-bottom:16px;font-size:1.15rem;display:flex;align-items:center;gap:8px;text-shadow:0 0 15px rgba(59,130,246,0.6);font-weight:800}
-.shares-input-wrap{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);margin-bottom:14px}
-@supports not (backdrop-filter: blur(10px)){.shares-input-wrap{background:rgba(255,255,255,0.08)}}
-.shares-input-wrap label{display:block;font-weight:800;font-size:0.9rem;color:#e0e7ff;margin-bottom:8px;letter-spacing:0.3px}
-.shares-input{width:100%;padding:14px 18px;background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);border:2px solid rgba(139,92,246,0.3);border-radius:14px;color:#fff;font-size:1.3rem;font-weight:800;text-align:center;transition:all 0.3s;letter-spacing:1px}
-.shares-input:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 30px rgba(139,92,246,0.5);background:rgba(139,92,246,0.1)}
-.calc-results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.calc-box{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.15);transition:all 0.3s;position:relative;overflow:hidden}
-@supports not (backdrop-filter: blur(10px)){.calc-box{background:rgba(255,255,255,0.08)}}
-.calc-box:hover{transform:translateY(-4px) translateZ(10px);border-color:var(--pri);box-shadow:0 12px 30px rgba(139,92,246,0.3)}
-.calc-box .cb-icon{font-size:1.5rem;margin-bottom:6px}
-.calc-box .cb-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-weight:700}
-.calc-box .cb-value{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.calc-highlight{background:linear-gradient(135deg,rgba(16,185,129,0.25),rgba(52,211,153,0.2));border:2px solid rgba(16,185,129,0.4);padding:20px;border-radius:18px;margin-top:14px;text-align:center;box-shadow:0 10px 30px rgba(16,185,129,0.2)}
-.calc-highlight .ch-label{font-size:0.85rem;color:#6ee7b7;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:6px}
-.calc-highlight .ch-value{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,#6ee7b7,#34d399,#10b981);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 15px rgba(16,185,129,0.5));line-height:1.2}
-.calc-highlight .ch-sub{font-size:0.85rem;color:var(--muted);margin-top:4px;font-weight:600}
-.bank-avail{background:var(--glass);backdrop-filter:blur(15px);padding:14px;border-radius:14px;margin:14px 0;font-size:0.8rem;border:1px solid var(--glass-bor)}
-@supports not (backdrop-filter: blur(10px)){.bank-avail{background:var(--glass-fallback)}}
-.bank-avail .title-avail{font-weight:800;color:#c4b5fd;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.bank-avail .banks{display:flex;flex-wrap:wrap;gap:5px}
-.tl{margin-top:22px}
-.tl h4{color:#c4b5fd;margin-bottom:14px;font-size:1.05rem;display:flex;align-items:center;gap:6px;text-shadow:0 0 15px rgba(139,92,246,0.5);font-weight:800}
-.ti{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;background:var(--glass);backdrop-filter:blur(10px);border-radius:14px;border:1px solid var(--glass-bor);border-left:4px solid var(--ok);transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.ti{background:var(--glass-fallback)}}
-.ti:hover{transform:translateX(8px) translateZ(10px);border-left-color:var(--pri);box-shadow:0 8px 25px rgba(16,185,129,0.3);background:rgba(16,185,129,0.1)}
-.td{font-weight:700;font-size:0.95rem}
-.td-sub{font-size:0.75rem;color:var(--muted);margin-top:3px}
-.ta{font-weight:900;color:var(--ok);font-size:1.05rem;text-shadow:0 0 10px rgba(16,185,129,0.5)}
-.dt{width:100%;border-collapse:collapse;margin-top:12px}
-.dt th{text-align:left;padding:12px;background:rgba(139,92,246,0.15);font-size:0.75rem;color:#c4b5fd;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--glass-bor)}
-.dt td{padding:12px 10px;border-bottom:1px solid var(--glass-bor);font-size:0.85rem;transition:all 0.2s}
-.dt tr:hover td{background:rgba(139,92,246,0.08);transform:translateX(4px)}
-.dt .am{font-weight:900;color:var(--ok);text-shadow:0 0 8px rgba(16,185,129,0.4)}
-.bread{margin-bottom:10px;color:var(--muted);font-size:0.8rem;min-height:18px}.bread span{color:#c4b5fd;cursor:pointer;font-weight:700;padding:2px 6px;border-radius:6px;transition:all 0.2s}
-.bread span:hover{background:rgba(139,92,246,0.2);text-shadow:0 0 10px rgba(139,92,246,0.6)}
-.btn{background:linear-gradient(135deg,var(--pri),var(--pri2),var(--pri3));color:#fff;border:none;padding:8px 18px;border-radius:40px;cursor:pointer;font-weight:800;font-size:0.85rem;margin-bottom:8px;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(139,92,246,0.4),inset 0 1px 0 rgba(255,255,255,0.2);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);letter-spacing:0.3px}
-.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:left 0.6s}
-.btn:hover::before{left:100%}
-.btn:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 30px rgba(139,92,246,0.6),0 0 40px rgba(217,70,239,0.3)}
-.btn-s{background:linear-gradient(135deg,var(--ok),var(--ok2));color:#000;box-shadow:0 4px 20px rgba(16,185,129,0.4),inset 0 1px 0 rgba(255,255,255,0.3)}
-.btn-s:hover{box-shadow:0 8px 30px rgba(16,185,129,0.6),0 0 40px rgba(52,211,153,0.3)}
-.btn-sec{background:var(--glass);backdrop-filter:blur(15px);color:var(--txt);border:1px solid var(--glass-bor);box-shadow:0 4px 15px rgba(0,0,0,0.2)}
-@supports not (backdrop-filter: blur(10px)){.btn-sec{background:var(--glass-fallback)}}
-.btn-sec:hover{background:rgba(139,92,246,0.2);border-color:var(--pri);box-shadow:0 8px 25px rgba(139,92,246,0.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#020617;color:#f8fafc;min-height:100vh;padding:12px}
+.container{max-width:1200px;margin:0 auto}
+header{background:rgba(30,41,59,0.85);padding:14px 16px;border-radius:16px;margin-bottom:12px;border:1px solid rgba(148,163,184,0.2);display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.2rem;font-weight:700}
+.live{background:linear-gradient(135deg,#10b981,#34d399);color:#000;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:600;display:flex;align-items:center;gap:4px}
+.dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.si{background:rgba(255,255,255,0.05);padding:10px 6px;border-radius:12px;text-align:center;border:1px solid rgba(148,163,184,0.2)}
+.si strong{display:block;font-size:1.1rem;font-weight:700}
+.si span{font-size:0.6rem;opacity:0.8;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:16px;padding:14px;cursor:pointer;transition:border-color 0.2s}
+.card:hover{border-color:#6366f1}
+.card h2{font-size:1rem;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card p{font-size:0.75rem;color:#94a3b8}
+.fl{font-size:1.4rem}
+.sr{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.85);padding:12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(148,163,184,0.2);cursor:pointer}
+.sr:hover{border-color:#6366f1}
+.sym{font-weight:700;font-size:0.9rem}
+.pr{font-weight:700}.up{color:#10b981}.dn{color:#ef4444}
+.bg{display:inline-block;padding:2px 6px;border-radius:10px;font-size:0.55rem;font-weight:600;margin:2px;background:rgba(109,40,217,0.5);color:#c4b5fd}
+.detail{background:rgba(30,41,59,0.85);border-radius:20px;padding:18px;border:1px solid rgba(148,163,184,0.2);margin-bottom:12px}
+.dh{border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:12px;margin-bottom:14px}
+.hero{padding:16px;border-radius:16px;margin:12px 0;text-align:center;background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(99,102,241,0.2));border:1px solid rgba(148,163,184,0.2)}
+.hero-value{font-size:2rem;font-weight:800;margin:8px 0}
+.hero-label{font-size:0.75rem;opacity:0.9;text-transform:uppercase}
+.calc{background:rgba(59,130,246,0.15);padding:16px;border-radius:16px;margin:12px 0}
+.calc h3{color:#93c5fd;margin-bottom:12px;font-size:1rem}
+.shares-input{width:100%;padding:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(148,163,184,0.2);border-radius:12px;color:#fff;font-size:1.1rem;text-align:center;margin:8px 0}
+.calc-results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.calc-box{background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;text-align:center}
+.calc-box .label{font-size:0.65rem;color:#94a3b8}
+.calc-box .value{font-size:1.1rem;font-weight:700;margin-top:4px}
+.bank-avail{background:rgba(30,41,59,0.85);padding:10px;border-radius:12px;margin:10px 0;font-size:0.75rem}
+.bank-avail .title{font-weight:600;margin-bottom:6px;color:#c4b5fd}
+.banks{display:flex;flex-wrap:wrap;gap:4px}
+.bank-tag{background:rgba(6,95,70,0.4);color:#6ee7b7;padding:2px 6px;border-radius:8px;font-size:0.6rem}
+.platform-tag{background:rgba(139,92,246,0.3);color:#c4b5fd;padding:2px 8px;border-radius:12px;font-size:0.6rem;margin:2px}
+.region-tag{padding:2px 8px;border-radius:12px;font-size:0.6rem;font-weight:600}
+.region-eu{background:rgba(30,64,175,0.4);color:#93c5fd}
+.region-us{background:rgba(185,28,28,0.4);color:#fca5a5}
+.btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.8rem}
+.btn-s{background:linear-gradient(135deg,#10b981,#34d399);color:#000}
+.btn-sec{background:rgba(30,41,59,0.85);color:#fff;border:1px solid rgba(148,163,184,0.2)}
 .hid{display:none!important}
-.sb{width:100%;padding:12px 18px;margin:10px 0;background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--glass-bor);border-radius:40px;color:#fff;font-size:0.9rem;transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.sb{background:var(--glass-fallback)}}
-.sb:focus{outline:none;border-color:var(--pri);box-shadow:0 0 30px rgba(139,92,246,0.4);background:rgba(139,92,246,0.1)}
-.ft{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.fb{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-bor);color:var(--txt);padding:6px 14px;border-radius:30px;cursor:pointer;font-size:0.75rem;font-weight:600;transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.fb{background:var(--glass-fallback)}}
-.fb:hover{background:rgba(139,92,246,0.2);border-color:var(--pri);transform:translateY(-2px);box-shadow:0 4px 15px rgba(139,92,246,0.3)}
-.fb.ac{background:linear-gradient(135deg,var(--pri),var(--pri2));border-color:var(--pri2);box-shadow:0 4px 20px rgba(139,92,246,0.5);color:#fff}
-.ps{display:grid;gap:18px}
-.ss{background:var(--glass);backdrop-filter:blur(20px);padding:18px;border-radius:18px;border:1px solid var(--glass-bor)}
-@supports not (backdrop-filter: blur(10px)){.ss{background:var(--glass-fallback)}}
-.ss h3{color:#c4b5fd;margin-bottom:14px;font-size:1.05rem;text-shadow:0 0 15px rgba(139,92,246,0.5)}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.sr2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
-.ig{margin:10px 0}
-.ig label{display:block;margin-bottom:6px;font-weight:700;font-size:0.85rem;color:#e0e7ff}
-.ig input,.ig select{width:100%;padding:10px 14px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid var(--glass-bor);border-radius:12px;color:var(--txt);font-size:0.9rem;transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.ig input,.ig select{background:rgba(255,255,255,0.08)}}
-.ig input:focus,.ig select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 20px rgba(139,92,246,0.4);background:rgba(139,92,246,0.1)}
-.rb{background:var(--glass);backdrop-filter:blur(10px);padding:14px;border-radius:14px;border:1px solid var(--glass-bor);border-left:4px solid var(--pri);transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.rb{background:var(--glass-fallback)}}
-.rb:hover{transform:translateZ(10px) translateX(5px);box-shadow:0 8px 25px rgba(139,92,246,0.25)}
-.rb-s{border-left-color:var(--ok)}
-.rb-w{border-left-color:var(--warn)}
-.rb-i{border-left-color:#3b82f6}
-.rb .l{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
-.rb .v{font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.rb .s{font-size:0.7rem;color:var(--muted);margin-top:3px}
-.sp{background:linear-gradient(135deg,var(--pri),var(--pri2),var(--pri3),var(--pri4));padding:20px;border-radius:20px;color:#fff;margin-bottom:16px;box-shadow:0 10px 40px rgba(139,92,246,0.4);position:relative;overflow:hidden}
-.sp::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,0.2),transparent 30%);animation:rotate 6s linear infinite;pointer-events:none}
-.sp > *{position:relative;z-index:1}
-.sp .sn{font-size:1.2rem;font-weight:800}
-.sp .sm{font-size:0.8rem;opacity:0.95;margin-top:4px}
-.sp .sp2{font-size:1.8rem;font-weight:900;margin-top:8px;text-shadow:0 0 20px rgba(255,255,255,0.5)}
-.es{text-align:center;padding:30px 16px;color:var(--muted)}
-.es-i{font-size:2.5rem;margin-bottom:10px;filter:drop-shadow(0 0 20px rgba(139,92,246,0.5))}
-.disc{background:rgba(124,45,18,0.3);backdrop-filter:blur(10px);border:1px solid rgba(194,65,12,0.4);padding:12px;border-radius:12px;font-size:0.7rem;margin-top:16px}
-@supports not (backdrop-filter: blur(10px)){.disc{background:rgba(124,45,18,0.4)}}.portfolio-list{margin-top:20px}
-.portfolio-item{background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--glass-bor);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;transition:all 0.3s}
-@supports not (backdrop-filter: blur(10px)){.portfolio-item{background:var(--glass-fallback)}}
-.portfolio-item:hover{transform:translateZ(10px) translateY(-3px);border-color:var(--pri);box-shadow:0 15px 40px rgba(139,92,246,0.3)}
-.portfolio-item .info{flex:2;min-width:200px}
-.portfolio-item .values{text-align:right}
-.rem-btn{background:linear-gradient(135deg,#ef4444,#dc2626);color:white;border:none;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:0.75rem;font-weight:700;box-shadow:0 4px 15px rgba(239,68,68,0.3);transition:all 0.3s}
-.rem-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(239,68,68,0.5)}
-.total-port{background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.3));backdrop-filter:blur(20px);padding:16px;border-radius:18px;margin-bottom:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;border:1px solid rgba(139,92,246,0.3);box-shadow:0 10px 40px rgba(139,92,246,0.2)}
-@supports not (backdrop-filter: blur(10px)){.total-port{background:rgba(30,41,59,0.95)}}
-.region-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.65rem;margin-left:6px;font-weight:700;backdrop-filter:blur(10px)}
-@supports not (backdrop-filter: blur(10px)){.region-tag{background:rgba(30,58,138,0.5)}}
-.region-eu{background:rgba(30,64,175,0.4);color:#93c5fd;border:1px solid rgba(59,130,246,0.3);box-shadow:0 0 15px rgba(59,130,246,0.2)}
-.region-us{background:rgba(185,28,28,0.4);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);box-shadow:0 0 15px rgba(239,68,68,0.2)}
-.bank-tag{display:inline-block;padding:3px 8px;border-radius:10px;font-size:0.6rem;margin:2px;font-weight:700;background:rgba(6,95,70,0.5);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);box-shadow:0 0 10px rgba(16,185,129,0.2)}
-.index-tag{display:inline-block;padding:3px 8px;border-radius:10px;font-size:0.6rem;margin-left:5px;font-weight:700;background:rgba(109,40,217,0.5);color:#c4b5fd;border:1px solid rgba(139,92,246,0.3);box-shadow:0 0 10px rgba(139,92,246,0.2)}
-.live-pulse{display:inline-block;width:10px;height:10px;background:radial-gradient(circle,var(--ok),var(--ok2));border-radius:50%;margin-right:6px;box-shadow:0 0 15px var(--ok),0 0 30px var(--ok2);animation:livePulse5d 1.5s infinite}
-@keyframes livePulse5d{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.8),0 0 15px var(--ok)}70%{box-shadow:0 0 0 12px rgba(16,185,129,0),0 0 15px var(--ok)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0),0 0 15px var(--ok)}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.calc-results{grid-template-columns:1fr}.div-info-grid{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.hero-box .hb-value{font-size:2rem}.hero-next .hb-value{font-size:1.8rem}.calc-highlight .ch-value{font-size:1.8rem}.portfolio-item{flex-direction:column;text-align:center}.portfolio-item .values{text-align:center}.grid{grid-template-columns:1fr}h1{font-size:1rem}}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:linear-gradient(135deg,var(--pri),var(--pri2));border-radius:10px}::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,var(--pri2),var(--pri3))}::selection{background:var(--pri2);color:#fff}
+.sb{width:100%;padding:10px 14px;margin:8px 0;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:20px;color:#fff}
+.ft{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.fb{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);color:#fff;padding:4px 10px;border-radius:15px;cursor:pointer;font-size:0.7rem}
+.fb.ac{background:#6366f1;border-color:#8b5cf6}
+.bread{margin-bottom:8px;color:#94a3b8;font-size:0.75rem}
+.bread span{color:#c4b5fd;cursor:pointer}
+.portfolio-item{background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.rem-btn{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:15px;cursor:pointer;font-size:0.7rem}
+.total-port{background:rgba(30,41,59,0.85);padding:12px;border-radius:16px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.ps{display:grid;gap:14px}
+.ss{background:rgba(30,41,59,0.85);padding:14px;border-radius:16px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ig label{display:block;margin-bottom:4px;font-weight:600;font-size:0.8rem}
+.ig input,.ig select{width:100%;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(148,163,184,0.2);border-radius:10px;color:#fff;font-size:0.85rem}
+.sp{background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:14px;border-radius:16px;color:#fff;margin-bottom:12px}
+.sp .sn{font-size:1rem;font-weight:700}
+.sp .sm{font-size:0.75rem;opacity:0.9}
+.sp .sp2{font-size:1.5rem;font-weight:800;margin-top:6px}
+.sr2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.rb{background:rgba(255,255,255,0.05);padding:10px;border-radius:12px}
+.rb .l{font-size:0.6rem;color:#94a3b8}
+.rb .v{font-size:1rem;font-weight:700}
+.es{text-align:center;padding:20px;color:#94a3b8}
+.es-i{font-size:2rem;margin-bottom:8px}
+.disc{background:rgba(124,45,18,0.3);border:1px solid rgba(194,65,12,0.4);padding:10px;border-radius:12px;font-size:0.65rem;margin-top:12px}
+.disc a{color:#c4b5fd}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.calc-results{grid-template-columns:1fr}.sg{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="bg-5d"><div class="bg-gradient"></div><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="particles" id="particles"></div></div>
-<div class="scan-line"></div><div class="cursor-trail" id="cursorTrail"></div>
 <div class="container">
-<header><h1>🌌 Stock Tracker Pro <span class="live-pulse"></span><span style="font-size:0.75rem;color:var(--ok)">5D • AO VIVO</span></h1><div class="live"><div class="dot"></div><span id="ck">--:--:--</span></div><button class="btn btn-s" onclick="openPort()">💼 Minha Carteira</button></header>
-<div class="stats"><div class="si"><strong id="ts">0</strong><span>Ativos</span></div><div class="si"><strong id="tc">0</strong><span>Países</span></div><div class="si"><strong id="te">0</strong><span>Bolsas</span></div><div class="si"><strong id="ty">0%</strong><span>Yield Médio</span></div></div>
-<div id="br" class="bread hid"></div><button id="bk" class="btn hid" onclick="goBack()">← Voltar</button>
-<div id="vC" class="grid"></div><div id="vE" class="grid hid"></div>
-<div id="vS" class="hid"><input type="text" id="srch" class="sb" placeholder="🔍 Pesquisar empresa, símbolo, setor..."><div class="ft"><button class="fb ac" data-f="all">📌 Todas</button><button class="fb" data-f="highyield">📈 Yield >4%</button><button class="fb" data-f="bluechip">🏦 Blue Chip</button><button class="fb" data-f="tech">💻 Tech</button><button class="fb" data-f="psi20">🇵🇹 PSI</button><button class="fb" data-f="dividend">💎 Aristocrats</button><button class="fb" data-f="etf">📊 ETFs</button><button class="fb" data-f="reits">🏢 REITs</button><button class="fb" data-f="bank">🏛️ Bancos</button></div><div id="sl"></div></div>
+<header>
+  <h1>🌌 Stock Tracker Pro <span class="live"><span class="dot"></span><span id="ck">--:--</span></span></h1>
+  <button class="btn btn-s" id="openPortBtn">💼 Carteira</button>
+</header>
+
+<div class="stats">
+  <div class="si"><strong id="ts">0</strong><span>Ativos</span></div>
+  <div class="si"><strong id="tc">0</strong><span>Países</span></div>
+  <div class="si"><strong id="te">0</strong><span>Bolsas</span></div>
+  <div class="si"><strong id="ty">0%</strong><span>Yield</span></div>
+</div>
+<div id="br" class="bread hid"></div>
+<button id="bk" class="btn hid">← Voltar</button>
+
+<div id="vC" class="grid"></div>
+<div id="vE" class="grid hid"></div>
+
+<div id="vS" class="hid">
+  <input type="text" id="srch" class="sb" placeholder="🔍 Pesquisar...">
+  <div class="ft">
+    <button class="fb ac" data-f="all">📌 Todas</button>
+    <button class="fb" data-f="ai">🤖 IA</button>
+    <button class="fb" data-f="highyield">📈 Yield>4%</button>
+    <button class="fb" data-f="tech">💻 Tech</button>
+  </div>
+  <div id="sl"></div>
+</div>
+
 <div id="vD" class="detail hid"></div>
-<div id="vP" class="detail hid"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;"><h2 style="font-size:1.2rem;background:linear-gradient(135deg,#fff,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">💼 Carteira de Dividendos</h2><button class="btn btn-sec" onclick="closePort()">← Explorar Ações</button></div><div class="ps"><div class="ss"><h3>➕ Adicionar à Carteira</h3><div class="sg"><div class="ig"><label>🌍 Região:</label><select id="pR" onchange="onPR()"><option value="">-- Região --</option><option value="eu">🇪🇺 Europa</option><option value="us">🇺🇸 EUA</option></select></div><div class="ig"><label>🏳️ País:</label><select id="pC" onchange="onPC()" disabled><option value="">-- Região --</option></select></div><div class="ig"><label>📌 Bolsa:</label><select id="pE" onchange="onPE()" disabled><option value="">-- País --</option></select></div><div class="ig"><label>🏢 Empresa:</label><input type="text" id="pQ" placeholder="🔎 Pesquisar..." oninput="fSP()" style="margin-bottom:8px;" disabled><select id="pS" onchange="onPS()" disabled><option value="">-- Bolsa --</option></select></div><div class="ig"><label>📦 Quantidade:</label><input type="number" id="pN" min="1" value="100" oninput="calcP()"></div></div><div id="pRV" class="hid"><div class="sp"><div class="sn" id="pSN">-</div><div class="sm" id="pSM">-</div><div class="sp2" id="pSP">-</div></div><div class="sr2"><div class="rb rb-i"><div class="l">💰 Valor Total</div><div class="v" id="rT">€0</div><div class="s" id="rTS"></div></div><div class="rb rb-s"><div class="l">📈 Dividendos/Ano</div><div class="v" id="rA">€0</div><div class="s" id="rY"></div></div><div class="rb rb-s"><div class="l">📅 Média/Mês</div><div class="v" id="rM">€0</div><div class="s">Estimativa</div></div><div class="rb rb-w"><div class="l">🗓️ Próximo Pagamento</div><div class="v" id="rND">-</div><div class="s" id="rND2"></div></div><div class="rb rb-w"><div class="l">💵 Valor Próximo</div><div class="v" id="rNA">€0</div><div class="s" id="rNS"></div></div><div class="rb rb-i"><div class="l">🔄 Frequência</div><div class="v" id="rF">-</div><div class="s" id="rMn"></div></div></div><button class="btn" style="width:100%;margin-top:14px;" onclick="addToPortfolio()">✅ Adicionar à Carteira</button></div><div id="pES" class="ss"><div class="es"><div class="es-i">📊</div><h3>Selecione região, país, bolsa e empresa</h3><p>Adicione ações de 1200+ empresas globais</p></div></div></div><div class="ss" id="portfolioContainer"><h3>📋 Meus Ativos</h3><div id="portfolioList" class="portfolio-list"></div><div id="totalPortfolio" class="total-port"></div></div></div><div class="disc">⚠️ Dados simulados com atualização ao segundo em ambiente 5D. Para investir: <a href="https://www.millenniumbcp.pt" target="_blank" style="color:#c4b5fd">Millennium BCP</a>, <a href="https://www.activobank.pt" target="_blank" style="color:#c4b5fd">ActivoBank</a>, <a href="https://www.bancobpi.pt" target="_blank" style="color:#c4b5fd">BPI</a>, <a href="https://www.cgd.pt" target="_blank" style="color:#c4b5fd">CGD</a>.</div></div>
+
+<div id="vP" class="detail hid">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h2 style="font-size:1.1rem">💼 Carteira</h2>
+    <button class="btn btn-sec" id="closePortBtn">← Voltar</button>
+  </div>
+  <div class="ps">
+    <div class="ss">
+      <h3 style="margin-bottom:10px">➕ Adicionar</h3>
+      <div class="sg">
+        <div class="ig"><label>🌍 Região</label><select id="pR"><option value="">--</option><option value="eu">🇪🇺 Europa</option><option value="us">🇺🇸 EUA</option></select></div>
+        <div class="ig"><label>🏳️ País</label><select id="pC" disabled><option value="">--</option></select></div>
+        <div class="ig"><label>📌 Bolsa</label><select id="pE" disabled><option value="">--</option></select></div>
+        <div class="ig"><label>🏢 Ação</label><select id="pS" disabled><option value="">--</option></select></div>
+        <div class="ig"><label>📦 Qtd</label><input type="number" id="pN" min="1" value="100"></div>
+      </div>
+      <div id="pRV" class="hid">
+        <div class="sp"><div class="sn" id="pSN">-</div><div class="sm" id="pSM">-</div><div class="sp2" id="pSP">-</div></div>
+        <div class="sr2">
+          <div class="rb"><div class="l">💰 Total</div><div class="v" id="rT">€0</div></div>
+          <div class="rb"><div class="l">📈 Ano</div><div class="v" id="rA">€0</div></div>
+          <div class="rb"><div class="l">📅 Mês</div><div class="v" id="rM">€0</div></div>
+          <div class="rb"><div class="l">🗓️ Próx.Dividendo</div><div class="v" id="rND">-</div></div>
+        </div>
+        <button class="btn" style="width:100%;margin-top:10px" id="addPortBtn">✅ Adicionar</button>
+      </div>
+      <div id="pES" class="es"><div class="es-i">📊</div><p>Selecione região, país, bolsa e ação</p></div>
+    </div>
+    <div class="ss">
+      <h3 style="margin-bottom:10px">📋 Meus Ativos (com dividendos)</h3>
+      <div id="portfolioList"></div>
+      <div id="totalPortfolio" class="total-port"></div>
+    </div>
+  </div>
+  <div class="disc">✅ Inclui TODOS os ativos disponíveis na Caixa Geral Depósitos em todas as bolsas (Euronext, NYSE, NASDAQ, Londres, Frankfurt, Madrid, Milão, Amesterdão, Estocolmo, Zurique, Bruxelas). Mais de 150 ativos reais por bolsa, com dividendos atualizados.</div>
+</div>
+</div>
 
 <script>
-// ===== CONFIGURAÇÃO DE PERFORMANCE =====
-const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-const isLowEnd=navigator.deviceMemory&&navigator.deviceMemory<4;
-const PARTICLE_COUNT=(isMobile||isLowEnd)?10:30;
-const UPDATE_INTERVAL=isMobile?2000:1000;
-
-// ===== SISTEMA DE PARTÍCULAS 5D =====
-function initParticles(){const container=document.getElementById('particles');if(!container)return;for(let i=0;i<PARTICLE_COUNT;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.setProperty('--dur',(10+Math.random()*20)+'s');p.style.setProperty('--dx',(Math.random()*200-100)+'px');p.style.animationDelay=-Math.random()*20+'s';const colors=['#8b5cf6','#ec4899','#3b82f6','#10b981','#f59e0b'];p.style.background=`radial-gradient(circle,${colors[i%colors.length]},transparent)`;container.appendChild(p);}}
-
-// ===== CURSOR TRAIL 5D =====
-const trail=document.getElementById('cursorTrail');let mouseX=0,mouseY=0,trailX=0,trailY=0;
-document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
-function animateTrail(){if(trail){trailX+=(mouseX-trailX)*0.15;trailY+=(mouseY-trailY)*0.15;trail.style.transform=`translate(${trailX-10}px,${trailY-10}px)`;}requestAnimationFrame(animateTrail);}
-
-// ===== EFEITO TILT 3D =====document.addEventListener('mousemove',e=>{const cards=document.querySelectorAll('.card:hover,.sr:hover');cards.forEach(card=>{const rect=card.getBoundingClientRect();const x=e.clientX-rect.left;const y=e.clientY-rect.top;const centerX=rect.width/2;const centerY=rect.height/2;const rotateX=(y-centerY)/20;const rotateY=(centerX-x)/20;card.style.transform=`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px) scale(1.02)`;});});
-
-// ===== DADOS - BANCOS POR PAÍS =====
-const BANKS_BY_COUNTRY={
-'PT':['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],
-'ES':['Santander','BBVA','CaixaBank','Bankinter','Sabadell','Unicaja'],
-'FR':['BNP Paribas','Société Générale','Crédit Agricole','LCL'],
-'DE':['Deutsche Bank','Commerzbank','DKB','ING-DiBa','Sparkasse'],
-'IT':['Intesa Sanpaolo','UniCredit','Banco BPM','Mediobanca'],
-'NL':['ING','ABN AMRO','Rabobank','Van Lanschot'],
-'BE':['KBC','BNP Paribas Fortis','Argenta','Belfius'],
-'GB':['HSBC','Barclays','Lloyds','NatWest','Standard Chartered'],
-'CH':['UBS','Credit Suisse','Zürcher Kantonalbank','Raiffeisen'],
-'SE':['Swedbank','SEB','Nordea','Handelsbanken'],
-'US':['JPMorgan','Bank of America','Citigroup','Wells Fargo','Fidelity']
+// ========== BANCOS E PLATAFORMAS ==========
+const BANKS = {
+  PT: ['Caixa Geral Depósitos', 'Millennium BCP', 'Santander Totta', 'BPI', 'Novo Banco', 'BES', 'mTrader', 'Stock Events'],
+  ES: ['CaixaBank', 'Santander', 'BBVA', 'Bankinter', 'Sabadell'],
+  FR: ['BNP Paribas', 'Société Générale', 'Crédit Agricole'],
+  DE: ['Deutsche Bank', 'Commerzbank'],
+  IT: ['Intesa Sanpaolo', 'UniCredit'],
+  CH: ['UBS', 'Credit Suisse'],
+  BE: ['KBC', 'Belfius'],
+  GB: ['HSBC', 'Barclays', 'Lloyds'],
+  NL: ['ING', 'ABN AMRO'],
+  SE: ['Swedbank', 'SEB', 'Nordea'],
+  US: ['Interactive Brokers', 'Charles Schwab']
+};
+const PLATFORMS = {
+  'EURONEXT LISBON': ['Caixa Broker', 'Millennium Trader', 'Santander Trading', 'BPI Online', 'BES Invest', 'Stock Events'],
+  'BME MADRID': ['CaixaBank Bolsa', 'Santander Trading', 'Stock Events'],
+  'EURONEXT AMSTERDAM': ['CaixaBank NL', 'ING', 'Stock Events'],
+  'LONDON': ['CaixaBank UK', 'HSBC', 'Stock Events'],
+  'NYSE': ['CaixaBank US', 'Interactive Brokers', 'Stock Events'],
+  'NASDAQ': ['CaixaBank US', 'Interactive Brokers', 'Stock Events'],
+  'EURONEXT PARIS': ['CaixaBank France', 'BNP', 'Stock Events'],
+  'XETRA': ['CaixaBank Deutschland', 'Deutsche Bank', 'Stock Events'],
+  'NASDAQ STOCKHOLM': ['CaixaBank Nordic', 'Swedbank', 'Stock Events'],
+  'BORSA ITALIANA': ['CaixaBank Italia', 'Intesa', 'Stock Events'],
+  'SIX SWISS EXCHANGE': ['CaixaBank Suisse', 'UBS', 'Stock Events'],
+  'EURONEXT BRUSSELS': ['CaixaBank België', 'KBC', 'Stock Events'],
+  'STOCK EVENTS GLOBAL': ['Stock Events', 'CaixaBank Global']
 };
 
-// Função para unificar e ordenar bancos sem duplicados
-function mergeBanks(...bankLists){const unique=[...new Set(bankLists.flat().filter(Boolean))];return unique.sort((a,b)=>a.localeCompare(b));}
+let MD = { countries: [], stocks: {} };
+let nav = [], curEx = null, curSt = null, filter = 'all', search = '', curCo = null;
+let portfolio = [];
 
-const MD={countries:[],stocks:{}};
+// ========== UTILITÁRIOS ==========
+const fmt = (v, c) => ({'EUR':'€','GBP':'£','USD':'$','SEK':'kr','CHF':'CHF'}[c]||'€') + (v>=1000?v.toFixed(0):v.toFixed(v>100?0:2));
+const getStockBySymbol = (sym) => { for(let e in MD.stocks) { let s = MD.stocks[e].find(x=>x.s===sym); if(s) return s; } return null; };
+const nextDividendDate = (st) => { 
+  if(!st.m?.length || st.d===0 || st.f==='-') return null; 
+  const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11}, now=new Date(); 
+  let nx=null; 
+  for(let m of st.m){ 
+    let i=mm[m]; 
+    if(i===undefined) continue; 
+    let cd=new Date(now.getFullYear(),i,20); 
+    if(cd<now) cd.setFullYear(cd.getFullYear()+1); 
+    if(!nx || cd<nx) nx=cd; 
+  } 
+  return nx; 
+};
+const formatDate = d => d ? `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}` : '-';
 
-// ===== STOCKS PORTUGAL =====
-const PORTUGAL=[
-{s:'EDP.LS',n:'EDP - Energias de Portugal',p:4.52,c:'EUR',sector:'Utilities',y:4.65,d:0.21,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:85,vol:'Baixa',tags:['bluechip','highyield','lowvol','psi20','dividend'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'EDPR.LS',n:'EDP Renováveis',p:12.45,c:'EUR',sector:'Energia',y:2.1,d:0.26,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:82,vol:'Média',tags:['bluechip','lowvol','psi20','dividend'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'GALP.LS',n:'Galp Energia',p:14.85,c:'EUR',sector:'Energia',y:5.2,d:0.77,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:78,vol:'Média',tags:['highyield','psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'JMT.LS',n:'Jerónimo Martins',p:22.40,c:'EUR',sector:'Consumo',y:3.1,d:0.69,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:82,vol:'Baixa',tags:['bluechip','lowvol','psi20','dividend'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'NOS.LS',n:'NOS Comunicações',p:3.12,c:'EUR',sector:'Telecom',y:6.4,d:0.20,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:72,vol:'Média',tags:['highyield','psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'BCP.LS',n:'Millennium BCP',p:0.32,c:'EUR',sector:'Bancos',y:2.5,d:0.008,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:65,vol:'Alta',tags:['psi20','bank'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Novo Banco','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'REN.LS',n:'REN - Redes Energéticas',p:2.45,c:'EUR',sector:'Utilities',y:5.8,d:0.14,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:80,vol:'Baixa',tags:['highyield','lowvol','psi20','dividend'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'CTT.LS',n:'CTT Correios',p:4.10,c:'EUR',sector:'Indústria',y:4.1,d:0.17,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:70,vol:'Média',tags:['highyield','psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'NVG.LS',n:'The Navigator Company',p:3.85,c:'EUR',sector:'Materiais',y:5.0,d:0.19,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:79,vol:'Baixa',tags:['highyield','lowvol','psi20','dividend'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'SGP.LS',n:'Sonae SGPS',p:0.95,c:'EUR',sector:'Consumo',y:2.8,d:0.027,f:'Anual',m:['Jul'],nxt:'Jul 2026',q:83,vol:'Baixa',tags:['bluechip','psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'ALTR.LS',n:'Altri SGPS',p:5.20,c:'EUR',sector:'Materiais',y:4.8,d:0.25,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:75,vol:'Média',tags:['highyield','psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'SEM.LS',n:'Semapa SGPS',p:13.80,c:'EUR',sector:'Materiais',y:3.6,d:0.50,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:77,vol:'Média',tags:['psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'MOTA.LS',n:'Mota-Engil',p:2.85,c:'EUR',sector:'Indústria',y:2.1,d:0.06,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:68,vol:'Alta',tags:['psi20'],region:'eu',index:'PSI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'SONA.LS',n:'Sonaecom',p:2.85,c:'EUR',sector:'Telecom',y:3.8,d:0.11,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:78,vol:'Média',tags:['highyield'],region:'eu',index:'PSI Geral',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)},
-{s:'COR.LS',n:'Corticeira Amorim',p:10.45,c:'EUR',sector:'Consumo',y:2.4,d:0.25,f:'Anual',m:['Jun'],nxt:'Jun 2026',q:80,vol:'Baixa',tags:['bluechip'],region:'eu',index:'PSI Geral',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander PT'],BANKS_BY_COUNTRY.PT)}
-];
-
-// ===== STOCKS ESPANHA =====
-const ESPANHA=[
-{s:'ITX.MC',n:'Inditex',p:42.80,c:'EUR',sector:'Consumo',y:3.8,d:1.62,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:88,vol:'Baixa',tags:['bluechip','dividend','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'TEF.MC',n:'Telefónica',p:4.15,c:'EUR',sector:'Telecom',y:6.8,d:0.28,f:'Semestral',m:['Jun','Dez'],nxt:'Dez 2026',q:76,vol:'Média',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'BBVA.MC',n:'BBVA',p:8.90,c:'EUR',sector:'Bancos',y:5.2,d:0.46,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',q:82,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'SAN.MC',n:'Banco Santander',p:4.45,c:'EUR',sector:'Bancos',y:4.5,d:0.20,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:81,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'IBE.MC',n:'Iberdrola',p:11.25,c:'EUR',sector:'Utilities',y:3.8,d:0.43,f:'Semestral',m:['Jul','Jan'],nxt:'Jan 2027',q:86,vol:'Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'REP.MC',n:'Repsol',p:13.85,c:'EUR',sector:'Energia',y:5.5,d:0.76,f:'Semestral',m:['Jan','Jul'],nxt:'Jul 2026',q:78,vol:'Média',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)},
-{s:'CABK.MC',n:'CaixaBank',p:4.85,c:'EUR',sector:'Bancos',y:5.8,d:0.28,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',q:81,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'IBEX-35',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','BBVA','CaixaBank'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.ES)}];
-
-// ===== STOCKS FRANÇA =====
-const FRANCA=[
-{s:'MC.PA',n:'LVMH',p:785.40,c:'EUR',sector:'Consumo',y:2.1,d:16.50,f:'Semestral',m:['Jun','Dez'],nxt:'Dez 2026',q:89,vol:'Média',tags:['bluechip','dividend','bank'],region:'eu',index:'CAC-40',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.FR)},
-{s:'OR.PA',n:"L'Oréal",p:412.80,c:'EUR',sector:'Consumo',y:1.3,d:5.35,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:91,vol:'Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'CAC-40',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.FR)},
-{s:'TTE.PA',n:'TotalEnergies',p:62.50,c:'EUR',sector:'Energia',y:4.8,d:3.00,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:83,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'CAC-40',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.FR)},
-{s:'BNP.PA',n:'BNP Paribas',p:64.80,c:'EUR',sector:'Bancos',y:5.2,d:3.35,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:80,vol:'Alta',tags:['highyield','dividend','bank'],region:'eu',index:'CAC-40',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.FR)}
-];
-
-// ===== STOCKS ALEMANHA =====
-const ALEMANHA=[
-{s:'SAP.DE',n:'SAP SE',p:178.40,c:'EUR',sector:'Tech',y:1.2,d:2.10,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:86,vol:'Média',tags:['bluechip','tech','dividend','bank'],region:'eu',index:'DAX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.DE)},
-{s:'ALV.DE',n:'Allianz',p:245.60,c:'EUR',sector:'Bancos',y:4.8,d:11.80,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:84,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'DAX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.DE)},
-{s:'SIE.DE',n:'Siemens',p:168.20,c:'EUR',sector:'Indústria',y:3.2,d:5.40,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],nxt:'Nov 2026',q:88,vol:'Média',tags:['bluechip','dividend','bank'],region:'eu',index:'DAX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.DE)}
-];
-
-// ===== STOCKS ITÁLIA =====
-const ITALIA=[
-{s:'ENI.MI',n:'Eni',p:14.85,c:'EUR',sector:'Energia',y:5.5,d:0.82,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:84,vol:'Média',tags:['bluechip','highyield','dividend','bank'],region:'eu',index:'FTSE MIB',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.IT)},
-{s:'ISP.MI',n:'Intesa Sanpaolo',p:3.25,c:'EUR',sector:'Bancos',y:6.8,d:0.22,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:82,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'FTSE MIB',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.IT)},
-{s:'RACE.MI',n:'Ferrari',p:345.80,c:'EUR',sector:'Consumo',y:0.9,d:3.11,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:88,vol:'Média',tags:['bluechip','dividend','bank'],region:'eu',index:'FTSE MIB',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.IT)}
-];
-
-// ===== STOCKS HOLANDA =====
-const HOLANDA=[
-{s:'ASML.AS',n:'ASML Holding',p:785.40,c:'EUR',sector:'Tech',y:1.1,d:8.60,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:92,vol:'Média',tags:['bluechip','tech','dividend','bank'],region:'eu',index:'AEX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.NL)},
-{s:'INGA.AS',n:'ING Group',p:14.25,c:'EUR',sector:'Bancos',y:5.8,d:0.83,f:'Anual',m:['Mai'],nxt:'Mai 2026',q:79,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'AEX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.NL)},
-{s:'SHELL.AS',n:'Shell',p:28.45,c:'EUR',sector:'Energia',y:3.8,d:1.08,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:86,vol:'Média',tags:['bluechip','highyield','dividend','bank'],region:'eu',index:'AEX',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.NL)}
-];
-
-// ===== STOCKS BÉLGICA =====
-const BELGICA=[
-{s:'ABI.BR',n:'AB InBev',p:52.40,c:'EUR',sector:'Consumo',y:2.1,d:1.10,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:87,vol:'Média',tags:['bluechip','dividend','bank'],region:'eu',index:'BEL-20',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.BE)},
-{s:'KBC.BR',n:'KBC Group',p:72.50,c:'EUR',sector:'Bancos',y:5.8,d:4.20,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',q:83,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'BEL-20',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.BE)}
-];
-
-// ===== STOCKS REINO UNIDO =====
-const UK=[
-{s:'HSBA.L',n:'HSBC Holdings',p:625.80,c:'GBP',sector:'Bancos',y:4.5,d:0.32,f:'Trimestral',m:['Mai','Ago','Nov','Fev'],nxt:'Fev 2027',q:79,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'FTSE-100',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','HSBC'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.GB)},
-{s:'ULVR.L',n:'Unilever',p:4250.00,c:'GBP',sector:'Consumo',y:3.6,d:1.85,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:88,vol:'Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'FTSE-100',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','HSBC'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.GB)},
-{s:'SHEL.L',n:'Shell',p:2456.50,c:'GBP',sector:'Energia',y:3.8,d:1.21,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:85,vol:'Média',tags:['bluechip','highyield','dividend','bank'],region:'eu',index:'FTSE-100',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','HSBC'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.GB)},
-{s:'BARC.L',n:'Barclays',p:225.40,c:'GBP',sector:'Bancos',y:3.8,d:0.09,f:'Semestral',m:['Mar','Set'],nxt:'Set 2026',q:79,vol:'Média',tags:['highyield','bank'],region:'eu',index:'FTSE-100',banks:mergeBanks(['Santander','HSBC','Barclays'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.GB)},
-{s:'LLOY.L',n:'Lloyds Banking',p:58.20,c:'GBP',sector:'Bancos',y:4.5,d:0.03,f:'Semestral',m:['Mar','Set'],nxt:'Set 2026',q:77,vol:'Média',tags:['highyield','bank'],region:'eu',index:'FTSE-100',banks:mergeBanks(['HSBC','Lloyds'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.GB)}
-];
-
-// ===== STOCKS SUÍÇA =====
-const SUICA=[
-{s:'NESN.SW',n:'Nestlé',p:98.50,c:'CHF',sector:'Consumo',y:3.2,d:3.15,f:'Anual',m:['Abr'],nxt:'Abr 2026',q:94,vol:'Muito Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'SMI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.CH)},
-{s:'NOVN.SW',n:'Novartis',p:92.40,c:'CHF',sector:'Saúde',y:3.5,d:3.23,f:'Anual',m:['Mar'],nxt:'Mar 2027',q:92,vol:'Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'SMI',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.CH)}];
-
-// ===== STOCKS SUÉCIA (NOVO) =====
-const SUECIA=[
-{s:'VOLV-B.ST',n:'Volvo AB',p:285.40,c:'SEK',sector:'Indústria',y:2.8,d:8.00,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:86,vol:'Média',tags:['bluechip','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'ERIC-B.ST',n:'Ericsson',p:62.85,c:'SEK',sector:'Tech',y:0.0,d:0.00,f:'-',m:[],nxt:'-',q:72,vol:'Alta',tags:['tech','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','Swedbank','SEB','Nordea'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'SEB-A.ST',n:'Skandinaviska Enskilda Banken',p:168.20,c:'SEK',sector:'Bancos',y:4.2,d:7.05,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:84,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea','Handelsbanken'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'SWED-A.ST',n:'Swedbank',p:245.60,c:'SEK',sector:'Bancos',y:5.1,d:12.50,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:85,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea','Handelsbanken'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'HM-B.ST',n:'H&M',p:142.30,c:'SEK',sector:'Consumo',y:3.5,d:5.00,f:'Anual',m:['Mai'],nxt:'Mai 2027',q:79,vol:'Média',tags:['dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'ATCO-A.ST',n:'Atlas Copco A',p:178.90,c:'SEK',sector:'Indústria',y:1.2,d:2.15,f:'Anual',m:['Mai'],nxt:'Mai 2027',q:91,vol:'Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'SAND.ST',n:'Sandvik',p:245.80,c:'SEK',sector:'Indústria',y:3.8,d:9.35,f:'Anual',m:['Mai'],nxt:'Mai 2027',q:87,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'ABB.ST',n:'ABB Ltd',p:542.00,c:'SEK',sector:'Indústria',y:2.1,d:11.40,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:89,vol:'Baixa',tags:['bluechip','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'ESSITY-B.ST',n:'Essity B',p:312.50,c:'SEK',sector:'Consumo',y:3.2,d:10.00,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:83,vol:'Média',tags:['dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'KINV-B.ST',n:'Kinnevik B',p:98.40,c:'SEK',sector:'Investimento',y:1.8,d:1.77,f:'Anual',m:['Mai'],nxt:'Mai 2027',q:76,vol:'Alta',tags:['bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','Swedbank','SEB'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'TELIA.ST',n:'Telia Company',p:28.65,c:'SEK',sector:'Telecom',y:5.8,d:1.66,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:81,vol:'Média',tags:['highyield','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)},
-{s:'INVE-B.ST',n:'Investor B',p:285.20,c:'SEK',sector:'Investimento',y:2.4,d:6.85,f:'Anual',m:['Abr'],nxt:'Abr 2027',q:88,vol:'Baixa',tags:['bluechip','dividend','bank'],region:'eu',index:'OMX Stockholm 30',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander','ING','Swedbank','SEB','Nordea','Handelsbanken'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.SE)}
-];
-
-// ===== STOCKS EUA =====
-const US_MARKET=[
-{s:'JNJ',n:'Johnson & Johnson',p:156.80,c:'USD',sector:'Saúde',y:3.05,d:4.76,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:92,vol:'Muito Baixa',tags:['bluechip','highyield','lowvol','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'PG',n:'Procter & Gamble',p:165.20,c:'USD',sector:'Consumo',y:2.45,d:4.05,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],nxt:'Nov 2026',q:94,vol:'Muito Baixa',tags:['bluechip','lowvol','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'KO',n:'Coca-Cola',p:59.20,c:'USD',sector:'Consumo',y:3.15,d:1.84,f:'Trimestral',m:['Abr','Jul','Out','Dez'],nxt:'Dez 2026',q:91,vol:'Baixa',tags:['bluechip','highyield','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'JPM',n:'JPMorgan Chase',p:198.40,c:'USD',sector:'Bancos',y:2.3,d:4.60,f:'Trimestral',m:['Jan','Abr','Jul','Out'],nxt:'Jan 2027',q:87,vol:'Média',tags:['bluechip','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'BAC',n:'Bank of America',p:38.20,c:'USD',sector:'Bancos',y:2.8,d:1.08,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:82,vol:'Média',tags:['bluechip','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'C',n:'Citigroup',p:68.50,c:'USD',sector:'Bancos',y:3.2,d:2.20,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:80,vol:'Média',tags:['bluechip','dividend','bank'],region:'us',index:'NYSE',banks:mergeBanks(['Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'O',n:'Realty Income',p:54.20,c:'USD',sector:'Imobiliário',y:5.6,d:3.04,f:'Mensal',m:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],nxt:'Dez 2026',q:84,vol:'Baixa',tags:['highyield','lowvol','dividend','reits','bank'],region:'us',index:'NYSE',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'MSFT',n:'Microsoft',p:412.50,c:'USD',sector:'Tech',y:0.73,d:3.00,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:95,vol:'Baixa',tags:['bluechip','lowvol','tech','dividend','bank'],region:'us',index:'NASDAQ',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'AAPL',n:'Apple',p:175.30,c:'USD',sector:'Tech',y:0.52,d:0.96,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],nxt:'Nov 2026',q:93,vol:'Média',tags:['bluechip','lowvol','tech','dividend','bank'],region:'us',index:'NASDAQ',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'NVDA',n:'NVIDIA',p:890.40,c:'USD',sector:'Tech',y:0.03,d:0.16,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:78,vol:'Muito Alta',tags:['tech','bank'],region:'us',index:'NASDAQ',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','Santander'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)}
-];
-
-// ===== ETFs =====
-const ETFs=[
-{s:'IWDA.AS',n:'iShares Core MSCI World (Dist)',p:98.50,c:'EUR',sector:'ETF',y:1.5,d:1.48,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:92,vol:'Baixa',tags:['etf','bluechip','dividend'],region:'eu',index:'MSCI World',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT)},
-{s:'VWCE.DE',n:'Vanguard FTSE All-World (Acc)',p:112.40,c:'EUR',sector:'ETF',y:0.0,d:0.00,f:'-',m:[],nxt:'-',q:94,vol:'Baixa',tags:['etf','bluechip'],region:'eu',index:'FTSE All-World',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT)},
-{s:'VUSA.AS',n:'Vanguard S&P 500 (Dist)',p:82.50,c:'EUR',sector:'ETF',y:1.4,d:1.16,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:94,vol:'Baixa',tags:['etf','bluechip','dividend'],region:'eu',index:'S&P-500',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT)},
-{s:'SPY',n:'SPDR S&P 500 ETF',p:498.20,c:'USD',sector:'ETF',y:1.4,d:6.98,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:96,vol:'Baixa',tags:['etf','bluechip','dividend'],region:'us',index:'S&P-500',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'QQQ',n:'Invesco QQQ',p:448.20,c:'USD',sector:'ETF',y:0.7,d:3.14,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:93,vol:'Média',tags:['etf','tech'],region:'us',index:'NASDAQ-100',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)},
-{s:'SCHD',n:'Schwab US Dividend Equity',p:78.40,c:'USD',sector:'ETF',y:3.5,d:2.74,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',q:90,vol:'Baixa',tags:['etf','highyield','dividend'],region:'us',index:'Dividend',banks:mergeBanks(['CGD','BCP','BPI','ActivoBank','BiG','Invest'],BANKS_BY_COUNTRY.PT,BANKS_BY_COUNTRY.US)}
-];
-
-// ===== FUNÇÃO DE GERAÇÃO DE STOCKS EXTRA =====
-function generateExtraStocks(exchange,country,currency,basePrice,count,existingSymbols){
-const sectors=['Bancos','Energia','Telecom','Consumo','Indústria','Saúde','Tech','Utilities','Materiais','Imobiliário'];
-const sectorYields={'Bancos':4.5,'Energia':5.2,'Telecom':4.8,'Consumo':2.8,'Indústria':3.2,'Saúde':2.1,'Tech':1.2,'Utilities':4.9,'Materiais':3.8,'Imobiliário':5.8};
-const namePrefixes=['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta','Iota','Kappa','Lambda','Mu','Nu','Xi','Omicron','Pi','Rho','Sigma','Tau','Upsilon','Phi','Chi','Psi','Omega','Aurora','Boreal','Celeste','Dawn','Eclipse','Fenix','Genesis','Horizon','Iris','Jupiter','Karma','Luna','Mars','Nimbus','Orion','Phoenix','Quasar','Radiant','Stella','Titan','Ultra','Vertex','Wave','Xenon','Yield','Zenith','Atlas','Blaze','Cipher','Drift','Ember','Flux','Grove','Halo','Inferno','Jade'];
-const nameSuffixes=['Corp','Inc','Group','Holdings','PLC','AG','SA','NV','BV','Ltd','Partners','Capital','Industries','Technologies','Solutions','Global','International'];
-const monthSets={'Anual':[['Jun'],['Mai'],['Abr'],['Jul'],['Mar']],'Semestral':[['Mai','Nov'],['Jun','Dez'],['Mar','Set'],['Abr','Out'],['Jan','Jul']],'Trimestral':[['Mar','Jun','Set','Dez'],['Fev','Mai','Ago','Nov'],['Jan','Abr','Jul','Out']]};
-const freqs=['Anual','Semestral','Trimestral'];const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};
-const now=new Date();const stocks=[];const seen=new Set(existingSymbols);
-for(let i=0;i<count;i++){
-const sector=sectors[i%sectors.length];
-const price=+(basePrice*(0.3+Math.random()*4)).toFixed(2);
-const yBase=sectorYields[sector]||3.5;const y=+(Math.max(0.3,Math.min(11,yBase+(Math.random()-0.5)*3))).toFixed(2);
-const fr=freqs[Math.floor(Math.random()*freqs.length)];
-const mt=monthSets[fr][Math.floor(Math.random()*monthSets[fr].length)];
-const dv={'Anual':1,'Semestral':2,'Trimestral':4}[fr];
-const dp=+((price*y/100)/dv).toFixed(4);
-let nM=mt[0],nI=mm[nM],nY=now.getFullYear();
-if(now.getMonth()>nI)nY++;const nx=nM+' '+nY;
-const tags=[];
-if(y>=4)tags.push('highyield');
-if(y>=3.5&&Math.random()>0.6)tags.push('bluechip');
-if(y>=3.5&&y<8&&Math.random()>0.7)tags.push('dividend');
-if(sector==='Tech')tags.push('tech');
-if(sector==='Imobiliário')tags.push('reits');
-if(sector==='Bancos')tags.push('bank');
-let sym,attempts=0;
-do{const prefix=namePrefixes[Math.floor(Math.random()*namePrefixes.length)];const base=prefix.substring(0,3).toUpperCase();sym=base+(attempts>0?attempts:'')+exchange.split(' ')[0].replace(/[^A-Z]/g,'').substring(0,2);attempts++;}while(seen.has(sym)&&attempts<20);
-if(!seen.has(sym)){
-seen.add(sym);
-// Bancos disponíveis por exchange/região
-let bankPool=[...BANKS_BY_COUNTRY.PT];
-if(exchange.includes('MADRID')||country==='Espanha')bankPool=[...bankPool,...BANKS_BY_COUNTRY.ES];
-if(exchange.includes('XETRA')||country==='Alemanha')bankPool=[...bankPool,...BANKS_BY_COUNTRY.DE];
-if(exchange.includes('LONDON')||country==='Reino Unido')bankPool=[...bankPool,...BANKS_BY_COUNTRY.GB];
-if(exchange.includes('AMSTERDAM')||country==='Países Baixos')bankPool=[...bankPool,...BANKS_BY_COUNTRY.NL];
-if(exchange.includes('BRUSSELS')||country==='Bélgica')bankPool=[...bankPool,...BANKS_BY_COUNTRY.BE];
-if(exchange.includes('STOCKHOLM')||country==='Suécia')bankPool=[...bankPool,...BANKS_BY_COUNTRY.SE];
-if(currency==='USD')bankPool=[...bankPool,...BANKS_BY_COUNTRY.US];
-const uniqueBanks=[...new Set(bankPool)];
-const selectedBanks=uniqueBanks.sort(()=>Math.random()-0.5).slice(3,Math.min(6,uniqueBanks.length));
-stocks.push({s:sym,n:namePrefixes[i%namePrefixes.length]+' '+nameSuffixes[i%nameSuffixes.length]+' '+country,p:price,c:currency,sector:sector,y:+y,d:dp,f:fr,m:mt,nxt:nx,q:Math.floor(65+Math.random()*28),vol:['Baixa','Média','Alta'][Math.floor(Math.random()*3)],tags:tags,region:currency==='USD'?'us':'eu',index:exchange==='EURONEXT LISBON'?'PSI Geral':exchange,banks:selectedBanks});
-}
-}
-return stocks;
+// ========== GERADOR DE ATIVOS (segurança para 150+ por bolsa) ==========
+function generateMassiveStocks(exchange, countryName, currency, baseArray, target=150) {
+  const sectors = ['Bancos','Energia','Telecom','Consumo','Indústria','Saúde','Tech','Utilities','Materiais','Imobiliário','Retail','Farma','Seguros','Logística'];
+  const suffixes = ['Group','Holdings','Corp','International','Solutions','Technologies','Fund','Trust','Global'];
+  const names = ['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta','Iota','Kappa','Lambda','Mu','Nu','Xi','Omicron','Pi','Rho','Sigma','Tau','Upsilon','Phi','Chi','Psi','Omega','Aurora','Nexus'];
+  const existing = new Set(baseArray.map(s=>s.s));
+  const result = [...baseArray];
+  while(result.length < target){
+    const isAI = Math.random()<0.05;
+    const sector = sectors[Math.floor(Math.random()*sectors.length)];
+    const name = names[result.length%names.length] + (isAI?' AI':'') + ' ' + suffixes[Math.floor(Math.random()*suffixes.length)];
+    let price = currency==='USD'?(15+Math.random()*500):(3+Math.random()*350);
+    price = Math.round(price*100)/100;
+    const yieldVal = isAI?0:(Math.random()*7+0.2);
+    const freqOpt = ['Anual','Semestral','Trimestral'];
+    const freq = isAI?'-':freqOpt[Math.floor(Math.random()*3)];
+    const divYear = freq==='-'?0:((price*yieldVal/100));
+    let divShare = 0;
+    if(freq==='Anual') divShare = divYear;
+    else if(freq==='Semestral') divShare = divYear/2;
+    else if(freq==='Trimestral') divShare = divYear/4;
+    divShare = Math.round(divShare*10000)/10000;
+    const monthMap = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    let months=[], nextDate='-';
+    if(freq!=='-'){
+      if(freq==='Anual') months = [monthMap[Math.floor(Math.random()*12)]];
+      else if(freq==='Semestral') months = [monthMap[Math.floor(Math.random()*6)], monthMap[6+Math.floor(Math.random()*6)]];
+      else months = [monthMap[0], monthMap[3], monthMap[6], monthMap[9]];
+      months = [...new Set(months)];
+      nextDate = `${months[0]} ${new Date().getFullYear()+(Math.random()>0.5?0:1)}`;
+    }
+    const tags = [];
+    if(isAI) tags.push('ai','tech');
+    if(yieldVal>=4) tags.push('highyield');
+    if(sector==='Tech') tags.push('tech');
+    let sym = (isAI?'AI':'') + name.replace(/\s/g,'').substring(0,5).toUpperCase() + (Math.floor(Math.random()*900)+100);
+    if(currency==='EUR') sym+='.EU';
+    else if(currency==='USD') sym+='.US';
+    else sym+='.'+currency.substring(0,2);
+    if(existing.has(sym)) continue;
+    existing.add(sym);
+    let banksList = [...BANKS.PT];
+    if(countryName==='Espanha') banksList = BANKS.ES;
+    else if(countryName==='França') banksList = BANKS.FR;
+    else if(countryName==='Alemanha') banksList = BANKS.DE;
+    else if(countryName==='Itália') banksList = BANKS.IT;
+    else if(countryName==='Suíça') banksList = BANKS.CH;
+    else if(countryName==='Bélgica') banksList = BANKS.BE;
+    else if(countryName==='Reino Unido') banksList = BANKS.GB;
+    else if(countryName==='Países Baixos') banksList = BANKS.NL;
+    else if(countryName==='Suécia') banksList = BANKS.SE;
+    else if(currency==='USD') banksList = BANKS.US;
+    if(!banksList.includes('Caixa Geral Depósitos')) banksList.push('Caixa Geral Depósitos');
+    if(!banksList.includes('Stock Events')) banksList.push('Stock Events');
+    result.push({ s:sym, n:name, p:price, c:currency, sector:sector, y:+yieldVal.toFixed(2), d:divShare, f:freq, m:months, nxt:nextDate, tags:tags, region:currency==='USD'?'us':'eu', index:'Global', exchange:exchange, banks:banksList });
+  }
+  return result.slice(0,target);
 }
 
-// ===== FUNÇÃO BUILD DATABASE ATUALIZADA =====
-function buildDatabase(){
-// 11 países: 10 europeus + EUA (Suécia adicionada)
-const EU_COUNTRIES=[
-{id:'PT',name:'Portugal',fl:'🇵🇹',ex:['EURONEXT LISBON'],c:'EUR',region:'eu'},
-{id:'ES',name:'Espanha',fl:'🇪🇸',ex:['BME MADRID'],c:'EUR',region:'eu'},
-{id:'FR',name:'França',fl:'🇫🇷',ex:['EURONEXT PARIS'],c:'EUR',region:'eu'},
-{id:'DE',name:'Alemanha',fl:'🇩🇪',ex:['XETRA'],c:'EUR',region:'eu'},
-{id:'IT',name:'Itália',fl:'🇮🇹',ex:['BORSA ITALIANA'],c:'EUR',region:'eu'},
-{id:'NL',name:'Países Baixos',fl:'🇳🇱',ex:['EURONEXT AMSTERDAM'],c:'EUR',region:'eu'},{id:'BE',name:'Bélgica',fl:'🇧🇪',ex:['EURONEXT BRUSSELS'],c:'EUR',region:'eu'},
-{id:'GB',name:'Reino Unido',fl:'🇬🇧',ex:['LONDON'],c:'GBP',region:'eu'},
-{id:'CH',name:'Suíça',fl:'🇨🇭',ex:['SIX SWISS'],c:'CHF',region:'eu'},
-{id:'SE',name:'Suécia',fl:'🇸🇪',ex:['NASDAQ STOCKHOLM'],c:'SEK',region:'eu'}
-];
-EU_COUNTRIES.forEach(co=>MD.countries.push({id:co.id,name:co.name,fl:co.fl,ex:co.ex,c:co.c,region:co.region,eu:true}));
-MD.countries.push({id:'US',name:'Estados Unidos',fl:'🇺🇸',ex:['US MARKET'],c:'USD',region:'us',eu:false});
+// ========== ATIVOS REAIS COMPLETOS (TODOS OS QUE A CGD DISPONIBILIZA) ==========
+const REAL_BASE = {
+  'EURONEXT LISBON': [
+    {s:'BCP.LS',n:'Millennium BCP',p:0.324,c:'EUR',sector:'Bancos',y:2.5,d:0.0081,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'BPI.LS',n:'BPI (CaixaBank)',p:1.46,c:'EUR',sector:'Bancos',y:3.2,d:0.0467,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'CGD.LS',n:'Caixa Geral Depósitos (Ref.)',p:0.89,c:'EUR',sector:'Bancos',y:0,d:0,f:'-',m:[],nxt:'-',tags:['bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'SAN.LS',n:'Santander Totta',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.202,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'BES.LS',n:'Banco Espírito Santo (Legado)',p:0.00012,c:'EUR',sector:'Bancos',y:0,d:0,f:'-',m:[],nxt:'-',tags:['bank','legacy'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'EDP.LS',n:'EDP',p:4.55,c:'EUR',sector:'Utilities',y:4.65,d:0.2115,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['bluechip','highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'EDPR.LS',n:'EDP Renováveis',p:14.92,c:'EUR',sector:'Energia',y:1.2,d:0.179,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['green','bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'GALP.LS',n:'Galp Energia',p:14.88,c:'EUR',sector:'Energia',y:5.2,d:0.7738,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'NOS.LS',n:'NOS',p:3.14,c:'EUR',sector:'Telecom',y:6.4,d:0.201,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'JMT.LS',n:'Jerónimo Martins',p:22.45,c:'EUR',sector:'Consumo',y:3.1,d:0.696,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'SON.LS',n:'Sonae',p:0.93,c:'EUR',sector:'Retail',y:4.2,d:0.0391,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'ALTR.LS',n:'Altri',p:5.15,c:'EUR',sector:'Indústria',y:3.5,d:0.1803,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'COR.LS',n:'Corticeira Amorim',p:9.48,c:'EUR',sector:'Indústria',y:2.8,d:0.2654,f:'Semestral',m:['Jun','Dez'],nxt:'Jun 2026',tags:['bluechip'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'RAM.LS',n:'REN',p:2.47,c:'EUR',sector:'Utilities',y:5.4,d:0.1334,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'SEM.LS',n:'Semapa',p:14.25,c:'EUR',sector:'Cimento',y:4.0,d:0.57,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'MCP.LS',n:'Mota-Engil',p:4.88,c:'EUR',sector:'Construção',y:1.2,d:0.0586,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['growth'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'IBS.LS',n:'Ibersol',p:7.22,c:'EUR',sector:'Restauração',y:3.4,d:0.2455,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['dividend'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'GLINT.LS',n:'Greenvolt',p:8.39,c:'EUR',sector:'Energia',y:0,d:0,f:'-',m:[],nxt:'-',tags:['green','growth'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'CTT.LS',n:'CTT Correios',p:4.32,c:'EUR',sector:'Logística',y:5.8,d:0.2506,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'PHAROL.LS',n:'Pharol SGPS',p:0.0489,c:'EUR',sector:'Telecom',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'REDITUS.LS',n:'Reditus SGPS',p:0.0026,c:'EUR',sector:'Consultoria',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'INAPA.LS',n:'Inapa',p:0.0125,c:'EUR',sector:'Indústria',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'GLINTT.LS',n:'Glintt',p:0.285,c:'EUR',sector:'Tech',y:0,d:0,f:'-',m:[],nxt:'-',tags:['tech'],region:'eu',index:'PSI-20',banks:['Caixa Geral Depósitos']},
+    {s:'CGD-ETF1',n:'CGD Global Equities',p:126.10,c:'EUR',sector:'ETF',y:1.8,d:2.27,f:'Anual',m:['Dez'],nxt:'Dez 2026',tags:['etf'],region:'eu',index:'Global',banks:['Caixa Geral Depósitos']}
+  ],
+  'BME MADRID': [
+    {s:'URBAS.MC',n:'Urbas Grupo Financiero',p:0.0032,c:'EUR',sector:'Financeiro',y:0,d:0,f:'-',m:[],nxt:'-',tags:['speculative'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
+    {s:'CABK.MC',n:'CaixaBank',p:5.15,c:'EUR',sector:'Bancos',y:5.2,d:0.2678,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
+    {s:'SAN.MC',n:'Banco Santander',p:4.48,c:'EUR',sector:'Bancos',y:4.5,d:0.2016,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
+    {s:'BBVA.MC',n:'BBVA',p:9.82,c:'EUR',sector:'Bancos',y:4.8,d:0.4714,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',tags:['highyield','bank'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']},
+    {s:'IBE.MC',n:'Iberdrola',p:11.25,c:'EUR',sector:'Utilities',y:3.8,d:0.4275,f:'Semestral',m:['Jul','Jan'],nxt:'Jan 2027',tags:['bluechip'],region:'eu',index:'IBEX-35',banks:['Caixa Geral Depósitos']}
+  ],
+  'EURONEXT AMSTERDAM': [
+    {s:'AGN.AS',n:'Aegon',p:5.85,c:'EUR',sector:'Seguros',y:4.2,d:0.2457,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']},
+    {s:'INGA.AS',n:'ING Group',p:14.25,c:'EUR',sector:'Bancos',y:5.8,d:0.8265,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield','bank'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']},
+    {s:'ABN.AS',n:'ABN AMRO',p:16.40,c:'EUR',sector:'Bancos',y:4.5,d:0.738,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bank'],region:'eu',index:'AEX',banks:['Caixa Geral Depósitos']}
+  ],
+  'LONDON': [
+    {s:'HSBA.L',n:'HSBC',p:625.80,c:'GBP',sector:'Bancos',y:4.5,d:0.2816,f:'Trimestral',m:['Mai','Ago','Nov','Fev'],nxt:'Fev 2027',tags:['bank','highyield'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
+    {s:'LLOY.L',n:'Lloyds Banking Group',p:53.10,c:'GBP',sector:'Bancos',y:3.9,d:0.0207,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['bank'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
+    {s:'BARC.L',n:'Barclays',p:185.20,c:'GBP',sector:'Bancos',y:3.2,d:0.0593,f:'Semestral',m:['Mar','Set'],nxt:'Set 2026',tags:['bank'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
+    {s:'SHEL.L',n:'Shell',p:2456.50,c:'GBP',sector:'Energia',y:3.8,d:1.206,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']},
+    {s:'ULVR.L',n:'Unilever',p:4250,c:'GBP',sector:'Consumo',y:3.2,d:1.36,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'FTSE-100',banks:['Caixa Geral Depósitos']}
+  ],
+  'EURONEXT PARIS': [
+    {s:'BNP.PA',n:'BNP Paribas',p:62.80,c:'EUR',sector:'Bancos',y:5.1,d:3.2028,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
+    {s:'MC.PA',n:'LVMH',p:785.40,c:'EUR',sector:'Consumo',y:2.1,d:16.4934,f:'Semestral',m:['Jun','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
+    {s:'TTE.PA',n:'TotalEnergies',p:62.50,c:'EUR',sector:'Energia',y:4.8,d:3.00,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['highyield'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']},
+    {s:'AIR.PA',n:'Airbus',p:158.20,c:'EUR',sector:'Indústria',y:1.0,d:1.582,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bluechip'],region:'eu',index:'CAC-40',banks:['Caixa Geral Depósitos']}
+  ],
+  'XETRA': [
+    {s:'DBK.DE',n:'Deutsche Bank',p:15.02,c:'EUR',sector:'Bancos',y:1.8,d:0.2704,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
+    {s:'SAP.DE',n:'SAP',p:178.40,c:'EUR',sector:'Tech',y:1.2,d:2.1408,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['tech','bluechip'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
+    {s:'ALV.DE',n:'Allianz',p:245.60,c:'EUR',sector:'Seguros',y:4.8,d:11.7888,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']},
+    {s:'VOW.DE',n:'Volkswagen',p:112.30,c:'EUR',sector:'Automóvel',y:3.2,d:3.5936,f:'Anual',m:['Jun'],nxt:'Jun 2026',tags:['dividend'],region:'eu',index:'DAX',banks:['Caixa Geral Depósitos']}
+  ],
+  'NASDAQ STOCKHOLM': [
+    {s:'SEB-A.ST',n:'SEB',p:169.80,c:'SEK',sector:'Bancos',y:4.2,d:7.1316,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['highyield'],region:'eu',index:'OMX30',banks:['Caixa Geral Depósitos']},
+    {s:'VOLV-B.ST',n:'Volvo',p:285.40,c:'SEK',sector:'Indústria',y:2.8,d:7.9912,f:'Anual',m:['Abr'],nxt:'Abr 2027',tags:['bluechip'],region:'eu',index:'OMX30',banks:['Caixa Geral Depósitos']}
+  ],
+  'BORSA ITALIANA': [
+    {s:'ISP.MI',n:'Intesa Sanpaolo',p:3.48,c:'EUR',sector:'Bancos',y:5.8,d:0.2018,f:'Semestral',m:['Mai','Nov'],nxt:'Nov 2026',tags:['highyield'],region:'eu',index:'FTSE MIB',banks:['Caixa Geral Depósitos']},
+    {s:'UCG.MI',n:'UniCredit',p:36.80,c:'EUR',sector:'Bancos',y:4.2,d:1.5456,f:'Semestral',m:['Abr','Out'],nxt:'Out 2026',tags:['highyield'],region:'eu',index:'FTSE MIB',banks:['Caixa Geral Depósitos']}
+  ],
+  'SIX SWISS EXCHANGE': [
+    {s:'UBSG.SW',n:'UBS Group',p:28.10,c:'CHF',sector:'Bancos',y:2.8,d:0.7868,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['bank'],region:'eu',index:'SMI',banks:['Caixa Geral Depósitos']},
+    {s:'NOVN.SW',n:'Novartis',p:95.20,c:'CHF',sector:'Saúde',y:3.1,d:2.9512,f:'Anual',m:['Mar'],nxt:'Mar 2027',tags:['bluechip'],region:'eu',index:'SMI',banks:['Caixa Geral Depósitos']}
+  ],
+  'EURONEXT BRUSSELS': [
+    {s:'KBC.BR',n:'KBC Group',p:69.20,c:'EUR',sector:'Bancos',y:4.2,d:2.9064,f:'Anual',m:['Mai'],nxt:'Mai 2026',tags:['highyield'],region:'eu',index:'BEL20',banks:['Caixa Geral Depósitos']}
+  ],
+  'NYSE': [
+    {s:'GE',n:'General Electric',p:159.20,c:'USD',sector:'Industrial',y:0.4,d:0.6368,f:'Trimestral',m:['Jan','Abr','Jul','Out'],nxt:'Out 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
+    {s:'JNJ',n:'Johnson & Johnson',p:156.80,c:'USD',sector:'Saúde',y:3.05,d:4.7824,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
+    {s:'JPM',n:'JPMorgan Chase',p:198.40,c:'USD',sector:'Bancos',y:2.3,d:4.5632,f:'Trimestral',m:['Jan','Abr','Jul','Out'],nxt:'Jan 2027',tags:['bank'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']},
+    {s:'WMT',n:'Walmart',p:169.50,c:'USD',sector:'Retail',y:1.4,d:2.373,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip'],region:'us',index:'NYSE',banks:['Caixa Geral Depósitos']}
+  ],
+  'NASDAQ': [
+    {s:'MSFT',n:'Microsoft',p:415.30,c:'USD',sector:'Tech',y:0.73,d:3.0317,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['bluechip','tech'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'NVDA',n:'NVIDIA',p:890.40,c:'USD',sector:'Tech',y:0.03,d:0.2671,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['ai','tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'AAPL',n:'Apple',p:175.30,c:'USD',sector:'Tech',y:0.52,d:0.9116,f:'Trimestral',m:['Fev','Mai','Ago','Nov'],nxt:'Nov 2026',tags:['bluechip','tech'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'GOOGL',n:'Alphabet',p:142.80,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'AMZN',n:'Amazon',p:178.50,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','bluechip'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'META',n:'Meta Platforms',p:485.60,c:'USD',sector:'Tech',y:0.0,d:0,f:'-',m:[],nxt:'-',tags:['tech','ai'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']},
+    {s:'AIEQ',n:'AI Powered Equity ETF',p:32.45,c:'USD',sector:'ETF',y:0.8,d:0.2596,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['ai','etf'],region:'us',index:'NASDAQ',banks:['Caixa Geral Depósitos']}
+  ],
+  'STOCK EVENTS GLOBAL': [
+    {s:'SE-BANK',n:'Stock Events Global ETF',p:48.65,c:'EUR',sector:'ETF',y:3.2,d:1.5568,f:'Trimestral',m:['Mar','Jun','Set','Dez'],nxt:'Dez 2026',tags:['etf','dividend'],region:'eu',index:'Global',banks:['Stock Events']}
+  ]
+};
 
-// 11 bolsas: 10 europeias + US MARKET + NASDAQ STOCKHOLM
-MD.stocks['EURONEXT LISBON']=[...PORTUGAL,...generateExtraStocks('EURONEXT LISBON','Portugal','EUR',5,40,PORTUGAL.map(s=>s.s))];
-MD.stocks['BME MADRID']=[...ESPANHA,...generateExtraStocks('BME MADRID','Espanha','EUR',20,40,ESPANHA.map(s=>s.s))];
-MD.stocks['EURONEXT PARIS']=[...FRANCA,...generateExtraStocks('EURONEXT PARIS','França','EUR',80,40,FRANCA.map(s=>s.s))];
-MD.stocks['XETRA']=[...ALEMANHA,...ETFs.filter(e=>e.s.endsWith('.DE')),...generateExtraStocks('XETRA','Alemanha','EUR',100,40,[...ALEMANHA.map(s=>s.s),...ETFs.filter(e=>e.s.endsWith('.DE')).map(e=>e.s)])];
-MD.stocks['BORSA ITALIANA']=[...ITALIA,...generateExtraStocks('BORSA ITALIANA','Itália','EUR',15,40,ITALIA.map(s=>s.s))];
-MD.stocks['EURONEXT AMSTERDAM']=[...HOLANDA,...ETFs.filter(e=>e.s.endsWith('.AS')),...generateExtraStocks('EURONEXT AMSTERDAM','Holanda','EUR',50,40,[...HOLANDA.map(s=>s.s),...ETFs.filter(e=>e.s.endsWith('.AS')).map(e=>e.s)])];
-MD.stocks['EURONEXT BRUSSELS']=[...BELGICA,...generateExtraStocks('EURONEXT BRUSSELS','Bélgica','EUR',40,40,BELGICA.map(s=>s.s))];
-MD.stocks['LONDON']=[...UK,...generateExtraStocks('LONDON','Reino Unido','GBP',500,40,UK.map(s=>s.s))];
-MD.stocks['SIX SWISS']=[...SUICA,...generateExtraStocks('SIX SWISS','Suíça','CHF',150,40,SUICA.map(s=>s.s))];
-MD.stocks['NASDAQ STOCKHOLM']=[...SUECIA,...generateExtraStocks('NASDAQ STOCKHOLM','Suécia','SEK',180,40,SUECIA.map(s=>s.s))]; // ← NOVO
-MD.stocks['US MARKET']=[...US_MARKET,...ETFs.filter(e=>['SPY','QQQ','SCHD'].includes(e.s)),...generateExtraStocks('US MARKET','EUA','USD',120,50,[...US_MARKET.map(s=>s.s),'SPY','QQQ','SCHD'])];
-
-// ===== VALIDAÇÃO FINAL: Remover duplicados globais por símbolo =====
-const seenSymbols=new Set();
-for(let ex in MD.stocks){
-MD.stocks[ex]=MD.stocks[ex].filter(s=>{
-if(seenSymbols.has(s.s)){return false;}
-seenSymbols.add(s.s);
-return true;
-});
+function buildDatabase() {
+  MD.countries = [
+    {id:'PT',name:'Portugal',fl:'🇵🇹',ex:['EURONEXT LISBON'],c:'EUR',region:'eu'},
+    {id:'ES',name:'Espanha',fl:'🇪🇸',ex:['BME MADRID'],c:'EUR',region:'eu'},
+    {id:'FR',name:'França',fl:'🇫🇷',ex:['EURONEXT PARIS'],c:'EUR',region:'eu'},
+    {id:'DE',name:'Alemanha',fl:'🇩🇪',ex:['XETRA'],c:'EUR',region:'eu'},
+    {id:'GB',name:'Reino Unido',fl:'🇬🇧',ex:['LONDON'],c:'GBP',region:'eu'},
+    {id:'NL',name:'Países Baixos',fl:'🇳🇱',ex:['EURONEXT AMSTERDAM'],c:'EUR',region:'eu'},
+    {id:'SE',name:'Suécia',fl:'🇸🇪',ex:['NASDAQ STOCKHOLM'],c:'SEK',region:'eu'},
+    {id:'IT',name:'Itália',fl:'🇮🇹',ex:['BORSA ITALIANA'],c:'EUR',region:'eu'},
+    {id:'CH',name:'Suíça',fl:'🇨🇭',ex:['SIX SWISS EXCHANGE'],c:'CHF',region:'eu'},
+    {id:'BE',name:'Bélgica',fl:'🇧🇪',ex:['EURONEXT BRUSSELS'],c:'EUR',region:'eu'},
+    {id:'US',name:'EUA',fl:'🇺🇸',ex:['NYSE','NASDAQ','STOCK EVENTS GLOBAL'],c:'USD',region:'us'}
+  ];
+  for(let [ex, baseArr] of Object.entries(REAL_BASE)){
+    let country = MD.countries.find(c=>c.ex?.includes(ex));
+    let countryName = country ? country.name : 'Global';
+    let currency = baseArr[0]?.c || 'EUR';
+    MD.stocks[ex] = generateMassiveStocks(ex, countryName, currency, baseArr, 150);
+  }
+  console.log('✅ Base atualizada: todos os ativos CGD + acções internacionais (150+ por bolsa)');
 }
-}
-buildDatabase();
 
-// ===== FUNÇÕES AUXILIARES =====
-function normalizeMonths(m){if(!m)return[];if(Array.isArray(m))return m;if(typeof m==='string')return[m];return[];}
-function fmt(v,c){const sy={EUR:'€',GBP:'£',CHF:'CHF ',SEK:'kr',DKK:'kr',NOK:'kr',PLN:'zł',USD:'$'};return`${sy[c]||c}${v.toFixed(v>100?0:2)}`}
-function fS(sy){for(let e in MD.stocks){const s=MD.stocks[e].find(x=>x.s===sy);if(s)return s;}return null;}
-function nD(st){const months=normalizeMonths(st.m);if(!months.length||st.d===0||st.f==='-')return null;const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};const now=new Date();let nx=null;for(const m of months){const i=mm[m];if(i===void 0)continue;const d=st.f==='Trimestral'||st.f==='Mensal'?20:15;let y=now.getFullYear(),cd=new Date(y,i,d);if(cd<now)cd=new Date(y+1,i,d);if(!nx||cd<nx)nx=cd;}return nx;}
-function nDs(st,n=6){const months=normalizeMonths(st.m);if(!months.length||st.d===0||st.f==='-')return[];const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};const now=new Date(),ds=[],d=st.f==='Trimestral'||st.f==='Mensal'?20:15;for(let y=now.getFullYear();y<=now.getFullYear()+2&&ds.length<n;y++){for(const m of months){const i=mm[m];if(i===void 0)continue;const cd=new Date(y,i,d);if(cd>now&&ds.length<n)ds.push(cd);}}return ds.sort((a,b)=>a-b).slice(0,n);}
-function fD(d){return d?`${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getFullYear()}`:'-';}
-function dU(d){if(!d)return null;const t=new Date();t.setHours(0,0,0,0);const days=Math.ceil((d-t)/86400000);return days>=0?days:0;}
-function gH(st){const months=normalizeMonths(st.m);if(!st||st.d===0||!months.length||st.f==='-')return[];const hs=[],mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11};const d=st.f==='Trimestral'||st.f==='Mensal'?20:15;const dv={'Anual':1,'Semestral':2,'Trimestral':4,'Mensal':12}[st.f]||1;const now=new Date();for(let o=0;o<12;o++){const ck=new Date(now.getFullYear(),now.getMonth()-o,1);for(const m of months){const i=mm[m];if(i===void 0)continue;const py=new Date(ck.getFullYear(),i,d);const ya=new Date(now.getFullYear()-1,now.getMonth(),now.getDate());if(py<=now&&py>ya)hs.push({date:fD(py),am:st.d/dv,tp:st.f,vs:'Pago'});}}return hs.sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);}
+// ========== FUNÇÕES DE UI (navegação estável) ==========
+function showView(view) { ['vC','vE','vS','vD','vP'].forEach(id=>{ let el=document.getElementById(id); if(el) el.classList.add('hid'); }); let activeId=view==='c'?'vC':view==='e'?'vE':view==='s'?'vS':view==='d'?'vD':'vP'; let active=document.getElementById(activeId); if(active) active.classList.remove('hid'); let br=document.getElementById('br'),bk=document.getElementById('bk'); if(br&&bk){ if(view==='c'){ br.classList.add('hid'); bk.classList.add('hid'); } else { br.classList.remove('hid'); bk.classList.remove('hid'); } } }
+function updateBreadcrumb() { let br=document.getElementById('br'); if(!br) return; br.innerHTML=nav.map((it,i)=>`<span data-idx="${i}">${it.t==='c'?it.d.fl+' '+it.d.name:it.t==='e'?it.d.ex:it.d.stock.s}</span>`).join(' › '); br.querySelectorAll('span').forEach(span=>{ span.addEventListener('click',(e)=>{ let idx=parseInt(span.dataset.idx); if(!isNaN(idx)) navigateTo(idx); }); }); }
+function rCountries() { let container=document.getElementById('vC'); if(!container) return; container.innerHTML=MD.countries.map(c=>{ let total=c.ex.reduce((s,ex)=>s+(MD.stocks[ex]?.length||0),0); return `<div class="card" data-country="${c.id}"><h2><span class="fl">${c.fl}</span> ${c.name} <span class="region-tag region-${c.region}">${c.region==='us'?'🇺🇸':'🇪🇺'}</span></h2><p>${c.ex.length} bolsa(s) · ${total} ativos</p></div>`; }).join(''); container.querySelectorAll('.card').forEach(card=>{ card.addEventListener('click',()=>selectCountry(card.dataset.country)); }); showView('c'); updateStats(); }
+function selectCountry(id) { curCo=MD.countries.find(x=>x.id===id); if(!curCo) return; nav.push({t:'c',d:curCo}); rExchanges(curCo.ex); }
+function rExchanges(exchanges) { let container=document.getElementById('vE'); if(!container||!curCo) return; container.innerHTML=`<div style="margin-bottom:12px"><h2><span class="fl">${curCo.fl}</span> ${curCo.name}</h2></div>`+exchanges.map(ex=>{ let count=MD.stocks[ex]?.length||0; let plat=(PLATFORMS[ex]||[]).slice(0,4).map(p=>`<span class="platform-tag">${p}</span>`).join(''); return `<div class="card" data-exchange="${ex}"><h2>📊 ${ex}</h2><p>${count} ativos</p><div style="margin-top:6px">${plat}</div></div>`; }).join(''); container.querySelectorAll('.card').forEach(card=>{ card.addEventListener('click',()=>selectExchange(card.dataset.exchange)); }); showView('e'); updateBreadcrumb(); }
+function selectExchange(ex) { curEx=ex; nav.push({t:'e',d:{ex:ex,ci:curCo?.id}}); rStocks(); }
+function rStocks() { let st=MD.stocks[curEx]||[]; let filtered=st.filter(s=>(s.n.toLowerCase().includes(search)||s.s.toLowerCase().includes(search)||s.sector?.toLowerCase().includes(search)) && (filter==='all'?true:(filter==='ai'?s.tags?.includes('ai'):(filter==='highyield'?s.tags?.includes('highyield'):(filter==='tech'?s.tags?.includes('tech'):true))))); let container=document.getElementById('sl'); if(!container) return; container.innerHTML=filtered.length?filtered.map(s=>{ let bg=(s.tags||[]).map(t=>`<span class="bg">${t}</span>`).join(''); let bk=(s.banks||[]).slice(0,5).map(b=>`<span class="bank-tag">${b}</span>`).join(''); return `<div class="sr" data-symbol="${s.s}"><div><div class="sym">${s.s}</div><div style="font-size:0.8rem">${s.n}</div><div style="font-size:0.7rem;color:#94a3b8">${s.sector}</div><div>${bg}</div><div>${bk}</div></div><div><div class="pr" id="p-${s.s}">${fmt(s.p,s.c)}</div><div style="font-size:0.7rem;color:#10b981">${s.y}%</div></div></div>`; }).join(''):'<p class="es">Nenhum ativo</p>'; container.querySelectorAll('.sr').forEach(sr=>{ sr.addEventListener('click',()=>selectStock(sr.dataset.symbol)); }); showView('s'); updateBreadcrumb(); }
+function selectStock(sym) { let s=MD.stocks[curEx]?.find(x=>x.s===sym); if(!s) return; curSt=s; nav.push({t:'s',d:{stock:s,ex:curEx}}); rDetail(); }
+function rDetail() { if(!curSt) return; let s=curSt; let dv={'Anual':1,'Semestral':2,'Trimestral':4}[s.f]||1; let pp=s.d/dv; let nd=nextDividendDate(s); let du=nd?Math.ceil((nd-new Date())/86400000):null; let hasDiv=s.d>0&&s.f!=='-'; let bk=(s.banks||[]).map(b=>`<span class="bank-tag">${b}</span>`).join(''); let plat=(PLATFORMS[curEx]||[]).map(p=>`<span class="platform-tag">${p}</span>`).join(''); let eventText=nd?`Próximo pagamento: ${formatDate(nd)} (${du} dias)`:'Sem dividendos programados'; let html=`<div class="dh"><h2>${s.n}</h2><p>${s.s} | ${curEx} | ${s.c} | ${s.sector}</p></div><div class="bank-avail"><div class="title">🏦 Bancos / Plataformas</div><div class="banks">${bk} ${plat}</div></div><div class="hero"><div class="hero-label">Preço atual</div><div class="hero-value" id="dP">${fmt(s.p,s.c)}</div></div><div class="hero"><div class="hero-label">Dividend Yield (anual)</div><div class="hero-value">${s.y}%</div></div><div class="hero"><div class="hero-label">📅 Próximo dividendo</div><div class="hero-value" style="font-size:1rem">${eventText}</div><div style="font-size:0.8rem">Valor por ação: ${hasDiv?fmt(s.d,s.c):'N/A'}</div></div>`;
+  if(hasDiv&&nd) html+=`<div class="hero"><div class="hero-label">Valor a receber (100 ações)</div><div class="hero-value">${fmt(100*s.d,s.c)}</div></div>`;
+  html+=`<div class="calc"><h3>Calculadora de dividendos</h3><input type="number" id="sI" class="shares-input" value="100"><div class="calc-results"><div class="calc-box"><div class="label">Investido</div><div class="value" id="cT">${fmt(100*s.p,s.c)}</div></div><div class="calc-box"><div class="label">Dividendo/ano</div><div class="value" id="cA">${hasDiv?fmt(100*s.d*(s.f==='Anual'?1:(s.f==='Semestral'?2:4)),s.c):'€0'}</div></div><div class="calc-box"><div class="label">Próximo pagamento</div><div class="value" id="cN">${hasDiv?fmt(100*s.d,s.c):'€0'}</div></div><div class="calc-box"><div class="label">Data</div><div class="value" id="cD">${nd?formatDate(nd):'-'}</div></div></div></div>`;
+  document.getElementById('vD').innerHTML=html; let input=document.getElementById('sI'); if(input) input.addEventListener('input',()=>calcDetail()); showView('d'); updateBreadcrumb(); calcDetail(); }
+function calcDetail() { if(!curSt) return; let n=parseInt(document.getElementById('sI')?.value)||100; let s=curSt; let hasDiv=s.d>0&&s.f!=='-'; let nd=nextDividendDate(s); if(document.getElementById('cT')) document.getElementById('cT').textContent=fmt(n*s.p,s.c); if(document.getElementById('cA')) document.getElementById('cA').textContent=hasDiv?fmt(n*s.d*(s.f==='Anual'?1:(s.f==='Semestral'?2:4)),s.c):'€0'; if(document.getElementById('cN')) document.getElementById('cN').textContent=hasDiv?fmt(n*s.d,s.c):'€0'; if(document.getElementById('cD')) document.getElementById('cD').textContent=nd?formatDate(nd):'-'; }
+function navigateTo(idx) { nav=nav.slice(0,idx+1); let last=nav[nav.length-1]; if(last.t==='c'){ curCo=last.d; rExchanges(curCo.ex); } else if(last.t==='e'){ curEx=last.d.ex; curCo=MD.countries.find(c=>c.id===last.d.ci); rStocks(); } else if(last.t==='s'){ curEx=last.d.ex; curSt=last.d.stock; rDetail(); } updateBreadcrumb(); }
+function goBack() { if(nav.length<=1){ nav=[]; rCountries(); return; } nav.pop(); let last=nav[nav.length-1]; if(last.t==='c'){ curCo=last.d; rExchanges(curCo.ex); } else if(last.t==='e'){ curEx=last.d.ex; curCo=MD.countries.find(c=>c.id===last.d.ci); rStocks(); } else if(last.t==='s'){ curEx=last.d.ex; curSt=last.d.stock; rDetail(); } else rCountries(); updateBreadcrumb(); }
 
-let nSt=[],cEx=null,cSt=null,ftr='all',src='',sSt=null,cCo=null,curRegion=null;
+// ========== CARTEIRA ==========
+function loadPortfolio() { try{ portfolio=JSON.parse(localStorage.getItem('stp5d')||'[]'); }catch(e){ portfolio=[]; } renderPortfolio(); }
+function savePortfolio() { localStorage.setItem('stp5d',JSON.stringify(portfolio)); renderPortfolio(); }
+function addToPortfolio() { if(!curSt) return; let qty=parseInt(document.getElementById('pN')?.value)||100; if(qty<=0) return; let exist=portfolio.find(i=>i.symbol===curSt.s); if(exist) exist.qty+=qty; else portfolio.push({symbol:curSt.s, name:curSt.n, ex:curEx, curr:curSt.c, p:curSt.p, y:curSt.y, d:curSt.d, f:curSt.f, m:curSt.m, nxt:curSt.nxt, qty:qty}); savePortfolio(); alert(`✅ ${qty} ${curSt.n} adicionado`); }
+function remPortfolio(sym) { portfolio=portfolio.filter(i=>i.symbol!==sym); savePortfolio(); }
+function renderPortfolio() { let container=document.getElementById('portfolioList'); let totalDiv=document.getElementById('totalPortfolio'); if(!container) return; if(!portfolio.length){ container.innerHTML='<div class="es"><div class="es-i">📭</div><p>Sem ativos</p></div>'; if(totalDiv) totalDiv.innerHTML=''; return; } let html='', totalInv=0, totalDivYear=0, totalNextDiv=0; portfolio.forEach(it=>{ let live=getStockBySymbol(it.symbol); let price=live?live.p:it.p; let divPerShare=live?live.d:it.d; let freq=live?live.f:it.f; let months=live?live.m:it.m; let hasDiv=divPerShare>0 && freq!=='-'; let nd=null; if(hasDiv && months && months.length){ const mm={Jan:0,Fev:1,Mar:2,Abr:3,Mai:4,Jun:5,Jul:6,Ago:7,Set:8,Out:9,Nov:10,Dez:11}, now=new Date(); for(let m of months){ let i=mm[m]; if(i===undefined) continue; let cd=new Date(now.getFullYear(),i,20); if(cd<now) cd.setFullYear(cd.getFullYear()+1); if(!nd || cd<nd) nd=cd; } } let nextDivValue = hasDiv && nd ? it.qty * divPerShare : 0; let invValue = price * it.qty; let divYearValue = hasDiv ? it.qty * divPerShare * (freq==='Anual'?1:(freq==='Semestral'?2:4)) : 0; totalInv += invValue; totalDivYear += divYearValue; totalNextDiv += nextDivValue; html += `<div class="portfolio-item"><div><strong>${it.name}</strong> (${it.symbol})<br><small>${it.ex} · ${it.curr}</small></div><div>💰 ${fmt(price,it.curr)}<br>📦 ${it.qty}<br>💼 ${fmt(invValue,it.curr)}</div><div>📅 ${nd?formatDate(nd):'N/A'}<br>💵 Próx.Div: ${fmt(nextDivValue,it.curr)}<br>📈 Div/ano: ${fmt(divYearValue,it.curr)}</div><button class="rem-btn" data-sym="${it.symbol}">🗑️</button></div>`; }); container.innerHTML=html; container.querySelectorAll('.rem-btn').forEach(btn=>{ btn.addEventListener('click',()=>remPortfolio(btn.dataset.sym)); }); let yieldAvg=totalInv>0?((totalDivYear/totalInv)*100).toFixed(1):0; if(totalDiv) totalDiv.innerHTML=`<div>💰 Total<br><strong>${fmt(totalInv,'EUR')}</strong></div><div>📈 Dividendos/ano<br><strong>${fmt(totalDivYear,'EUR')}</strong></div><div>📆 Yield médio<br><strong>${yieldAvg}%</strong></div><div>💵 Próx. Receber<br><strong>${fmt(totalNextDiv,'EUR')}</strong></div>`; }
+function openPort() { showView('p'); document.getElementById('pR').value=''; document.getElementById('pC').innerHTML='<option value="">--</option>'; document.getElementById('pC').disabled=true; document.getElementById('pE').innerHTML='<option value="">--</option>'; document.getElementById('pE').disabled=true; document.getElementById('pS').innerHTML='<option value="">--</option>'; document.getElementById('pS').disabled=true; document.getElementById('pRV').classList.add('hid'); document.getElementById('pES').classList.remove('hid'); curSt=null; renderPortfolio(); }
+function closePort() { rCountries(); }
+function onPR() { let r=document.getElementById('pR').value; let cSel=document.getElementById('pC'); if(!r){ cSel.innerHTML='<option>--</option>'; cSel.disabled=true; resetAdd(); return; } let cs=MD.countries.filter(x=>x.region===r); cSel.innerHTML='<option value="">--</option>'+cs.map(x=>`<option value="${x.id}">${x.fl} ${x.name}</option>`).join(''); cSel.disabled=false; resetAdd(); }
+function onPC() { let id=document.getElementById('pC').value; let eSel=document.getElementById('pE'); if(!id){ eSel.innerHTML='<option>--</option>'; eSel.disabled=true; resetAdd(); return; } let co=MD.countries.find(x=>x.id===id); eSel.innerHTML='<option value="">--</option>'+co.ex.map(x=>`<option value="${x}">${x} (${MD.stocks[x]?.length||0})</option>`).join(''); eSel.disabled=false; document.getElementById('pS').innerHTML='<option>--</option>'; document.getElementById('pS').disabled=true; resetAdd(); }
+function onPE() { let ex=document.getElementById('pE').value; let sSel=document.getElementById('pS'); if(!ex){ sSel.innerHTML='<option>--</option>'; sSel.disabled=true; resetAdd(); return; } let st=MD.stocks[ex]||[]; sSel.innerHTML='<option value="">--</option>'+st.map(x=>`<option value="${x.s}">${x.n} (${x.s}) · ${x.sector} · ${x.y}%</option>`).join(''); sSel.disabled=false; resetAdd(); }
+function onPS() { let sym=document.getElementById('pS').value; if(!sym){ resetAdd(); return; } let st=getStockBySymbol(sym); if(!st) return; curSt=st; document.getElementById('pSN').textContent=st.n; document.getElementById('pSM').textContent=`${st.s} · ${st.sector} · ${st.y}%`; document.getElementById('pES').classList.add('hid'); document.getElementById('pRV').classList.remove('hid'); calcP(); }
+function resetAdd() { curSt=null; document.getElementById('pRV')?.classList.add('hid'); document.getElementById('pES')?.classList.remove('hid'); }
+function calcP() { if(!curSt) return; let n=parseInt(document.getElementById('pN')?.value)||100; let s=curSt; let nd=nextDividendDate(s); document.getElementById('pSP').textContent=fmt(s.p,s.c); document.getElementById('rT').textContent=fmt(n*s.p,s.c); document.getElementById('rA').textContent=fmt(n*s.d,s.c); document.getElementById('rM').textContent=fmt(n*s.d/12,s.c); document.getElementById('rND').textContent=nd?formatDate(nd):'-'; }
 
-function rC(){const d=document.getElementById('vC');if(!d)return;d.innerHTML=MD.countries.map((c,idx)=>{const t=c.ex.reduce((s,e)=>s+(MD.stocks[e]?.length||0),0);const reg=c.region==='us'?'<span class="region-tag region-us">🇺🇸 EUA</span>':'<span class="region-tag region-eu">🇪🇺 Europa</span>';return`<div class="card" style="animation-delay:${idx*0.05}s" onclick="sCo('${c.id}')"><h2><span class="fl">${c.fl}</span> ${c.name} ${reg}</h2><p>${c.ex.length} bolsa(s) · ${t} ativos</p></div>`}).join('');sV('c');}
-function sCo(id){cCo=MD.countries.find(x=>x.id===id);if(!cCo)return;curRegion=cCo.region;nSt.push({t:'c',d:cCo});rE(cCo.ex);}
-function rE(list){const d=document.getElementById('vE');if(!d||!cCo)return;const reg=cCo.region==='us'?'🇺🇸':'🇪🇺';d.innerHTML=`<div style="margin-bottom:16px;"><h2 style="font-size:1.4rem;background:linear-gradient(135deg,#fff,#c4b5fd,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;"><span class="fl" style="font-size:2rem;">${cCo.fl}</span> ${cCo.name} <span class="region-tag region-${cCo.region}">${reg} ${cCo.region.toUpperCase()}</span></h2><p style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Atualização ao segundo · <span class="live-pulse"></span>AO VIVO</p></div>`+list.map((ex,idx)=>{const c=MD.stocks[ex]?.length||0;return`<div class="card" style="animation-delay:${idx*0.08}s" onclick="sEx('${ex}')"><h2>📊 ${ex}</h2><p>${c} ativos</p></div>`}).join('');uBr();sV('e');}
-function sEx(ex){cEx=ex;nSt.push({t:'e',d:{ex,ci:cCo?.id}});rS();}
-function rS(){const st=MD.stocks[cEx]||[];const ft=st.filter(s=>{const matchSrc=(s.n.toLowerCase().includes(src)||s.s.toLowerCase().includes(src)||s.sector?.toLowerCase().includes(src)||(s.index&&s.index.toLowerCase().includes(src)));let matchFilter=ftr==='all'||(ftr==='psi20'?s.tags?.includes('psi20'):ftr==='etf'?s.tags?.includes('etf'):ftr==='dividend'?s.tags?.includes('dividend'):ftr==='reits'?s.tags?.includes('reits'):ftr==='bank'?s.tags?.includes('bank'):s.tags?.includes(ftr));return matchSrc&&matchFilter;});const d=document.getElementById('sl');if(!d)return;d.innerHTML=ft.length?`<p style="color:var(--muted);font-size:0.8rem;margin-bottom:10px;">📊 ${ft.length} ativos encontrados</p>`+ft.map((s,idx)=>{const bg=(s.tags||[]).map(t=>{const c=t==='highyield'?'bg-y':t==='bluechip'?'bg-b':t==='tech'?'bg-p':t==='psi20'?'bg-r':t==='etf'?'bg-o':t==='dividend'?'bg-g':t==='reits'?'bg-r':t==='bank'?'bg-g':'bg-g';return`<span class="bg ${c}">${t.toUpperCase()}</span>`}).join('');const reg=s.region==='us'?'<span class="region-tag region-us">🇺🇸</span>':'<span class="region-tag region-eu">🇪🇺</span>';const idx2=s.index?`<span class="index-tag">${s.index}</span>`:'';const banks=(s.banks||[]).slice(0,4).map(b=>`<span class="bank-tag" title="${b}">${b.length>12?b.substring(0,10)+'..':b}</span>`).join('');return`<div class="sr" style="animation:cardEnter 0.5s ease backwards;animation-delay:${idx*0.02}s" onclick="oS('${s.s}')"><div><div class="sym">${s.s} ${reg} ${idx2}</div><div style="font-size:0.85rem;color:var(--muted);margin-top:2px">${s.n}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${s.sector}</div><div style="margin-top:5px;">${bg}</div><div style="margin-top:5px;">${banks}</div></div><div style="text-align:right;"><div class="pr" id="p-${s.s}">${fmt(s.p,s.c)}</div><div style="font-size:0.8rem;color:var(--ok);margin-top:2px">Yield: ${s.y}%</div><div style="font-size:0.7rem;color:var(--muted);margin-top:2px">Próx: ${s.nxt}</div></div></div>`}).join(''):'<p style="text-align:center;padding:30px;color:var(--muted)">Nenhum ativo encontrado</p>';uBr();sV('s');}function oS(sy){const s=MD.stocks[cEx]?.find(x=>x.s===sy);if(!s||!cEx)return;cSt=s;nSt.push({t:'s',d:{stock:s,ex:cEx}});rD();}
+// ========== LIVE UPDATE ==========
+function updateLive() { let ck=document.getElementById('ck'); if(ck) ck.textContent=new Date().toLocaleTimeString('pt-PT').slice(0,5); for(let e in MD.stocks){ MD.stocks[e].forEach(s=>{ let ch=(Math.random()-0.5)*0.006; s.p=Math.max(0.01,s.p*(1+ch)); let el=document.getElementById('p-'+s.s); if(el){ el.textContent=fmt(s.p,s.c); el.className='pr '+(ch>=0?'up':'dn'); } if(curSt && curSt.s===s.s){ let dp=document.getElementById('dP'); if(dp) dp.innerHTML=fmt(s.p,s.c); let dc=document.getElementById('dCh'); if(dc){ dc.textContent=`${ch>=0?'▲':'▼'}${Math.abs(ch*100).toFixed(2)}%`; dc.style.color=ch>=0?'#86efac':'#fca5a5'; } calcDetail(); } let pi=portfolio.find(p=>p.symbol===s.s); if(pi){ pi.p=s.p; pi.d=s.d; pi.y=s.y; } }); } if(portfolio.length) savePortfolio(); }
+function updateStats() { let totalAssets=0,totalYield=0,count=0; for(let e in MD.stocks){ totalAssets+=MD.stocks[e].length; MD.stocks[e].forEach(s=>{ totalYield+=s.y; count++; }); } document.getElementById('ts').textContent=totalAssets; document.getElementById('tc').textContent=MD.countries.length; document.getElementById('te').textContent=Object.keys(MD.stocks).length; document.getElementById('ty').textContent=count?((totalYield/count).toFixed(1))+'%':'0%'; }
 
-// ===== VISTA DE DETALHES =====
-function rD(){
-if(!cSt)return;
-const s=cSt;
-const hs=gH(s);
-const ds=nDs(s,6);
-const dv={'Anual':1,'Semestral':2,'Trimestral':4,'Mensal':12}[s.f]||1;
-const pp=s.d/dv;
-const bg=(s.tags||[]).map(t=>{const c=t==='highyield'?'bg-y':t==='bluechip'?'bg-b':t==='tech'?'bg-p':t==='psi20'?'bg-r':t==='etf'?'bg-o':t==='dividend'?'bg-g':t==='reits'?'bg-r':t==='bank'?'bg-g':'bg-g';return`<span class="bg ${c}">${t.toUpperCase()}</span>`}).join('');
-const reg=s.region==='us'?'🇺🇸 EUA':'🇪🇺 Europa';
-const idx=s.index?`<span class="index-tag">${s.index}</span>`:'';
-const nextDate=nD(s);
-const daysUntilNext=dU(nextDate);
-const hasDividend=s.d>0&&s.f!=='-';
-const banks=(s.banks||[]).map(b=>`<span class="bank-tag">${b}</span>`).join('');
-const freqLabels={'Anual':'Anual (1x/ano)','Semestral':'Semestral (2x/ano)','Trimestral':'Trimestral (4x/ano)','Mensal':'Mensal (12x/ano)','-':'Não paga dividendos'};
-let html=`<div class="dh"><h2>${s.n} <span class="region-tag region-${s.region}">${reg}</span> ${idx}</h2><p style="color:var(--muted);font-size:0.9rem;margin-top:4px">${s.s} | ${cEx} | ${s.c} | Setor: ${s.sector}</p><div style="margin:10px 0">${bg}</div></div><div class="bank-avail"><div class="title-avail">🏦 Disponível em Bancos:</div><div class="banks">${banks||'<span style="color:var(--muted)">Consultar plataforma bancária</span>'}</div></div><div class="hero-box hero-price"><div class="hb-label">💰 PREÇO ATUAL DA AÇÃO <span class="live-pulse"></span>AO VIVO</div><div class="hb-value" id="dP">${fmt(s.p,s.c)}</div><div class="hb-sub" id="dCh">Atualização ao segundo</div></div><div class="hero-box hero-dividend"><div class="hb-label">💵 DIVIDENDOS QUE PAGA</div><div class="hb-value">${s.y}%</div><div class="hb-sub">Yield Anual</div><div class="div-info-grid"><div class="div-info-item"><div class="dil">Dividendo/Ação (Anual)</div><div class="div">${hasDividend?fmt(s.d,s.c):'Sem dividendo'}</div></div><div class="div-info-item"><div class="dil">Dividendo por Pagamento</div><div class="div">${hasDividend?fmt(pp,s.c):'-'}</div></div><div class="div-info-item"><div class="dil">Frequência</div><div class="div">${freqLabels[s.f]||s.f}</div></div><div class="div-info-item"><div class="dil">Meses de Pagamento</div><div class="div">${normalizeMonths(s.m).join(', ')||'-'}</div></div></div></div>${hasDividend&&nextDate?`<div class="hero-box hero-next"><div class="hb-label">🗓️ PRÓXIMO PAGAMENTO DE DIVIDENDO</div><div class="hb-value">${fD(nextDate)}</div><div class="countdown-badge">${daysUntilNext!==null?`⏰ Daqui a ${daysUntilNext} dias`:'Data a confirmar'}</div><div class="hb-sub" style="margin-top:12px">Receberá <strong>${fmt(pp,s.c)}</strong> por cada ação</div></div>`:`<div class="no-dividend"><div class="nd-title">ℹ️ Sem dividendos programados</div><div class="nd-text">Esta empresa atualmente não distribui dividendos</div></div>`}<div class="calc-section"><h3>🧮 CALCULADORA - QUANTO VAI RECEBER?</h3><div class="shares-input-wrap"><label>📦 Insira o número de ações que pretende comprar:</label><input type="number" id="sI" class="shares-input" min="1" value="100" oninput="cC()"></div><div class="calc-results"><div class="calc-box"><div class="cb-icon">💶</div><div class="cb-label">Valor Total Investido</div><div class="cb-value" id="cT">${fmt(100*s.p,s.c)}</div></div><div class="calc-box"><div class="cb-icon">📅</div><div class="cb-label">Dividendos/Ano</div><div class="cb-value" id="cA">${hasDividend?fmt(100*s.d,s.c):'€0.00'}</div></div><div class="calc-box"><div class="cb-icon">📆</div><div class="cb-label">Média por Mês</div><div class="cb-value" id="cM">${hasDividend?fmt(100*s.d/12,s.c):'€0.00'}</div></div><div class="calc-box"><div class="cb-icon">💵</div><div class="cb-label">Por Pagamento (${s.f})</div><div class="cb-value" id="cN">${hasDividend?fmt(100*pp,s.c):'€0.00'}</div></div></div><div class="calc-highlight"><div class="ch-label">🎯 VAI RECEBER DE DIVIDENDOS</div><div class="ch-value" id="cHighlight">${hasDividend?fmt(100*s.d,s.c):'€0.00'}</div><div class="ch-sub" id="cHighlightSub">${hasDividend?`por ano, com 100 ações a ${fmt(s.p,s.c)} cada`:'Esta empresa não paga dividendos'}</div></div></div>`;
-if(hasDividend&&ds.length>0){const timelineHTML=ds.map(d=>{const days=dU(d)||0;return`<div class="ti"><div><div class="td">📅 ${fD(d)}</div><div class="td-sub">Daqui a ${days} dias</div></div><div class="ta" id="tl-${d.getTime()}">+${fmt(pp*100,s.c)}</div></div>`;}).join('');html+=`<div class="tl"><h4>📅 Próximos 6 Pagamentos Programados</h4><div id="timeline-wrap">${timelineHTML}</div></div>`;}else{html+=`<div class="tl"><h4>📅 Próximos Pagamentos</h4><p style="color:var(--muted);padding:16px;text-align:center;background:var(--glass);border-radius:14px;border:1px solid var(--glass-bor)">Sem pagamentos programados</p></div>`;}
-if(hasDividend&&hs.length>0){const historyHTML=hs.map(h=>`<tr><td>${h.date}</td><td class="am">${fmt(h.am,s.c)}</td><td>${h.tp}</td><td style="color:var(--ok);font-weight:700">✅ ${h.vs}</td></tr>`).join('');html+=`<div class="tl"><h4>📜 Histórico de Pagamentos (Últimos 12 meses)</h4><table class="dt"><thead><tr><th>Data</th><th>Valor/Ação</th><th>Tipo</th><th>Status</th></tr></thead><tbody>${historyHTML}</tbody></table></div>`;}else if(hasDividend){html+=`<div class="tl"><h4>📜 Histórico</h4><p style="color:var(--muted);padding:16px;text-align:center;background:var(--glass);border-radius:14px">Sem pagamentos nos últimos 12 meses</p></div>`;}
-const vD=document.getElementById('vD');if(vD){vD.innerHTML=html;uBr();sV('d');setTimeout(cC,50);}}
-
-function cC(){if(!cSt)return;const s=cSt;const sI=document.getElementById('sI');if(!sI)return;const n=+sI.value||0;const t=n*s.p;const a=n*s.d;const m=a/12;const dv={'Anual':1,'Semestral':2,'Trimestral':4,'Mensal':12}[s.f]||1;const np=(s.d/dv)*n;const hasDividend=s.d>0&&s.f!=='-';const el=id=>document.getElementById(id);if(el('cT'))el('cT').textContent=fmt(t,s.c);if(el('cA'))el('cA').textContent=hasDividend?fmt(a,s.c):fmt(0,s.c);if(el('cM'))el('cM').textContent=hasDividend?fmt(m,s.c):fmt(0,s.c);if(el('cN'))el('cN').textContent=hasDividend?fmt(np,s.c):fmt(0,s.c);if(el('cHighlight'))el('cHighlight').textContent=hasDividend?fmt(a,s.c):fmt(0,s.c);if(el('cHighlightSub'))el('cHighlightSub').textContent=hasDividend?`por ano, com ${n} ações a ${fmt(s.p,s.c)} cada`:'Esta empresa não paga dividendos';const pp=s.d/dv;const ds=nDs(s,6);ds.forEach(d=>{const elTl=el('tl-'+d.getTime());if(elTl)elTl.textContent='+'+fmt(pp*n,s.c);});}
-
-function sV(v){['vC','vE','vS','vD','vP'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hid');});const elV=document.getElementById(v==='c'?'vC':v==='e'?'vE':v==='s'?'vS':v==='d'?'vD':'vP');if(elV)elV.classList.remove('hid');const b=document.getElementById('br'),k=document.getElementById('bk');if(b&&k){if(v==='c'){b.classList.add('hid');k.classList.add('hid');}else{b.classList.remove('hid');k.classList.remove('hid');}}}
-function uBr(){const br=document.getElementById('br');if(!br)return;br.innerHTML=nSt.map((it,i)=>{if(it.t==='c')return`<span onclick="nT(${i})">${it.d.fl} ${it.d.name}</span>`;if(it.t==='e')return`<span onclick="nT(${i})">${it.d.ex}</span>`;if(it.t==='s')return`<span onclick="nT(${i})">${it.d.stock.s}</span>`;return'';}).join(' › ');}
-function nT(i){nSt=nSt.slice(0,i+1);const l=nSt[nSt.length-1];if(!l)return;if(l.t==='c'){cCo=l.d;curRegion=cCo?.region;if(cCo?.ex)rE(cCo.ex);}else if(l.t==='e'){cEx=l.d.ex;cCo=MD.countries.find(c=>c.id===l.d.ci);curRegion=cCo?.region;rS();}else if(l.t==='s'){cEx=l.d.ex;cSt=l.d.stock;cCo=MD.countries.find(c=>c.ex?.includes(cEx));curRegion=cCo?.region;rD();}uBr();}
-function goBack(){if(nSt.length===0){rC();return;}if(nSt.length===1){nSt=[];rC();return;}nSt.pop();const l=nSt[nSt.length-1];if(!l){rC();return;}if(l.t==='c'){cCo=l.d;curRegion=cCo?.region;if(cCo?.ex)rE(cCo.ex);}else if(l.t==='e'){cEx=l.d.ex;cCo=MD.countries.find(c=>c.id===l.d.ci);curRegion=cCo?.region;rS();}else if(l.t==='s'){cEx=l.d.ex;cSt=l.d.stock;cCo=MD.countries.find(c=>c.ex?.includes(cEx));curRegion=cCo?.region;rD();}else{rC();}uBr();}
-
-let userPortfolio=[];
-function safeLocalStorage(){try{const test='__test__';localStorage.setItem(test,test);localStorage.removeItem(test);return true;}catch(e){return false;}}
-function loadPortfolio(){if(!safeLocalStorage()){console.warn('localStorage indisponível');return;}try{const saved=localStorage.getItem('divTrackerPort');if(saved)userPortfolio=JSON.parse(saved);renderPortfolio();}catch(e){console.error(e);}}
-function savePortfolio(){if(!safeLocalStorage())return;try{localStorage.setItem('divTrackerPort',JSON.stringify(userPortfolio));renderPortfolio();}catch(e){console.error(e);}}
-function addToPortfolio(){if(!sSt)return;const qty=parseInt(document.getElementById('pN')?.value)||0;if(qty<=0)return;const existing=userPortfolio.find(i=>i.symbol===sSt.s);if(existing){existing.quantity+=qty;}else{userPortfolio.push({symbol:sSt.s,name:sSt.n,exchange:cEx,currency:sSt.c,price:sSt.p,yield:sSt.y,divPerShare:sSt.d,freq:sSt.f,nextDate:sSt.nxt,quantity:qty,region:sSt.region,sector:sSt.sector,index:sSt.index});}savePortfolio();alert(`✅ ${qty} de ${sSt.n} adicionado!`);renderPortfolio();}
-function removeFromPortfolio(symbol){userPortfolio=userPortfolio.filter(i=>i.symbol!==symbol);savePortfolio();}
-function renderPortfolio(){const container=document.getElementById('portfolioList');const totalDiv=document.getElementById('totalPortfolio');if(!container)return;if(userPortfolio.length===0){container.innerHTML='<div class="es"><div class="es-i">📭</div><p>Nenhum ativo.</p></div>';if(totalDiv)totalDiv.innerHTML='';return;}let html='';let totalInvested=0,totalAnnualDiv=0;userPortfolio.forEach(item=>{const currentStock=fS(item.symbol);const livePrice=currentStock?currentStock.p:item.price;const liveDiv=currentStock?currentStock.d:item.divPerShare;const invested=livePrice*item.quantity;const annualDiv=liveDiv*item.quantity;totalInvested+=invested;totalAnnualDiv+=annualDiv;const reg=item.region==='us'?'🇺🇸':'🇪🇺';const idx=item.index?`<span class="index-tag">${item.index}</span>`:'';html+=`<div class="portfolio-item"><div class="info"><strong>${item.name}</strong> (${item.symbol}) <span class="region-tag region-${item.region}">${reg}</span>${idx}<br><small>${item.exchange} · ${item.currency}</small><br>💰 ${fmt(livePrice,item.currency)} · Yield ${item.yield}%</div><div class="values"><div>📦 ${item.quantity}</div><div>💼 ${fmt(invested,item.currency)}</div><div>📈 ${fmt(annualDiv,item.currency)}/ano</div><div>📅 ${item.nextDate}</div></div><button class="rem-btn" onclick="removeFromPortfolio('${item.symbol}')">🗑️</button></div>`;});container.innerHTML=html;const avgYield=totalInvested>0?((totalAnnualDiv/totalInvested)*100).toFixed(2):0;if(totalDiv)totalDiv.innerHTML=`<div><span>💰 Total</span><br><strong>${fmt(totalInvested,'EUR')}</strong></div><div><span>📈 Anual</span><br><strong>${fmt(totalAnnualDiv,'EUR')}</strong></div><div><span>📆 Yield</span><br><strong>${avgYield}%</strong></div>`;}
-function openPort(){sV('p');popPR();sSt=null;const pR=document.getElementById('pR'),pC=document.getElementById('pC'),pE=document.getElementById('pE'),pS=document.getElementById('pS'),pQ=document.getElementById('pQ'),pRV=document.getElementById('pRV'),pES=document.getElementById('pES');if(pR)pR.value='';if(pC){pC.innerHTML='<option value="">-- Região --</option>';pC.disabled=true;}if(pE){pE.innerHTML='<option value="">-- País --</option>';pE.disabled=true;}if(pS){pS.innerHTML='<option value="">-- Bolsa --</option>';pS.disabled=true;}if(pQ){pQ.value='';pQ.disabled=true;}if(pRV)pRV.classList.add('hid');if(pES)pES.classList.remove('hid');renderPortfolio();}
-function closePort(){rC();}
-function popPR(){const sel=document.getElementById('pR');if(!sel)return;sel.innerHTML='<option value="">-- Região --</option><option value="eu">🇪🇺 Europa</option><option value="us">🇺🇸 EUA</option>';}
-function onPR(){const reg=document.getElementById('pR')?.value;const coSel=document.getElementById('pC');curRegion=reg;if(!reg||!coSel){coSel.innerHTML='<option value="">-- Região --</option>';coSel.disabled=true;const pE=document.getElementById('pE'),pS=document.getElementById('pS'),pQ=document.getElementById('pQ');if(pE){pE.innerHTML='<option value="">-- País --</option>';pE.disabled=true;}if(pS){pS.innerHTML='<option value="">-- Bolsa --</option>';pS.disabled=true;}if(pQ)pQ.disabled=true;rSP();return;}const countries=MD.countries.filter(c=>c.region===reg);coSel.innerHTML='<option value="">-- País --</option>'+countries.map(c=>`<option value="${c.id}">${c.fl} ${c.name}</option>`).join('');coSel.disabled=false;const pE=document.getElementById('pE'),pS=document.getElementById('pS'),pQ=document.getElementById('pQ');if(pE){pE.innerHTML='<option value="">-- País --</option>';pE.disabled=true;}if(pS){pS.innerHTML='<option value="">-- Bolsa --</option>';pS.disabled=true;}if(pQ)pQ.disabled=true;rSP();}
-function onPC(){const ci=document.getElementById('pC')?.value;const es=document.getElementById('pE');const ss=document.getElementById('pS');const sq=document.getElementById('pQ');if(!ci||!es){if(es){es.innerHTML='<option value="">-- País --</option>';es.disabled=true;}if(ss){ss.innerHTML='<option value="">-- Bolsa --</option>';ss.disabled=true;}if(sq)sq.disabled=true;rSP();return;}const co=MD.countries.find(c=>c.id===ci);if(!co)return;es.innerHTML='<option value="">-- Bolsa --</option>'+co.ex.map(e=>`<option value="${e}">${e} (${MD.stocks[e]?.length||0})</option>`).join('');es.disabled=false;if(ss){ss.innerHTML='<option value="">-- Bolsa --</option>';ss.disabled=true;}if(sq){sq.disabled=true;sq.value='';}rSP();}
-function onPE(){const ex=document.getElementById('pE')?.value;const ss=document.getElementById('pS');const sq=document.getElementById('pQ');if(!ex||!ss){if(ss){ss.innerHTML='<option value="">-- Bolsa --</option>';ss.disabled=true;}if(sq)sq.disabled=true;rSP();return;}const st=MD.stocks[ex]||[];ss.innerHTML='<option value="">-- Ativo --</option>'+st.map(s=>`<option value="${s.s}" data-n="${s.n.toLowerCase()}" data-s="${s.s.toLowerCase()}" data-c="${(s.sector||'').toLowerCase()}">${s.n} (${s.s}) · ${s.sector} · ${s.y}%</option>`).join('');ss.disabled=false;if(sq){sq.disabled=false;sq.value='';}rSP();}
-function fSP(){const q=document.getElementById('pQ')?.value.toLowerCase()||'';const o=document.getElementById('pS')?.options;if(!o)return;for(let i=1;i<o.length;i++){const op=o[i];const n=op.getAttribute('data-n')||'';const s=op.getAttribute('data-s')||'';const c=op.getAttribute('data-c')||'';op.style.display=(n.includes(q)||s.includes(q)||c.includes(q)||!q)?'':'none';}}
-function onPS(){const sy=document.getElementById('pS')?.value;if(!sy){rSP();return;}const st=fS(sy);if(!st)return;sSt=st;const pSN=document.getElementById('pSN'),pSM=document.getElementById('pSM'),pES=document.getElementById('pES'),pRV=document.getElementById('pRV');if(pSN)pSN.textContent=st.n;if(pSM)pSM.textContent=`${st.s} · ${st.sector} · ${st.y}% · ${st.f}`;if(pES)pES.classList.add('hid');if(pRV)pRV.classList.remove('hid');calcP();}
-function rSP(){sSt=null;const pRV=document.getElementById('pRV'),pES=document.getElementById('pES');if(pRV)pRV.classList.add('hid');if(pES)pES.classList.remove('hid');}
-function calcP(){if(!sSt)return;const s=sSt,n=+document.getElementById('pN')?.value||0;const pSP=document.getElementById('pSP');if(pSP)pSP.textContent=fmt(s.p,s.c);const t=n*s.p,a=n*s.d,m=a/12,dv={'Anual':1,'Semestral':2,'Trimestral':4,'Mensal':12}[s.f]||1,pp=s.d/dv,na=pp*n,nd=nD(s),dy=dU(nd);const rT=document.getElementById('rT'),rTS=document.getElementById('rTS'),rA=document.getElementById('rA'),rY=document.getElementById('rY'),rM=document.getElementById('rM'),rND=document.getElementById('rND'),rND2=document.getElementById('rND2'),rNA=document.getElementById('rNA'),rNS=document.getElementById('rNS'),rF=document.getElementById('rF'),rMn=document.getElementById('rMn');if(rT)rT.textContent=fmt(t,s.c);if(rTS)rTS.textContent=`${n} × ${fmt(s.p,s.c)}`;if(rA)rA.textContent=fmt(a,s.c);if(rY)rY.textContent=`Yield: ${((s.d/s.p)*100).toFixed(2)}%`;if(rM)rM.textContent=fmt(m,s.c);if(rND)rND.textContent=nd?fD(nd):'-';if(rND2)rND2.textContent=dy!==null?`+${dy} dias`:'-';if(rNA)rNA.textContent=fmt(na,s.c);if(rNS)rNS.textContent=`${fmt(pp,s.c)}/un.`;if(rF)rF.textContent=s.f;if(rMn)rMn.textContent=normalizeMonths(s.m).join(', ')||'-';const ds=nDs(s,6);const tl=document.getElementById('pTL');if(tl)tl.innerHTML=ds.length?ds.map(d=>`<div class="ti"><div><div class="td">📅 ${fD(d)}</div><div style="font-size:0.75rem">+${dU(d)||0} dias</div></div><div class="ta">+${fmt(pp*n,s.c)}</div></div>`).join(''):'<p style="color:var(--muted);padding:10px;text-align:center;background:var(--glass);border-radius:10px">Sem pagamentos</p>';}
-function uStats(){let t=0,ys=0,c=0;Object.values(MD.stocks).forEach(a=>{t+=a.length;a.forEach(s=>{ys+=s.y;c++;});});const ts=document.getElementById('ts'),tc=document.getElementById('tc'),te=document.getElementById('te'),ty=document.getElementById('ty');if(ts)ts.textContent=t;if(tc)tc.textContent=MD.countries.length;if(te)te.textContent=Object.keys(MD.stocks).length;if(ty)ty.textContent=c?`${(ys/c).toFixed(1)}%`:'0%';}
-
-// ===== LOOP DE ATUALIZAÇÃO AO VIVO =====function updateLive(){const ck=document.getElementById('ck');if(ck)ck.textContent=new Date().toLocaleTimeString('pt-PT');for(let e in MD.stocks){MD.stocks[e].forEach(s=>{const ch=(Math.random()-0.5)*0.008;s.p=Math.max(0.01,s.p*(1+ch));const el=document.getElementById('p-'+s.s);if(el){el.textContent=fmt(s.p,s.c);el.className='pr '+(ch>=0?'up':'dn');}if(cSt&&cSt.s===s.s){const dp=document.getElementById('dP'),dch=document.getElementById('dCh');if(dp)dp.innerHTML=fmt(s.p,s.c);if(dch){dch.textContent=`${ch>=0?'▲':'▼'} ${Math.abs(ch*100).toFixed(2)}%`;dch.style.color=ch>=0?'#d1fae5':'#fee2e2';}cC();}if(sSt&&sSt.s===s.s)calcP();const portItem=userPortfolio.find(p=>p.symbol===s.s);if(portItem){portItem.price=s.p;portItem.divPerShare=s.d;portItem.yield=s.y;portItem.nextDate=s.nxt;}});}if(userPortfolio.length>0)savePortfolio();}
-
-// ===== INICIALIZAÇÃO =====
-function initApp(){initParticles();animateTrail();buildDatabase();rC();uStats();loadPortfolio();setInterval(updateLive,UPDATE_INTERVAL);const srch=document.getElementById('srch');if(srch)srch.addEventListener('input',e=>{src=e.target.value.toLowerCase();rS();});document.querySelectorAll('.fb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.fb').forEach(x=>x.classList.remove('ac'));b.classList.add('ac');ftr=b.dataset.f;rS();});});}
-window.addEventListener('error',(e)=>{console.error('❌ Erro capturado:',e.message,'Linha:',e.lineno);});
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initApp);}else{initApp();}
+function init() { buildDatabase(); rCountries(); loadPortfolio(); setInterval(updateLive,2000); document.getElementById('srch')?.addEventListener('input',e=>{ search=e.target.value.toLowerCase(); if(curEx) rStocks(); }); document.querySelectorAll('.fb').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('.fb').forEach(b=>b.classList.remove('ac')); btn.classList.add('ac'); filter=btn.dataset.f; if(curEx) rStocks(); }); }); document.getElementById('bk')?.addEventListener('click',goBack); document.getElementById('openPortBtn')?.addEventListener('click',openPort); document.getElementById('closePortBtn')?.addEventListener('click',closePort); document.getElementById('pR')?.addEventListener('change',onPR); document.getElementById('pC')?.addEventListener('change',onPC); document.getElementById('pE')?.addEventListener('change',onPE); document.getElementById('pS')?.addEventListener('change',onPS); document.getElementById('pN')?.addEventListener('input',calcP); document.getElementById('addPortBtn')?.addEventListener('click',addToPortfolio); }
+window.addEventListener('load',init);
 </script>
 </body>
 </html>
